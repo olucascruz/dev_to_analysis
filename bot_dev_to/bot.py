@@ -2,6 +2,7 @@ from botcity.web import WebBot
 from scraping_data import devto_scraping_data
 import json
 import csv
+import os
 from config.bot_config import webbot_config
 
 def main():
@@ -15,6 +16,8 @@ def main():
 
     for story_dict in list_dict_stories:
         story_dict["tags"] = ', '.join(story_dict["tags"])
+
+    os.makedirs("results", exist_ok=True)
 
     json_file_path = "results/data.json"
     csv_file_path = "results/data.csv"
@@ -47,4 +50,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-    

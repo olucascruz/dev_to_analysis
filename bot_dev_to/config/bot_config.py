@@ -1,29 +1,24 @@
 from botcity.web import WebBot, Browser, PageLoadStrategy
-from botcity.web.browsers.edge import default_options
-from webdriver_manager.microsoft import EdgeChromiumDriverManager
+from botcity.web.browsers.chrome import default_options
+from webdriver_manager.chrome import ChromeDriverManager
 
-def webbot_config(webbot:WebBot, headless:bool=False)-> None:
+def webbot_config(webbot: WebBot, headless: bool = False) -> WebBot:
     """
     Configures the settings for a WebBot instance.
 
     Args:
         webbot (WebBot): The WebBot instance to configure.
         headless (bool, optional): Whether to run in headless mode. Defaults to False.
-
-    Note:
-        This function configures various settings for the WebBot instance, such as
-        the browser type, WebDriver path, download folder path, and additional
-        browser arguments.
     """
-    
     
     # Configure whether or not to run on headless mode
     webbot.headless = headless
+    
+    # Define o navegador como Chrome
+    webbot.browser = Browser.CHROME
 
-    webbot.browser = Browser.EDGE
-
-    # set the WebDriver path
-    webbot.driver_path = EdgeChromiumDriverManager().install()
+    # Baixa e configura o ChromeDriver mais recente automaticamente
+    webbot.driver_path = ChromeDriverManager().install()
 
     def_options = default_options(
         headless=webbot.headless,
@@ -32,8 +27,9 @@ def webbot_config(webbot:WebBot, headless:bool=False)-> None:
         page_load_strategy=PageLoadStrategy.NORMAL
     )
 
-    # Add your customized argument
-    def_options.add_argument("--inprivate")
+    # Argumento customizado para navegação anônima no Chrome
+    def_options.add_argument("--incognito")
+    
     # Update the options to use the customized Options.
     webbot.options = def_options
     
