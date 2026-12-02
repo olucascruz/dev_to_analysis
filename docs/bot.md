@@ -59,7 +59,7 @@ O zip gerado é o pacote que se envia ao **BotCity Maestro** para orquestrar o b
 
 ```powershell
 cd bot_dev_to
-python bot.py
+uv run python bot.py
 ```
 
 O comando precisa ser executado **de dentro de `bot_dev_to/`**, para que `results/` seja criada no lugar onde o painel e o notebook esperam encontrá-la.

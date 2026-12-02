@@ -2,6 +2,8 @@
 
 Notebook usado para explorar os dados antes de montar o painel. Ele lê `results\data.csv` com caminho relativo, então precisa ser aberto com `bot_dev_to/` como diretório de trabalho.
 
+O kernel vem do grupo `dev` do uv (`ipykernel`). Selecione `.venv\Scripts\python.exe` como interpretador.
+
 ## Perguntas que o notebook se propõe a responder
 
 - Quais tags aparecem com mais frequência?

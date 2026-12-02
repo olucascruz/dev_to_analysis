@@ -1,6 +1,6 @@
 # Documentação — Dev.to analysis
 
-Esta pasta descreve o projeto **no estado em que ele se encontra** (commit `5b1ac78`). Nada aqui descreve comportamento planejado: onde o código tem limitações ou bugs, eles estão registrados em [problemas-conhecidos.md](problemas-conhecidos.md).
+Esta pasta descreve o projeto **no estado em que ele se encontra**. Nada aqui descreve comportamento planejado: onde o código tem limitações ou bugs, eles estão registrados em [problemas-conhecidos.md](problemas-conhecidos.md). A documentação é atualizada junto com cada correção.
 
 ## O que o projeto faz
 

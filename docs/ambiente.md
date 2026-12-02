@@ -1,52 +1,85 @@
 # Ambiente e execução
 
+O ambiente é gerenciado pelo **[uv](https://docs.astral.sh/uv/)**: ele resolve as dependências, cria o ambiente virtual e roda os comandos dentro dele.
+
 ## Requisitos
 
 - Windows (os caminhos e scripts assumem Windows; há um `build.sh` para Linux/macOS).
-- Python ≥ 3.10. O `venv` local foi criado com **Python 3.12.10** (versão da Microsoft Store).
+- [uv](https://docs.astral.sh/uv/getting-started/installation/): `winget install --id=astral-sh.uv -e`
+- Python **3.12**, fixado em `.python-version`. Se não houver um Python 3.12 na máquina, o uv baixa um sozinho.
 - Google Chrome instalado. O ChromeDriver é baixado automaticamente pelo `webdriver-manager`.
 - Internet, para raspar o dev.to, baixar o driver e carregar a fonte do painel.
 
+## Arquivos do ambiente
+
+| Arquivo | Função |
+|---|---|
+| `pyproject.toml` | Dependências diretas do projeto, com o motivo de cada versão fixada |
+| `uv.lock` | Versões exatas de todas as dependências (incluindo as transitivas). Gerado pelo uv: **não editar à mão** e sempre commitar |
+| `.python-version` | Versão do Python do projeto (`3.12`) |
+| `.venv/` | Ambiente virtual criado pelo `uv sync`, fora do git |
+
 ## Instalação
 
-Na pasta que contém `dev_to_analysis/` (o venv fica ao lado do repositório, não dentro dele):
+Na raiz do repositório:
 
 ```powershell
-python -m venv venv
-venv\Scripts\Activate.ps1
-pip install -r dev_to_analysis\requirements.txt
+uv sync
 ```
+
+Esse comando cria `.venv/` e instala as dependências do projeto e do grupo `dev` (Jupyter). Para instalar sem o grupo `dev`, use `uv sync --no-dev`.
+
+Não é preciso ativar o venv: o `uv run` executa os comandos já dentro dele.
 
 ## Execução
 
 ```powershell
 # 1. Coletar os dados
-cd dev_to_analysis\bot_dev_to
-python bot.py
+cd bot_dev_to
+uv run python bot.py
 
 # 2. Abrir o painel
 cd ..\visualization\src
-streamlit run streamlit.py
+uv run streamlit run streamlit.py
 ```
 
 O passo 1 abre uma janela do Chrome (modo anônimo), que fecha sozinha ao terminar. O passo 2 abre o painel no navegador (por padrão em `http://localhost:8501`).
 
+Para o notebook, selecione no editor o kernel `.venv\Scripts\python.exe`.
+
 Para empacotar o bot para o BotCity Maestro, rode `build.bat` dentro de `bot_dev_to/`.
 
-## Dependências principais
+## Gerenciando dependências
 
-O `requirements.txt` é um `pip freeze` completo (cerca de 95 pacotes, todos com versão fixa) e está gravado em **UTF-16**. Os pacotes que o código usa de fato são:
+```powershell
+uv add <pacote>              # adiciona ao projeto
+uv add --dev <pacote>        # adiciona ao grupo dev
+uv remove <pacote>           # remove
+uv lock --upgrade-package <pacote>   # atualiza um pacote dentro das restrições do pyproject
+```
+
+Esses comandos atualizam o `pyproject.toml` e o `uv.lock` juntos. Commite os dois.
+
+## Dependências
+
+### Projeto
 
 | Pacote | Versão | Uso |
 |---|---|---|
 | `botcity-framework-web` | 0.8.4 | `WebBot`, `Browser`, `By`, `PageLoadStrategy` |
-| `selenium` | 3.141.0 | Base do BotCity; API `find_element_by_*` |
+| `selenium` | 3.141.0 | Base do BotCity; `scraping_data.py` usa a API `find_element_by_*`, que só existe no Selenium 3 |
+| `urllib3` | < 2 | Exigido pelo Selenium 3 |
 | `webdriver-manager` | 4.0.1 | Download automático do ChromeDriver |
-| `urllib3` | 1.26.18 | Exigido pelo Selenium 3 |
 | `pandas` | 2.2.1 | Leitura e manipulação do CSV |
+| `numpy` | < 2 | pandas 2.2.1 foi compilado para numpy 1.x |
 | `streamlit` | 1.33.0 | Painel |
 | `matplotlib` | 3.8.4 | Gráficos |
 | `wordcloud` | 1.9.3 | Nuvens de palavras |
-| `ipykernel` / `ipython` | 6.29.4 / 8.23.0 | Notebook |
 
-O restante são dependências transitivas ou pacotes que estão instalados sem serem usados, como `botcity-maestro-sdk`, `opencv-python`, `beautifulsoup4`, `msedge-selenium-tools` e `cookiecutter`.
+### Grupo `dev`
+
+| Pacote | Versão | Uso |
+|---|---|---|
+| `ipykernel` | 6.29.4 | Kernel do notebook `analysis.ipynb` |
+
+As versões são as mesmas do antigo `requirements.txt`. A atualização para versões novas (principalmente Selenium 4) está registrada em [problemas-conhecidos.md](problemas-conhecidos.md).

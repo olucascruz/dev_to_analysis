@@ -4,7 +4,7 @@
 
 ```powershell
 cd visualization\src
-streamlit run streamlit.py
+uv run streamlit run streamlit.py
 ```
 
 O comando precisa ser executado **de dentro de `visualization/src/`**, porque o `style.css` é aberto com caminho relativo. Antes disso, o bot já precisa ter gerado `bot_dev_to/results/data.csv`.

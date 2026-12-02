@@ -7,7 +7,8 @@
 
 Antes de começar, verifique se você atendeu aos seguintes requisitos:
 
-- Você instalou  `Python >= 3.10`
+- Você instalou o [uv](https://docs.astral.sh/uv/) (`winget install --id=astral-sh.uv -e`). Ele cuida do Python 3.12 e das dependências.
+- Você instalou o Google Chrome.
 - Você tem uma máquina `<Windows>`.
 
 ## 🚀 Clonando Dev.to analysis
@@ -24,25 +25,26 @@ git clone https://github.com/olucascruz/dev_to_analysis.git
 
 Para usar Dev.to analysis, siga estas etapas:
 
+```powershell
+# instalar o ambiente (na raiz do projeto)
+uv sync
+
+# coletar os dados
+cd bot_dev_to
+uv run python bot.py
+
+# abrir o painel
+cd ..\visualization\src
+uv run streamlit run streamlit.py
 ```
-python -m venv venv
-venv\Scripts\Activate.ps1
-pip install -r requirements.txt
 
-na Pasta bot_dev_to
-
-python bot.py
-
-na Pasta visualization\src
-
-streamlit run streamlit.py
-
-```
+A documentação completa está em [docs/](docs/README.md).
 
 ## Project Tree
 ```
 dev_to_analysis
 ├─ .gitignore
+├─ .python-version
 ├─ bot_dev_to
 │  ├─ analysis.ipynb
 │  ├─ bot.py
@@ -56,8 +58,10 @@ dev_to_analysis
 │  │  └─ start.png
 │  ├─ results
 │  └─ scraping_data.py
+├─ docs
+├─ pyproject.toml
 ├─ README.md
-├─ requirements.txt
+├─ uv.lock
 └─ visualization
    └─ src
       ├─ streamlit.py

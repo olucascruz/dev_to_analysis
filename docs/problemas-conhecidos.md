@@ -1,6 +1,6 @@
 # Problemas conhecidos
 
-Situação levantada em 02/12/2026, no commit `5b1ac78`. Nenhum destes itens foi corrigido ainda.
+Levantamento iniciado em 02/12/2026. Itens corrigidos vão para a subseção "Resolvidos" da sua área.
 
 ## Bot
 
@@ -36,9 +36,15 @@ Situação levantada em 02/12/2026, no commit `5b1ac78`. Nenhum destes itens foi
 
 | # | Problema | Efeito |
 |---|---|---|
-| A1 | `requirements.txt` em UTF-16 (gerado com `pip freeze >` no PowerShell) | O Git trata o arquivo como binário, e os diffs ficam ilegíveis |
-| A2 | Selenium 3.141.0 e `urllib3` 1.26 fixados | A API `find_element_by_*` foi removida no Selenium 4; atualizar exige reescrever a raspagem |
-| A3 | `requirements.txt` inclui pacotes não usados | Instalação mais lenta e maior (OpenCV, Jupyter, cookiecutter etc.) |
-| A4 | O `venv` local aponta para um Python 3.12 da Microsoft Store que não existe mais | O venv não executa (`No Python at ...`) e precisa ser recriado |
-| A5 | O `venv` fica dentro do OneDrive (≈18,5 mil arquivos, ≈540 MB) | Sincronização desnecessária, que consome disco, rede e CPU |
-| A6 | O README não menciona que o Chrome é obrigatório | Quem não tem o Chrome instalado vê o bot falhar sem uma mensagem clara |
+| A2 | Selenium 3.141.0 e `urllib3` 1.26 fixados | A API `find_element_by_*` foi removida no Selenium 4; atualizar exige reescrever a raspagem. Também gera vários `SyntaxWarning` no Python 3.12 (inofensivos) |
+| A7 | `botcity-framework-web` 0.8.4 ainda instala pacotes que o projeto não usa | `msedge-selenium-tools`, `opencv-python` e outros entram como dependências transitivas |
+
+### Resolvidos
+
+| # | Problema | Solução |
+|---|---|---|
+| A1 | `requirements.txt` em UTF-16 | Substituído por `pyproject.toml` + `uv.lock` |
+| A3 | `requirements.txt` com pacotes não usados | O `pyproject.toml` lista só as dependências diretas; Jupyter fica no grupo `dev` |
+| A4 | venv dependia de um Python da Microsoft Store que sumiu | Ambiente recriado pelo uv em `.venv/`, com o Python fixado em `.python-version` (o uv baixa um, se faltar) |
+| A8 | venv antigo e quebrado em `../venv` | Apagado |
+| A6 | README não mencionava o Chrome | Requisito documentado em [ambiente.md](ambiente.md) e no README |

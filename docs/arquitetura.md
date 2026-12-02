@@ -21,11 +21,14 @@ dev_to_analysis/
 │     ├─ utils.py              # Funções de contagem e gráficos
 │     └─ style.css             # Estilo do painel
 ├─ docs/                       # Esta documentação
-├─ requirements.txt            # Dependências (pip freeze)
+├─ pyproject.toml              # Dependências do projeto (uv)
+├─ uv.lock                     # Versões exatas das dependências
+├─ .python-version             # Versão do Python (3.12)
+├─ .venv/                      # Ambiente virtual criado pelo uv (fora do git)
 └─ README.md
 ```
 
-O ambiente virtual (`venv/`) fica **fora** do repositório, em `../venv`, e está no `.gitignore`.
+Veja [ambiente.md](ambiente.md) para os detalhes do ambiente.
 
 ## Fluxo de dados
 
