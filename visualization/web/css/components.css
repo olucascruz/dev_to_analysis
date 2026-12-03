@@ -48,6 +48,7 @@
 /* Tables */
 .table-wrap {
   overflow: auto;
+  overscroll-behavior: contain; /* scrolling the list does not drag the page along at its ends */
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
@@ -68,20 +69,32 @@
   background: var(--surface-muted);
   color: var(--ink-secondary);
   font-weight: 500;
-  white-space: nowrap;
+  vertical-align: bottom;
+  /* long headers ("Mediana de comentários") wrap, so tables beside a chart fit more columns */
   z-index: 1;
 }
+.table tbody tr:hover td { background: var(--surface-muted); }
 .table tbody tr:last-child td { border-bottom: 0; }
-.table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table .num { text-align: right; }
+.table td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* cells stay on one line (the table scrolls), except long text columns such as titles */
 .table td { white-space: nowrap; }
 .table .col-large { min-width: 18rem; white-space: normal; }
+/* headers wrap; a long one keeps 5.5rem so it takes two lines at most
+   (min-width is ignored on table cells, so it goes on the label inside, set by js/components/table.js) */
+.th-head { display: inline-flex; align-items: flex-end; gap: var(--space-1); }
+.num .th-head { justify-content: flex-end; }
+.th-label { display: inline-block; }
+.th-long { min-width: 5.5rem; }
 .table .col-small { width: 1%; white-space: nowrap; }
 .sort-button {
   appearance: none; border: 0; background: none; padding: 0;
   font: inherit; color: inherit; cursor: pointer;
 }
-.sort-button::after { content: " ↕"; opacity: 0.35; }
+.sort-button { text-align: inherit; }
+/* the arrow only shows on the sorted column, or as a hint when pointing at a header */
+.sort-button::after { content: " ↓"; opacity: 0; transition: opacity 0.1s; }
+.sort-button:hover::after, .sort-button:focus-visible::after { opacity: 0.4; }
 .sort-button[data-dir="desc"]::after { content: " ↓"; opacity: 1; }
 .sort-button[data-dir="asc"]::after { content: " ↑"; opacity: 1; }
 

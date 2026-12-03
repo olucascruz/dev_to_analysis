@@ -40,13 +40,16 @@ export function createTable(spec, { sortable = true } = {}) {
 
   const tbody = el("tbody");
   const headers = visible.map((column) => {
+    // long labels ("Mediana de comentários") get a minimum width, so they wrap in two lines at most
+    const labelClass = column.label.length > 10 ? "th-label th-long" : "th-label";
     const label = sortable
-      ? el("button", { class: "sort-button", text: column.label, attrs: { type: "button" },
+      ? el("button", { class: `sort-button ${labelClass}`, text: column.label, attrs: { type: "button" },
                        on: { click: () => sortBy(column.index) } })
-      : column.label;
+      : el("span", { class: labelClass, text: column.label });
     const numeric = isNumericKind(column.kind, spec.rows[0]?.[column.index]);
+    // label and "?" side by side: the marker never drops to a line of its own
     return el("th", { attrs: { scope: "col", title: column.help }, class: numeric ? "num" : "" },
-      label, column.help ? " " : null, helpMarker(column.help));
+      el("span", { class: "th-head" }, label, helpMarker(column.help)));
   });
 
   function sortBy(index) {
@@ -77,6 +80,7 @@ export function createTable(spec, { sortable = true } = {}) {
     setRows(newRows) {
       rows = newRows;
       paint();
+      wrap.scrollTop = 0; // a new filter starts from the first row
     },
   };
 }

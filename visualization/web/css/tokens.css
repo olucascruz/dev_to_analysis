@@ -21,6 +21,10 @@
   --error-bg: #fdecea;
   --error-ink: #8c1d18;
 
+  /* scrollbars */
+  --scrollbar-thumb: #c9ccd3;
+  --scrollbar-thumb-hover: #a4a8b1;
+
   /* type */
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --text-xs: 0.8125rem;

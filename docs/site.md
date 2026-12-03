@@ -100,4 +100,6 @@ Boas práticas seguidas:
   - interruptores como checkbox com `role="switch"`;
   - cada gráfico tem `aria-label` e uma tabela com os mesmos números ao lado.
 - Em telas estreitas, as colunas viram uma só. As tabelas largas rolam dentro da própria caixa.
+- A lista de artigos rola dentro de uma caixa de 560 px, com o cabeçalho fixo, e volta ao topo a cada filtro. A altura fica em `ARTICLES_TABLE_HEIGHT`, no `pages.py`.
+- As barras de rolagem são finas e arredondadas, nas cores de `tokens.css`.
 - Se um arquivo faltar, a seção mostra uma mensagem e o resto da página continua.

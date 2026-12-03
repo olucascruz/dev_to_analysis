@@ -34,12 +34,17 @@ def overview(df: pd.DataFrame) -> dict:
     ]}
 
 
+# px: the list scrolls inside its box, with the header fixed, instead of stretching the page
+ARTICLES_TABLE_HEIGHT = 560
+
+
 def articles(df: pd.DataFrame) -> dict:
     """The articles list: the browser only searches, filters and sorts these rows."""
     hidden = {"tags": {"hidden": True}, "group": {"hidden": True}}
     table = b.table(
         df, metrics.ARTICLE_COLUMNS + ["tags", "group"],
         overrides={**b.progress("number_reactions", df["number_reactions"].max()), **hidden},
+        max_height=ARTICLES_TABLE_HEIGHT,
     )
     return {
         "title": texts.ARTICLES_EXPANDER,
