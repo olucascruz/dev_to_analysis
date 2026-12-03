@@ -30,7 +30,7 @@ def tip(field_type: str, **kwargs) -> alt.Tooltip:
     return alt.Tooltip(field_type, title=LABELS[field_type.split(":")[0]], **kwargs)
 
 
-def _style(chart: alt.Chart, height: int) -> alt.Chart:
+def _style(chart: alt.Chart, height: int | alt.Step) -> alt.Chart:
     """Recessive chrome: hairline solid grid, secondary ink for axes and legend."""
     return (
         chart.properties(height=height, background=SURFACE)
@@ -188,3 +188,45 @@ def group_strip(df: pd.DataFrame) -> alt.Chart:
         tooltip=[tip("group:N"), alt.Tooltip("median(number_reactions):Q", title="Mediana")],
     )
     return _style(jitter + median, height=170)
+
+
+SERIES_ALL = "Todos os posts"
+SERIES_TOP = "Top da semana"
+# Gray for the base (context), blue for the top. Not a categorical pair: gray is
+# deliberately neutral; contrast < 3:1, so the chart has a legend, tooltip and a table.
+GRAY = "#8a8a8a"
+SHARE_SCALE = alt.Scale(domain=[SERIES_ALL, SERIES_TOP], range=[GRAY, BLUE])
+
+
+def share_dumbbell(table: pd.DataFrame, category: str, sort: list | None = None) -> alt.Chart:
+    """One row per category: gray dot = % of every post, blue dot = % of the top, joined
+    by a line; "21×" on the right is how many times more common it is in the top."""
+    table = table.assign(
+        label_x=table[["todos_pct", "top_pct"]].max(axis=1),
+        peso_text=table["peso"].map(lambda v: f"{v:.1f}×".replace(".", ",")),
+    )
+    order = sort if sort is not None else list(table[category])
+    y = alt.Y(f"{category}:N", title=None, sort=order)
+    x_max = float(table["label_x"].max()) * 1.18 or 1
+    x_scale = alt.Scale(domain=[0, x_max], nice=False)
+    tooltip = [tip(f"{category}:N"), tip("todos_pct:Q", format=".1f"), tip("top_pct:Q", format=".1f"), tip("peso:Q", format=".1f")]
+
+    line = alt.Chart(table).mark_rule(color=AXIS, strokeWidth=2).encode(
+        y=y, x=alt.X("todos_pct:Q", scale=x_scale), x2="top_pct:Q", tooltip=tooltip
+    )
+    dots = (
+        alt.Chart(table)
+        .transform_fold(["todos_pct", "top_pct"], as_=["column", "pct"])
+        .transform_calculate(serie=f"datum.column == 'top_pct' ? '{SERIES_TOP}' : '{SERIES_ALL}'")
+        .mark_circle(size=POINT_SIZE, opacity=1, stroke=SURFACE, strokeWidth=1.5)
+        .encode(
+            y=y,
+            x=alt.X("pct:Q", title="% dos posts", scale=x_scale),
+            color=alt.Color("serie:N", title=None, scale=SHARE_SCALE),
+            tooltip=tooltip,
+        )
+    )
+    weight = alt.Chart(table).mark_text(align="left", dx=10).encode(y=y, x="label_x:Q", text="peso_text:N")
+    # Height per row (step), not a total height: Streamlit 1.33 drops a fixed height on this
+    # chart and squeezes the rows into Vega's default 20px band.
+    return _style(line + dots + weight, height=alt.Step(30))

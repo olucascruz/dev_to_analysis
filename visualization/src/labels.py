@@ -31,9 +31,18 @@ LABELS = {
     "comentarios_total": "Total de comentários",
     "comentarios_mediana": "Mediana de comentários",
     "leitura_mediana": "Mediana de leitura",
+    # top x every post (API collection)
+    "posts": "Posts no período",
+    "no_top": "No top",
+    "todos_pct": "% de todos os posts",
+    "top_pct": "% do top",
+    "peso": "Peso no top",
+    "chance": "Chance de entrar no top",
 }
 
 HELP = {
     "rank": "Posição na página do dev.to",
     "comments_per_reaction": "Acima de 1, o artigo teve mais comentários do que reações",
+    "peso": "Quantas vezes é mais comum no top do que em todos os posts. 1× é igual ao geral; abaixo de 1×, aparece menos no top.",
+    "chance": "Dos posts publicados no período, quantos por cento entraram no top",
 }

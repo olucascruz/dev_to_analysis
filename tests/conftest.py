@@ -2,6 +2,8 @@
 
 The numbers are chosen so every expected value in the tests can be checked by hand.
 """
+import csv
+import gzip
 import json
 import shutil
 from pathlib import Path
@@ -56,6 +58,36 @@ def write_extraction(data_dir: Path, articles: list, date: str = "2026-12-02") -
     (data_dir / "index.json").write_text(json.dumps(index), encoding="utf-8")
 
 
+# API collection for the same date: the 6 ARTICLES (all in the top) + 14 posts outside it.
+# 6 of 20 from organizations; "spammer" has 12 posts with 0 reactions.
+API_POSTS = [
+    {**a, "tags": " ".join(a["tags"]), "published_at": f"2026-12-0{1 + a['id'] % 2}T10:00:00Z", "language": "en"}
+    for a in ARTICLES
+] + [
+    article(100 + i, f"News {i}", "spammer", 0, 0, 1, ["news"]) | {"tags": "news", "published_at": "2026-12-01T12:00:00Z", "language": "pt"}
+    for i in range(12)
+] + [
+    article(200 + i, f"Acme post {i}", "erin", 1, 0, 3, ["ai"], "acme", "Acme") | {"tags": "ai", "published_at": "2026-12-02T08:00:00Z", "language": "en"}
+    for i in range(2)
+]
+API_FIELDS = ["id", "title", "url", "published_at", "language", "number_reactions", "number_comments", "minutes_to_read",
+              "tags", "author_username", "author_name", "organization_slug", "organization_name"]
+
+
+def write_api_collection(api_data_dir: Path, posts: list, date: str = "2026-12-02") -> None:
+    """Writes api_dev_to/data/<date>/articles.csv.gz + meta.json like api_dev_to/collect.py does."""
+    folder = api_data_dir / date
+    folder.mkdir(parents=True)
+    with gzip.open(folder / "articles.csv.gz", "wt", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=API_FIELDS, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(posts)
+    meta = {"collected_at": f"{date}T23:00:00-04:00", "source": "https://dev.to/api/articles/latest",
+            "requested_since": "2026-11-25T23:00:00-04:00", "covered_since": "2026-12-01T10:00:00Z",
+            "complete": False, "stopped_by": "HTTP 401 na página 32", "requests": 32, "count": len(posts)}
+    (folder / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
+
+
 @pytest.fixture
 def articles_df(tmp_path, monkeypatch):
     """ARTICLES loaded through the dashboard's own loader."""
@@ -74,3 +106,15 @@ def dashboard_copy(tmp_path):
     src = tmp_path / "visualization" / "src"
     shutil.copytree(SRC_DIR, src, ignore=shutil.ignore_patterns("__pycache__"))
     return src
+
+
+@pytest.fixture
+def api_posts(tmp_path, monkeypatch, articles_df):
+    """API_POSTS loaded through the dashboard's loader, with in_top marked against ARTICLES."""
+    import data
+    import metrics
+
+    write_api_collection(tmp_path / "api", API_POSTS)
+    monkeypatch.setattr(data, "API_DATA_DIR", str(tmp_path / "api"))
+    _, posts = data.load_api_collection("2026-12-02")
+    return metrics.mark_top(posts, articles_df)

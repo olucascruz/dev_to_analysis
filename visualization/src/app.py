@@ -9,7 +9,7 @@ from datetime import datetime
 import streamlit as st
 
 import data
-from sections import articles, organizations, overview, reading_time, tags, users
+from sections import articles, organizations, overview, reading_time, tags, top_vs_all, users
 
 CSS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css")
 
@@ -17,6 +17,11 @@ CSS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css")
 @st.cache_data
 def load_extraction(json_path: str):
     return data.load_extraction(json_path)
+
+
+@st.cache_data
+def load_api_collection(date: str):
+    return data.load_api_collection(date)
 
 
 def main():
@@ -79,7 +84,9 @@ def main():
     st.divider()
 
     # ---------- Análises em abas ----------
-    tab_tags, tab_users, tab_orgs, tab_reading = st.tabs(["Tags e títulos", "Usuários", "Organizações", "Tempo de leitura"])
+    tab_tags, tab_users, tab_orgs, tab_reading, tab_all = st.tabs(
+        ["Tags e títulos", "Usuários", "Organizações", "Tempo de leitura", "Top × todos os posts"]
+    )
     with tab_tags:
         tags.render(df)
     with tab_users:
@@ -88,6 +95,13 @@ def main():
         organizations.render(df)
     with tab_reading:
         reading_time.render(df)
+    with tab_all:
+        # Collection made by api_dev_to/collect.py on the same date; the DEV team option applies to it too.
+        collection = load_api_collection(date)
+        if collection is not None and not show_dev_team:
+            meta_api, posts = collection
+            collection = (meta_api, posts[posts["organization_slug"] != data.DEV_TEAM_SLUG])
+        top_vs_all.render(df, collection)
 
 
 if __name__ == "__main__":

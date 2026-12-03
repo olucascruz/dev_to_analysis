@@ -95,14 +95,14 @@ def _top_articles_of(df: pd.DataFrame, column: str, values: list, n_articles: in
 READING_TIME_RANGES = {"1–3 min": 3, "4–6 min": 6, "7–10 min": 10, "11+ min": float("inf")}
 
 
+def _reading_range(minutes: int) -> str:
+    return next(label for label, upper in READING_TIME_RANGES.items() if minutes <= upper)
+
+
 def reading_time_summary(df: pd.DataFrame) -> pd.DataFrame:
     """One row per reading time range: articles and median reactions/comments."""
-
-    def range_of(minutes: int) -> str:
-        return next(label for label, upper in READING_TIME_RANGES.items() if minutes <= upper)
-
     return (
-        df.assign(faixa=df["minutes_to_read"].map(range_of))
+        df.assign(faixa=df["minutes_to_read"].map(_reading_range))
         .groupby("faixa")
         .agg(
             artigos=("id", "count"),
@@ -151,3 +151,80 @@ def top_title_words(titles: pd.Series, n: int = 10) -> pd.DataFrame:
         [(spellings[key].most_common(1)[0][0], total) for key, total in counts.most_common(n)],
         columns=["palavra", "ocorrencias"],
     )
+
+
+# ---------------------------------------------------------------- top x every post (API collection)
+#
+# `posts` is the API collection (every post of the period) with an `in_top` column saying
+# which of them are in the bot's top. Shares are in percent: "todos_pct" of every post,
+# "top_pct" of the top posts; "peso" = top_pct / todos_pct (1 = as common in the top as overall).
+
+
+def mark_top(posts: pd.DataFrame, top: pd.DataFrame) -> pd.DataFrame:
+    """The API posts with `in_top`: True for the ones in the bot's top (matched by article id)."""
+    return posts.assign(in_top=posts["id"].isin(top["id"]))
+
+
+def high_volume_authors(posts: pd.DataFrame, min_posts: int = 10) -> pd.DataFrame:
+    """Authors with min_posts+ posts in the period, the most prolific first."""
+    authors = (
+        posts.groupby("author_username")
+        .agg(
+            author_name=("author_name", "first"),
+            posts=("id", "count"),
+            reacoes_total=("number_reactions", "sum"),
+            no_top=("in_top", "sum"),
+        )
+        .reset_index()
+    )
+    authors = authors[authors["posts"] >= min_posts].sort_values(["posts", "reacoes_total"], ascending=False)
+    authors["url"] = "https://dev.to/" + authors["author_username"]
+    return authors.reset_index(drop=True)
+
+
+def reactions_overview(posts: pd.DataFrame) -> dict:
+    """How rare reactions are, and how many reactions it took to be in the top."""
+    top_min = int(posts.loc[posts["in_top"], "number_reactions"].min()) if posts["in_top"].any() else None
+    return {
+        "posts": len(posts),
+        "zero_reactions_pct": (posts["number_reactions"] == 0).mean() * 100,
+        "top_min_reactions": top_min,
+        "above_top_min": int((posts["number_reactions"] >= top_min).sum()) if top_min is not None else 0,
+    }
+
+
+def _share_comparison(posts: pd.DataFrame, category: pd.Series, name: str) -> pd.DataFrame:
+    """Share of every post and of the top in each category. `category` is aligned with posts
+    and may repeat a post (one row per tag)."""
+    rows = pd.DataFrame({name: category, "id": posts.loc[category.index, "id"], "in_top": posts.loc[category.index, "in_top"]})
+    table = rows.groupby(name).agg(posts=("id", "count"), no_top=("in_top", "sum")).reset_index()
+    table["todos_pct"] = table["posts"] / len(posts) * 100
+    table["top_pct"] = table["no_top"] / max(int(posts["in_top"].sum()), 1) * 100
+    table["peso"] = table["top_pct"] / table["todos_pct"]
+    return table[[name, "todos_pct", "top_pct", "peso", "posts", "no_top"]]
+
+
+def organization_comparison(posts: pd.DataFrame) -> pd.DataFrame:
+    """Organization x independent: share of every post, share of the top and the chance
+    (in %) that a post of the group made it to the top."""
+    table = _share_comparison(posts, posts["group"], "group")
+    table["chance"] = table["no_top"] / table["posts"] * 100
+    return table.set_index("group").reindex([GROUP_ORG, GROUP_INDEPENDENT]).dropna(how="all").reset_index()
+
+
+def tag_comparison(posts: pd.DataFrame, min_posts: int = 150) -> pd.DataFrame:
+    """Tags with min_posts+ posts in the period, the most over-represented in the top first.
+
+    Rarer tags are left out: with a handful of posts, one or two in the top already make
+    the weight jump (7 posts, 6 in the top -> 263x) without meaning much.
+    """
+    tags = posts["tags"].explode().dropna()
+    table = _share_comparison(posts, tags, "tag")
+    table = table[table["posts"] >= min_posts]
+    return table.sort_values(["peso", "top_pct"], ascending=False).reset_index(drop=True)
+
+
+def reading_time_comparison(posts: pd.DataFrame) -> pd.DataFrame:
+    """Share of every post and of the top per reading time range."""
+    table = _share_comparison(posts, posts["minutes_to_read"].map(_reading_range), "faixa")
+    return table.set_index("faixa").reindex(list(READING_TIME_RANGES)).dropna(how="all").reset_index()

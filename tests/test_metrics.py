@@ -92,3 +92,55 @@ def test_top_title_words():
     assert "8" not in counts  # pure number
     all_words = metrics.top_title_words(pd.Series([a["title"] for a in ARTICLES]), n=50)["palavra"]
     assert "C++" in set(all_words)  # symbols kept in the word
+
+
+# ---------------------------------------------------------------- top x every post (API)
+
+
+def test_load_api_collection_missing_returns_none(tmp_path, monkeypatch):
+    monkeypatch.setattr(data, "API_DATA_DIR", str(tmp_path))
+    assert data.load_api_collection("2026-12-02") is None
+
+
+def test_load_api_collection_types(api_posts):
+    assert len(api_posts) == 20
+    assert api_posts.loc[0, "tags"] == ["ai", "python"]  # same list format as the bot
+    assert api_posts["in_top"].sum() == 6  # matched by id
+    assert (api_posts["organization_slug"] == "").sum() == 14  # empty stays "", not NaN
+
+
+def test_organization_comparison(api_posts):
+    table = metrics.organization_comparison(api_posts).set_index("group")
+    org, independent = table.loc["Organização"], table.loc["Independente"]
+    assert (org["posts"], org["no_top"]) == (6, 4)
+    assert org["todos_pct"] == 30  # 6 of 20
+    assert round(org["top_pct"], 1) == 66.7  # 4 of 6
+    assert round(org["chance"], 1) == 66.7  # 4 of its 6 posts made it
+    assert round(independent["chance"], 1) == 14.3  # 2 of 14
+
+
+def test_tag_comparison_weight(api_posts):
+    assert "webdev" not in set(metrics.tag_comparison(api_posts, min_posts=2)["tag"])  # 1 post only
+    tags = metrics.tag_comparison(api_posts, min_posts=1).set_index("tag")
+    # ai: 5 of 20 posts (25%), 3 of the 6 top (50%) -> 2x
+    assert (tags.loc["ai", "posts"], tags.loc["ai", "no_top"]) == (5, 3)
+    assert tags.loc["ai", "peso"] == 2
+    assert tags.loc["news", "peso"] == 0
+    assert tags.index[-1] == "news"  # least over-represented last
+
+
+def test_reading_time_comparison(api_posts):
+    table = metrics.reading_time_comparison(api_posts).set_index("faixa")
+    # minutes: top 2,5,12,8,1,4; spammer 12x 1; erin 2x 3 -> 1–3 min: 2 top + 14 others = 16
+    assert table.loc["1–3 min", "posts"] == 16
+    assert round(table.loc["1–3 min", "top_pct"], 1) == 33.3
+
+
+def test_high_volume_authors_and_reactions(api_posts):
+    volume = metrics.high_volume_authors(api_posts, min_posts=10)
+    assert list(volume["author_username"]) == ["spammer"]
+    assert (volume.loc[0, "posts"], volume.loc[0, "reacoes_total"]) == (12, 0)
+    assert volume.loc[0, "url"] == "https://dev.to/spammer"
+    overview = metrics.reactions_overview(api_posts)
+    assert overview["zero_reactions_pct"] == 65  # 12 spammer + 1 top article with 0 reactions
+    assert overview["top_min_reactions"] == 0

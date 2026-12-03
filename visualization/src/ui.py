@@ -29,6 +29,12 @@ def _default_column(column: str):
         return st.column_config.NumberColumn(label, format="%.0f min")
     if column.endswith("_mediana"):
         return st.column_config.NumberColumn(label, format="%.0f")
+    if column in ("todos_pct", "top_pct"):
+        return st.column_config.NumberColumn(label, format="%.1f%%")
+    if column == "chance":
+        return st.column_config.NumberColumn(label, help=help_text, format="%.2f%%")
+    if column == "peso":
+        return st.column_config.NumberColumn(label, help=help_text, format="%.1f×")
     return label
 
 

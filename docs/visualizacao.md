@@ -13,8 +13,8 @@ Os caminhos são calculados a partir do próprio arquivo. Por isso o painel tamb
 | Arquivo | Papel |
 |---|---|
 | `app.py` | A página: cabeçalho, seletor de extração, opção da equipe DEV, lista de artigos e abas. Não calcula nem desenha nada; chama as seções. |
-| `sections/` | Uma parte da página por arquivo, cada um com `render(df)`: `overview.py` (números e destaques), `articles.py` (lista com filtros), `tags.py`, `users.py`, `organizations.py` e `reading_time.py` (as abas) |
-| `data.py` | Leitura de `data/index.json` e das extrações, colunas derivadas e as constantes de grupo (`Organização`, `Independente`, `devteam`) |
+| `sections/` | Uma parte da página por arquivo, cada um com `render(df)`: `overview.py` (números e destaques), `articles.py` (lista com filtros), `tags.py`, `users.py`, `organizations.py`, `reading_time.py` e `top_vs_all.py` (as abas) |
+| `data.py` | Leitura de `data/index.json` e das extrações do bot, leitura das coletas da API (`api_dev_to/data/`, em `load_api_collection`), colunas derivadas e as constantes de grupo (`Organização`, `Independente`, `devteam`). As duas fontes são lidas separadas. |
 | `metrics.py` | Agregações: grupos, organizações, usuários, tags, faixas de tempo de leitura e palavras mais frequentes nos títulos. Só pandas, sem Streamlit. |
 | `charts.py` | Gráficos em Altair, todos com tooltip |
 | `labels.py` | Nome de cada coluna na tela (tabelas e tooltips) e os textos de ajuda. Para renomear uma coluna em todo o painel, mude só aqui. |
@@ -48,7 +48,8 @@ A página tem três partes:
   - **Tags e títulos**: itens 8 e 9. É a aba aberta por padrão;
   - **Usuários**: item 7;
   - **Organizações**: itens 5 e 6;
-  - **Tempo de leitura**: item 10.
+  - **Tempo de leitura**: item 10;
+  - **Top × todos os posts**: item 11.
 
 Cada parte da página é um módulo em `sections/` com uma função `render(df)`. O `main()` do `app.py` só monta o cabeçalho e chama as seções. Para mudar uma aba, mexa só no arquivo dela.
 
@@ -82,6 +83,16 @@ Cada parte da página é um módulo em `sections/` com uma função `render(df)`
 10. **Tempo de leitura × engajamento**: mediana de reações e de comentários por faixa de tempo de leitura (1–3, 4–6, 7–10 e 11+ min; `metrics.reading_time_summary`).
     - São dois gráficos de barras separados, cada um com sua escala, em vez de duas cores num gráfico só, porque o laranja já significa "Independente" no painel.
     - Cada barra mostra o valor. Ao lado, uma tabela com os mesmos números e a quantidade de artigos por faixa.
+11. **Top × todos os posts** (`sections/top_vs_all.py`): o top do bot comparado com todos os posts publicados no mesmo período, coletados pela API ([api.md](api.md)).
+    - Usa a coleta da API com a **mesma data** da extração escolhida. Se não houver, a aba mostra um aviso com o comando para coletar.
+    - As duas fontes só se encontram em memória: `metrics.mark_top` marca quais posts da API estão no top, pelo `id`. Como a API cobre uns 5 dias, só os artigos do top publicados nesse período entram na comparação; a legenda informa quantos.
+    - A opção **Incluir posts da equipe DEV** vale também para os posts da API.
+    - A opção **Desconsiderar autores com 10 ou mais posts no período** tira da base as contas de volume muito alto (centenas de posts, quase nenhuma reação).
+    - **Números gerais:** posts no período, % sem nenhuma reação, o mínimo de reações entre os artigos do top e quantos posts chegaram a esse mínimo.
+    - **Organizações, Tags e Tempo de leitura:** gráfico de halteres. Cada linha liga a fatia em todos os posts (ponto cinza) à fatia no top (ponto azul). À direita aparece o **peso no top**: quantas vezes a categoria é mais comum no top do que no geral (1× = igual; abaixo de 1×, aparece menos no top). Ao lado, uma tabela com os mesmos números. Em Organizações, o texto acima do gráfico mostra também a chance de um post de cada grupo entrar no top.
+    - **Tags:** só entram tags com 150 ou mais posts no período. Nas mais raras, um ou dois posts no top fazem o peso disparar (7 posts, 6 no top = 263×). O gráfico mostra as 12 de maior peso e as 8 de menor; a tabela mostra todas.
+    - **Autores com 10 ou mais posts:** quantos são, quantos posts e reações somam, e os 10 que mais publicaram, com link para o perfil.
+    - A altura desses gráficos é definida por linha (`alt.Step`). Com uma altura total fixa, o Streamlit 1.33 apertava as linhas umas sobre as outras.
 
 ## Cores e acessibilidade
 
@@ -89,6 +100,7 @@ Cada parte da página é um módulo em `sections/` com uma função `render(df)`
   - azul `#257de0` para série única e "Organização";
   - laranja `#f47230` para "Independente".
 - O laranja tem contraste abaixo de 3:1 com o fundo branco. Para compensar, todo gráfico com as duas cores tem legenda ou rótulo de eixo nomeando o grupo, tooltip e uma tabela com os mesmos números.
+- Na aba Top × todos os posts, "Todos os posts" é cinza `#8a8a8a` e o top é azul. O cinza é neutro de propósito, porque é o pano de fundo da comparação e não uma categoria. Por isso o validador reprova só a saturação dele. O contraste fica abaixo de 3:1, e por isso o gráfico tem legenda, tooltip e tabela.
 - Grade e eixos em cinza claro (`#e7e7e7` / `#c2c2c2`), textos em `#191919` e `#666666`.
 - O tema do Streamlit fica fixo em **claro** (`.streamlit/config.toml`), porque a paleta foi validada para fundo claro e os gráficos têm fundo branco.
 

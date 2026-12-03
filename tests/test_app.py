@@ -5,7 +5,7 @@ import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
-from conftest import ARTICLES, write_extraction
+from conftest import API_POSTS, ARTICLES, write_api_collection, write_extraction
 
 APP_FILE = "app.py"
 
@@ -70,3 +70,29 @@ def test_without_data_shows_error_and_stops(dashboard_copy, run_app):
     assert not at.exception
     assert "Nenhuma extração encontrada" in at.error[0].value
     assert not at.subheader
+
+
+def test_top_vs_all_tab_with_api_collection(dashboard_copy, run_app):
+    root = dashboard_copy.parent.parent
+    write_extraction(root / "data", ARTICLES)
+    write_api_collection(root / "api_dev_to" / "data", API_POSTS)
+    at = run_app(dashboard_copy)
+
+    assert not at.exception
+    subheaders = [h.value for h in at.subheader]
+    for title in ("Top × todos os posts", "Organizações", "Tags", "Tempo de leitura"):
+        assert title in subheaders
+    # DEV team hidden by default in both sources: 20 API posts - 1 devteam
+    assert "19" in [m.value for m in at.metric]
+
+    at.toggle[1].set_value(True).run()  # ignore high-volume authors: the spammer's 12 posts go away
+    assert not at.exception
+    assert "7" in [m.value for m in at.metric]
+
+
+def test_top_vs_all_tab_without_api_collection(dashboard_copy, run_app):
+    write_extraction(dashboard_copy.parent.parent / "data", ARTICLES)
+    at = run_app(dashboard_copy)
+
+    assert not at.exception
+    assert any("Ainda não há coleta da API" in i.value for i in at.info)
