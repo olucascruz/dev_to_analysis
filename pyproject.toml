@@ -9,7 +9,7 @@ dependencies = [
     "botcity-framework-web==0.8.4",
     "selenium==3.141.0",          # scraping_data.py usa a API find_element_by_* (só existe no Selenium 3)
     "urllib3<2",                  # Selenium 3 não funciona com urllib3 2.x
-    "webdriver-manager==4.0.1",
+    "webdriver-manager==4.1.2",
     # Painel
     "pandas==2.2.1",
     "numpy<2",                    # pandas 2.2.1 foi compilado para numpy 1.x

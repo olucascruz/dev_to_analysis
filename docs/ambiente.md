@@ -49,6 +49,15 @@ Para o notebook, selecione no editor o kernel `.venv\Scripts\python.exe`.
 
 Para empacotar o bot para o BotCity Maestro, rode `build.bat` dentro de `bot_dev_to/`.
 
+## ChromeDriver
+
+O `webdriver-manager` baixa o ChromeDriver compatível com o Chrome instalado e guarda em `%USERPROFILE%\.wdm\`:
+
+- `drivers\chromedriver\win64\<versão>\`: os drivers baixados
+- `drivers.json`: cache com o caminho do executável de cada versão
+
+Se o bot falhar ao abrir o Chrome com `OSError: [WinError 193] ... não é um aplicativo Win32 válido`, o cache está apontando para um arquivo que não é o `chromedriver.exe`. Isso aconteceu com a versão 4.0.1 do pacote. Para resolver, apague a pasta `%USERPROFILE%\.wdm` e rode o bot de novo: o driver é baixado outra vez.
+
 ## Gerenciando dependências
 
 ```powershell
@@ -69,7 +78,7 @@ Esses comandos atualizam o `pyproject.toml` e o `uv.lock` juntos. Commite os doi
 | `botcity-framework-web` | 0.8.4 | `WebBot`, `Browser`, `By`, `PageLoadStrategy` |
 | `selenium` | 3.141.0 | Base do BotCity; `scraping_data.py` usa a API `find_element_by_*`, que só existe no Selenium 3 |
 | `urllib3` | < 2 | Exigido pelo Selenium 3 |
-| `webdriver-manager` | 4.0.1 | Download automático do ChromeDriver |
+| `webdriver-manager` | 4.1.2 | Download automático do ChromeDriver. A 4.0.1 devolvia o arquivo errado com os ChromeDrivers atuais |
 | `pandas` | 2.2.1 | Leitura e manipulação do CSV |
 | `numpy` | < 2 | pandas 2.2.1 foi compilado para numpy 1.x |
 | `streamlit` | 1.33.0 | Painel |
@@ -82,4 +91,4 @@ Esses comandos atualizam o `pyproject.toml` e o `uv.lock` juntos. Commite os doi
 |---|---|---|
 | `ipykernel` | 6.29.4 | Kernel do notebook `analysis.ipynb` |
 
-As versões são as mesmas do antigo `requirements.txt`. A atualização para versões novas (principalmente Selenium 4) está registrada em [problemas-conhecidos.md](problemas-conhecidos.md).
+As versões são as mesmas do antigo `requirements.txt`, exceto o `webdriver-manager`. A atualização para versões novas (principalmente Selenium 4) está registrada em [problemas-conhecidos.md](problemas-conhecidos.md).

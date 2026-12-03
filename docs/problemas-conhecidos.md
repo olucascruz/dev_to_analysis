@@ -6,7 +6,6 @@ Levantamento iniciado em 02/12/2026. Itens corrigidos vão para a subseção "Re
 
 | # | Problema | Onde | Efeito |
 |---|---|---|---|
-| B10 | `webdriver-manager` 4.0.1 devolve o caminho de `THIRD_PARTY_NOTICES.chromedriver` em vez de `chromedriver.exe` | `config/bot_config.py`, `ChromeDriverManager().install()` | **O bot não abre o Chrome** (`OSError: [WinError 193] ... não é um aplicativo Win32 válido`). Bug conhecido do pacote com o formato atual do zip do ChromeDriver. Verificado em 02/12/2026 com o Chrome 158 |
 | B2 | Não há tratamento de erro em `main()` | `bot.py` | Uma falha fora da raspagem dos cards (navegador, gravação) deixa o navegador aberto |
 | B3 | Linhas com erro são descartadas sem aviso | `bot.py`, `except: continue` | O CSV pode ficar incompleto sem que ninguém perceba |
 | B5 | Só lê os artigos da primeira carga da página | `scraping_data.py` | Sem rolagem, os artigos carregados depois ficam de fora |
@@ -21,6 +20,7 @@ Levantamento iniciado em 02/12/2026. Itens corrigidos vão para a subseção "Re
 |---|---|---|
 | B1 | Comentários lidos pela posição `a[1]` e reações sem valor padrão | O link de comentários é achado pelo `href` (`#comments`); sem contador ou link, o valor é `"0"`; cada card fica num `try` próprio e, se falhar, é ignorado com aviso. Testado em `/top/week` e `/latest` |
 | B4 | Lista vazia quebrava a gravação (`IndexError`) | `bot.py` avisa, fecha o navegador e sai com código 1 sem gravar nada |
+| B10 | `webdriver-manager` 4.0.1 devolvia o caminho de `THIRD_PARTY_NOTICES.chromedriver` em vez de `chromedriver.exe`, e o bot não abria o Chrome (`WinError 193`) | Atualizado para 4.1.2. Veja em [ambiente.md](ambiente.md#chromedriver) como limpar o cache, se o erro voltar |
 
 ## Painel
 
