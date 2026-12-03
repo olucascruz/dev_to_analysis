@@ -8,8 +8,18 @@ Paleta (validada com o validador da skill de dataviz, modo claro, todos os pares
 import altair as alt
 import pandas as pd
 
+import metrics
 from data import GROUP_INDEPENDENT, GROUP_ORG
 from labels import LABELS
+
+# Axis texts shared with the static site (export_web.py)
+VOLUME_X_TITLE = "Artigos no top"
+VOLUME_Y_TITLE = "Mediana de reações por artigo"
+TAGS_X_TITLE = "Artigos com a tag · escala logarítmica"
+TAGS_X_TICKS = [2, 3, 5, 10, 20, 30, 50]
+READING_X_TITLE = "Tempo de leitura"
+STRIP_X_TITLE = "Reações por artigo"
+SHARE_X_TITLE = "% dos posts"
 
 BLUE = "#257de0"
 ORANGE = "#f47230"
@@ -59,11 +69,11 @@ def volume_engagement_scatter(summary: pd.DataFrame, name_field: str, tooltip: l
     x_max = int(summary["artigos"].max() * 1.3) + 1
     base = alt.Chart(summary).encode(
         x=alt.X(
-            "artigos:Q", title="Artigos no top",
+            "artigos:Q", title=VOLUME_X_TITLE,
             scale=alt.Scale(domain=[0, x_max], nice=False),
             axis=alt.Axis(tickMinStep=1, format="d"),
         ),
-        y=alt.Y("reacoes_mediana:Q", title="Mediana de reações por artigo", scale=alt.Scale(zero=True)),
+        y=alt.Y("reacoes_mediana:Q", title=VOLUME_Y_TITLE, scale=alt.Scale(zero=True)),
     )
     points = base.mark_circle(color=BLUE, opacity=0.75, stroke=SURFACE, strokeWidth=2).encode(
         size=alt.Size("reacoes_total:Q", title=LABELS["reacoes_total"], scale=alt.Scale(range=[80, 900])),
@@ -76,10 +86,10 @@ def volume_engagement_scatter(summary: pd.DataFrame, name_field: str, tooltip: l
     return _style(points + labels, height=380)
 
 
-def organizations_scatter(orgs: pd.DataFrame, label_min_articles: int = 3) -> alt.Chart:
-    """A: organizations. Labels on the ones with label_min_articles+ articles."""
+def organizations_scatter(orgs: pd.DataFrame) -> alt.Chart:
+    """A: organizations; which ones get a label is decided in metrics.org_chart_rows."""
     return volume_engagement_scatter(
-        orgs.assign(label=orgs["artigos"] >= label_min_articles),
+        metrics.org_chart_rows(orgs),
         "organization_name",
         [
             tip("organization_name:N"),
@@ -92,16 +102,10 @@ def organizations_scatter(orgs: pd.DataFrame, label_min_articles: int = 3) -> al
     )
 
 
-def authors_scatter(authors: pd.DataFrame, min_articles: int = 2) -> alt.Chart:
-    """Authors with min_articles+ articles (with 1 article they would all pile up at x=1).
-
-    Labels on the 3 authors with most articles and the 3 with most total reactions.
-    """
-    data = authors[authors["artigos"] >= min_articles].copy()
-    labeled = data.nlargest(3, ["artigos", "reacoes_total"]).index.union(data.nlargest(3, "reacoes_total").index)
-    data["label"] = data.index.isin(labeled)
+def authors_scatter(authors: pd.DataFrame) -> alt.Chart:
+    """Authors with 2+ articles; points and labels chosen in metrics.author_chart_rows."""
     return volume_engagement_scatter(
-        data,
+        metrics.author_chart_rows(authors),
         "author_name",
         [
             tip("author_name:N"),
@@ -115,22 +119,19 @@ def authors_scatter(authors: pd.DataFrame, min_articles: int = 2) -> alt.Chart:
     )
 
 
-def tags_scatter(tags: pd.DataFrame, min_articles: int = 2) -> alt.Chart:
-    """C: articles with the tag (x, log scale) x median reactions (y). Tags in only 1 article are left out (noise).
+def tags_scatter(tags: pd.DataFrame) -> alt.Chart:
+    """C: articles with the tag (x, log scale) x median reactions (y).
 
-    Labels only on the 3 most frequent tags and on the 3 that engage the most (among tags
-    with 5+ articles): labeling every point would overlap. The rest is in the tooltip and the table.
+    Points and labels chosen in metrics.tag_chart_rows (tags in 2+ articles; labels on a few,
+    labeling every point would overlap). The rest is in the tooltip and the table.
     """
-    data = tags[tags["artigos"] >= min_articles].copy()
-    most_frequent = data.nlargest(3, "artigos").index
-    most_engaging = data[data["artigos"] >= 5].nlargest(3, "reacoes_mediana").index
-    data["label"] = data.index.isin(most_frequent.union(most_engaging))
+    data = metrics.tag_chart_rows(tags)
     x_max = int(data["artigos"].max() * 1.6)  # room for the label of the most frequent tag
     base = alt.Chart(data).encode(
         x=alt.X(
-            "artigos:Q", title="Artigos com a tag · escala logarítmica",
-            scale=alt.Scale(type="log", domain=[min_articles, x_max], nice=False),
-            axis=alt.Axis(values=[2, 3, 5, 10, 20, 30, 50], format="d"),
+            "artigos:Q", title=TAGS_X_TITLE,
+            scale=alt.Scale(type="log", domain=[TAGS_X_TICKS[0], x_max], nice=False),
+            axis=alt.Axis(values=TAGS_X_TICKS, format="d"),
         ),
         y=alt.Y("reacoes_mediana:Q", title=LABELS["reacoes_mediana"], scale=alt.Scale(zero=True)),
     )
@@ -153,7 +154,7 @@ def reading_time_bars(summary: pd.DataFrame, field: str) -> alt.Chart:
     scale, instead of two colors in one chart: orange already means "Independente" in the panel.
     """
     base = alt.Chart(summary).encode(
-        x=alt.X("faixa:N", title="Tempo de leitura", sort=list(summary["faixa"]), axis=alt.Axis(labelAngle=0)),
+        x=alt.X("faixa:N", title=READING_X_TITLE, sort=list(summary["faixa"]), axis=alt.Axis(labelAngle=0)),
         y=alt.Y(f"{field}:Q", title=LABELS[field], scale=alt.Scale(zero=True), axis=alt.Axis(tickCount=5)),
         tooltip=[
             tip("faixa:N"),
@@ -171,7 +172,7 @@ def reading_time_bars(summary: pd.DataFrame, field: str) -> alt.Chart:
 def group_strip(df: pd.DataFrame) -> alt.Chart:
     """B: distribution of reactions per group (one dot per article, with the median as a tick)."""
     jitter = alt.Chart(df).mark_circle(size=60, opacity=0.6, stroke=SURFACE, strokeWidth=1.5).encode(
-        x=alt.X("number_reactions:Q", title="Reações por artigo", axis=alt.Axis(tickCount=10)),
+        x=alt.X("number_reactions:Q", title=STRIP_X_TITLE, axis=alt.Axis(tickCount=10)),
         y=alt.Y("group:N", title=None, sort=[GROUP_ORG, GROUP_INDEPENDENT]),
         yOffset=alt.YOffset("jitter:Q"),
         color=alt.Color("group:N", title=None, scale=GROUP_SCALE, legend=None),
@@ -221,7 +222,7 @@ def share_dumbbell(table: pd.DataFrame, category: str, sort: list | None = None)
         .mark_circle(size=POINT_SIZE, opacity=1, stroke=SURFACE, strokeWidth=1.5)
         .encode(
             y=y,
-            x=alt.X("pct:Q", title="% dos posts", scale=x_scale),
+            x=alt.X("pct:Q", title=SHARE_X_TITLE, scale=x_scale),
             color=alt.Color("serie:N", title=None, scale=SHARE_SCALE),
             tooltip=tooltip,
         )

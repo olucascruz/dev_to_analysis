@@ -9,6 +9,7 @@ from datetime import datetime
 import streamlit as st
 
 import data
+import texts
 from sections import articles, organizations, overview, reading_time, tags, top_vs_all, users
 
 CSS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css")
@@ -51,42 +52,29 @@ def main():
             [e["date"] for e in extractions],
             format_func=lambda d: datetime.fromisoformat(d).strftime("%d/%m/%Y"),
         )
-        show_dev_team = st.toggle(
-            "Incluir posts da equipe DEV",
-            value=False,
-            help="Anúncios, threads semanais e o Top 7 publicados pela The DEV Team. "
-            "Ficam ocultos por padrão para destacar os artigos da comunidade.",
-        )
+        show_dev_team = st.toggle(texts.DEV_TEAM_TOGGLE, value=False, help=texts.DEV_TEAM_HELP)
     entry = next(e for e in extractions if e["date"] == date)
     meta, all_data = load_extraction(entry["json"])
-    extracted_at = datetime.fromisoformat(meta["extracted_at"])
 
     # Everything below (numbers, highlights, table, charts) uses `df`, already filtered.
-    is_dev_team = all_data["organization_slug"] == data.DEV_TEAM_SLUG
-    df = all_data if show_dev_team else all_data[~is_dev_team]
-    hidden = "" if show_dev_team or not is_dev_team.any() else f" · {int(is_dev_team.sum())} posts da equipe DEV ocultos"
+    df = all_data if show_dev_team else data.without_dev_team(all_data)
 
     with col_title:
-        st.title("Top da semana no dev.to")
-        st.caption(
-            f"{meta['count']} artigos mais reagidos da semana{hidden} · coletados em "
-            f"{extracted_at.strftime('%d/%m/%Y às %H:%M')} · fonte: {meta['source']}"
-        )
+        st.title(texts.SITE_TITLE)
+        st.caption(texts.header_caption(meta, len(all_data) - len(df)))
 
     # ---------- Resumo: números gerais e destaques ----------
     overview.render(df)
 
     # ---------- Lista completa: só aparece se a pessoa pedir ----------
     # Fixed label: if it changed (e.g. with the count), Streamlit would recreate the expander and close it.
-    with st.expander("🔎 Explorar todos os artigos — buscar, filtrar e ordenar"):
+    with st.expander(texts.ARTICLES_EXPANDER):
         articles.render(df)
 
     st.divider()
 
     # ---------- Análises em abas ----------
-    tab_tags, tab_users, tab_orgs, tab_reading, tab_all = st.tabs(
-        ["Tags e títulos", "Usuários", "Organizações", "Tempo de leitura", "Top × todos os posts"]
-    )
+    tab_tags, tab_users, tab_orgs, tab_reading, tab_all = st.tabs(texts.TABS)
     with tab_tags:
         tags.render(df)
     with tab_users:
@@ -100,7 +88,7 @@ def main():
         collection = load_api_collection(date)
         if collection is not None and not show_dev_team:
             meta_api, posts = collection
-            collection = (meta_api, posts[posts["organization_slug"] != data.DEV_TEAM_SLUG])
+            collection = (meta_api, data.without_dev_team(posts))
         top_vs_all.render(df, collection)
 
 

@@ -144,3 +144,55 @@ def test_high_volume_authors_and_reactions(api_posts):
     overview = metrics.reactions_overview(api_posts)
     assert overview["zero_reactions_pct"] == 65  # 12 spammer + 1 top article with 0 reactions
     assert overview["top_min_reactions"] == 0
+
+
+# ---------------------------------------------------------------- choices shared by both front-ends
+
+
+def test_overview_kpis_and_highlights(articles_df):
+    kpis = {k["label"]: k["value"] for k in metrics.overview_kpis(articles_df)}
+    assert kpis["Artigos"] == "6"
+    assert kpis["Publicados por organizações"] == "67%"  # 4 of 6
+    cards = {c["label"]: c for c in metrics.highlights(articles_df)}
+    assert cards["Mais reagido"]["article"]["title"] == "We're hiring"  # 200 reactions
+    assert cards["Mais reagido"]["metric"] == "200 reações"
+    # pool = reactions >= median (40): 100, 50, 200 -> best comments/reaction is "My AI agent" (60/50)
+    assert cards["Mais conversa por reação"]["article"]["title"] == "My AI agent"
+    assert metrics.author_line(cards["Mais reagido"]["article"]) == "Dave · The DEV Team"
+
+
+def test_chart_rows_choose_points_and_labels(articles_df):
+    authors = metrics.author_chart_rows(metrics.author_summary(articles_df))
+    assert set(authors["author_username"]) == {"alice", "bob"}  # 2+ articles only
+    assert authors["label"].all()
+    tags = metrics.tag_chart_rows(metrics.tag_summary(articles_df))
+    assert set(tags["tag"]) == {"ai", "python"}  # tags in 2+ articles
+    orgs = metrics.org_chart_rows(metrics.organization_summary(articles_df), label_min_articles=2)
+    assert list(orgs.loc[orgs["label"], "organization_name"]) == ["Acme"]
+
+
+def test_with_publisher_and_comparison_rows(articles_df):
+    top = metrics.with_publisher(metrics.top_articles_of_top_authors(articles_df, n_authors=1))
+    assert list(top["publicado_por"]) == ["Acme", "Independente"]
+    table = pd.DataFrame({"tag": list("abcdefgh"), "peso": range(8, 0, -1)})
+    assert list(metrics.comparison_chart_rows(table, head=2, tail=1)["tag"]) == ["a", "b", "h"]
+    assert len(metrics.comparison_chart_rows(table, head=5, tail=5)) == 8  # small table: everything
+
+
+def test_column_format_shared_rules():
+    from labels import column_format
+
+    assert column_format("url")["kind"] == "link"
+    assert column_format("reacoes_mediana") == {"label": "Mediana de reações", "kind": "int", "width": None, "help": None}
+    assert column_format("leitura_mediana")["kind"] == "minutes"
+    assert column_format("peso")["help"].startswith("Quantas vezes")
+    assert column_format("artigos")["kind"] is None  # default display
+
+
+def test_texts_with_numbers(api_posts):
+    import texts
+
+    sentence = texts.organization_sentence(metrics.organization_comparison(api_posts))
+    assert texts.markdown(sentence).startswith("**30,0%** de todos os posts são de organizações, contra **66,7%** do top")
+    assert texts.number(30981) == "30.981"
+    assert texts.times(23.04) == "23,0×"

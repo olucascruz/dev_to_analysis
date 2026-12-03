@@ -25,6 +25,11 @@ GROUP_ORG = "Organização"
 GROUP_INDEPENDENT = "Independente"
 
 
+def without_dev_team(df: pd.DataFrame) -> pd.DataFrame:
+    """The articles/posts that are not from the DEV team's organization (the default view)."""
+    return df[df["organization_slug"] != DEV_TEAM_SLUG]
+
+
 def load_index():
     """Returns data/index.json as a dict, or None if it does not exist or is invalid."""
     try:

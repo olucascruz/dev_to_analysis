@@ -4,16 +4,14 @@ import streamlit as st
 
 import charts
 import metrics
+import texts
 import ui
 from labels import LABELS
 
 
 def render(data: pd.DataFrame) -> None:
     """Reading time ranges x median reactions and comments."""
-    ui.section_header(
-        "Tempo de leitura × engajamento",
-        "Mediana de reações e de comentários por faixa de tempo de leitura estimado pelo dev.to.",
-    )
+    ui.section_header(*texts.HEADERS["reading_time"])
     summary = metrics.reading_time_summary(data)
     col_reactions, col_comments, col_table = st.columns([2, 2, 2])
     with col_reactions:

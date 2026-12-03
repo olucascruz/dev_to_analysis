@@ -2,9 +2,21 @@
 import pandas as pd
 import streamlit as st
 
-from labels import HELP, LABELS
+from labels import LABELS, column_format
+from metrics import author_line
 
 ROW_HEIGHT = 35  # st.dataframe row height in px
+
+# labels.column_format kind -> Streamlit number format
+_NUMBER_FORMATS = {
+    "int": "%.0f",
+    "decimal1": "%.1f",
+    "decimal2": "%.2f",
+    "percent1": "%.1f%%",
+    "percent2": "%.2f%%",
+    "times": "%.1f×",
+    "minutes": "%.0f min",
+}
 
 
 def full_height(df: pd.DataFrame) -> int:
@@ -13,28 +25,17 @@ def full_height(df: pd.DataFrame) -> int:
 
 
 def _default_column(column: str):
-    """How each column is shown by default: label from labels.py, plus format and width."""
-    label, help_text = LABELS.get(column, column), HELP.get(column)
-    if column == "url":
-        return st.column_config.LinkColumn(label, display_text="abrir ↗", width="small")
-    if column == "title":
-        return st.column_config.TextColumn(label, width="large")
-    if column == "rank":
-        return st.column_config.NumberColumn(label, help=help_text, width="small")
-    if column == "comments_per_reaction":
-        return st.column_config.NumberColumn(label, help=help_text, format="%.2f")
-    if column == "minutes_to_read":
-        return st.column_config.NumberColumn(label, format="%d min")
-    if column == "leitura_mediana":
-        return st.column_config.NumberColumn(label, format="%.0f min")
-    if column.endswith("_mediana"):
-        return st.column_config.NumberColumn(label, format="%.0f")
-    if column in ("todos_pct", "top_pct"):
-        return st.column_config.NumberColumn(label, format="%.1f%%")
-    if column == "chance":
-        return st.column_config.NumberColumn(label, help=help_text, format="%.2f%%")
-    if column == "peso":
-        return st.column_config.NumberColumn(label, help=help_text, format="%.1f×")
+    """How each column is shown by default, from labels.column_format (shared with the static site)."""
+    fmt = column_format(column)
+    label, kind, width, help_text = fmt["label"], fmt["kind"], fmt["width"], fmt["help"]
+    if kind == "link":
+        return st.column_config.LinkColumn(label, display_text="abrir ↗", width=width)
+    if kind == "text":
+        return st.column_config.TextColumn(label, width=width, help=help_text)
+    if kind in _NUMBER_FORMATS:
+        # rank keeps Streamlit's plain integer display; the rest use the shared format
+        number_format = None if column == "rank" else _NUMBER_FORMATS[kind]
+        return st.column_config.NumberColumn(label, help=help_text, width=width, format=number_format)
     return label
 
 
@@ -55,13 +56,6 @@ def table(df: pd.DataFrame, height="auto", overrides: dict | None = None) -> Non
     st.dataframe(df, hide_index=True, use_container_width=True, column_config=config, **kwargs)
 
 
-def author_line(row) -> str:
-    """'Jess Lee · The DEV Team', or just the author's name for independent posts."""
-    if row["organization_name"]:
-        return f"{row['author_name']} · {row['organization_name']}"
-    return row["author_name"]
-
-
 def title_markdown(row) -> str:
     """The title as a markdown link to the article (plain text if the extraction has no URL)."""
     title = row["title"].replace("[", "\\[").replace("]", "\\]")
@@ -73,7 +67,7 @@ def highlight_card(label: str, row, metric: str) -> None:
     with st.container(border=True):
         st.caption(label)
         st.markdown(f"#### {title_markdown(row)}")
-        st.markdown(author_line(row))
+        st.markdown(author_line(row))  # shared with the static site
         st.caption(metric)
 
 

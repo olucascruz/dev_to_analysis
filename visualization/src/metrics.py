@@ -228,3 +228,106 @@ def reading_time_comparison(posts: pd.DataFrame) -> pd.DataFrame:
     """Share of every post and of the top per reading time range."""
     table = _share_comparison(posts, posts["minutes_to_read"].map(_reading_range), "faixa")
     return table.set_index("faixa").reindex(list(READING_TIME_RANGES)).dropna(how="all").reset_index()
+
+
+# ---------------------------------------------------------------- choices shared by both front-ends
+#
+# Which articles become highlight cards, which chart points get a label, which tag rows go in
+# the comparison chart: decided here once, used by the Streamlit sections and by export_web.py.
+
+
+def overview_kpis(df: pd.DataFrame) -> list[dict]:
+    """The general numbers at the top: label and value, already formatted."""
+    return [
+        {"label": "Artigos", "value": str(len(df))},
+        {"label": "Publicados por organizações", "value": f"{(df['group'] == GROUP_ORG).mean():.0%}"},
+        {"label": "Mediana de reações", "value": f"{df['number_reactions'].median():.0f}"},
+        {"label": "Mediana de comentários", "value": f"{df['number_comments'].median():.0f}"},
+        {"label": "Mediana de leitura", "value": f"{df['minutes_to_read'].median():.0f} min"},
+    ]
+
+
+def highlights(df: pd.DataFrame) -> list[dict]:
+    """The highlight cards: {"label", "article" (row of df), "metric"}."""
+    most_reacted = df.loc[df["number_reactions"].idxmax()]
+    most_commented = df.loc[df["number_comments"].idxmax()]
+    # Conversation needs a minimum audience, otherwise 3 reactions + 6 comments would win.
+    conversation_pool = df[df["number_reactions"] >= df["number_reactions"].median()]
+    most_conversation = conversation_pool.loc[conversation_pool["comments_per_reaction"].idxmax()]
+    longest_read = df.loc[df["minutes_to_read"].idxmax()]
+    return [
+        {"label": "Mais reagido", "article": most_reacted, "metric": f"{most_reacted['number_reactions']} reações"},
+        {"label": "Mais comentado", "article": most_commented,
+         "metric": f"{most_commented['number_comments']} comentários"},
+        {"label": "Mais conversa por reação", "article": most_conversation,
+         "metric": f"{most_conversation['number_comments']} comentários para "
+                   f"{most_conversation['number_reactions']} reações"},
+        {"label": "Leitura mais longa", "article": longest_read,
+         "metric": f"{longest_read['minutes_to_read']} min de leitura"},
+    ]
+
+
+def author_line(article) -> str:
+    """'Jess Lee · The DEV Team', or just the author's name for independent posts."""
+    if article["organization_name"]:
+        return f"{article['author_name']} · {article['organization_name']}"
+    return article["author_name"]
+
+
+def org_chart_rows(orgs: pd.DataFrame, label_min_articles: int = 3) -> pd.DataFrame:
+    """Organizations chart: every organization; labels on the ones with label_min_articles+ articles."""
+    return orgs.assign(label=orgs["artigos"] >= label_min_articles)
+
+
+def author_chart_rows(authors: pd.DataFrame, min_articles: int = 2) -> pd.DataFrame:
+    """Users chart: authors with min_articles+ articles (with 1 they would all pile up at x=1).
+
+    Labels on the 3 with most articles and the 3 with most total reactions.
+    """
+    rows = authors[authors["artigos"] >= min_articles].copy()
+    labeled = rows.nlargest(3, ["artigos", "reacoes_total"]).index.union(rows.nlargest(3, "reacoes_total").index)
+    rows["label"] = rows.index.isin(labeled)
+    return rows
+
+
+def tag_chart_rows(tags: pd.DataFrame, min_articles: int = 2) -> pd.DataFrame:
+    """Tags chart: tags in min_articles+ articles (1 is noise).
+
+    Labels on the 3 most frequent and the 3 that engage the most (among tags with 5+ articles):
+    labeling every point would overlap.
+    """
+    rows = tags[tags["artigos"] >= min_articles].copy()
+    most_frequent = rows.nlargest(3, "artigos").index
+    most_engaging = rows[rows["artigos"] >= 5].nlargest(3, "reacoes_mediana").index
+    rows["label"] = rows.index.isin(most_frequent.union(most_engaging))
+    return rows
+
+
+def with_publisher(articles: pd.DataFrame) -> pd.DataFrame:
+    """organization_name -> publicado_por, saying "Independente" when there is no organization."""
+    articles = articles.rename(columns={"organization_name": "publicado_por"})
+    articles["publicado_por"] = articles["publicado_por"].replace("", GROUP_INDEPENDENT)
+    return articles
+
+
+def comparison_chart_rows(table: pd.DataFrame, head: int = 12, tail: int = 8) -> pd.DataFrame:
+    """The head most and tail least over-represented rows of a comparison already sorted by weight."""
+    return table if len(table) <= head + tail else pd.concat([table.head(head), table.tail(tail)])
+
+
+# The articles list: columns shown, sort options and the "Publicado por" filter.
+ARTICLE_COLUMNS = [
+    "rank", "title", "url", "author_name", "author_username", "organization_name",
+    "number_reactions", "number_comments", "comments_per_reaction", "minutes_to_read", "tags_text",
+]
+ARTICLE_SORT_OPTIONS = {
+    "Reações": "number_reactions",
+    "Comentários": "number_comments",
+    "Comentários por reação": "comments_per_reaction",
+    "Tempo de leitura": "minutes_to_read",
+}
+
+
+def publisher_options(df: pd.DataFrame) -> list[str]:
+    """'Todos', 'Independente' and the organizations in alphabetical order."""
+    return ["Todos", GROUP_INDEPENDENT] + sorted(df.loc[df["organization_name"] != "", "organization_name"].unique())
