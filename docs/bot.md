@@ -59,6 +59,7 @@ Um erro em um card isolado não interrompe o bot (veja abaixo).
 A lista completa de campos e tipos está em [arquitetura.md](arquitetura.md#campos-de-cada-artigo). Como cada um é extraído:
 
 - **Título**: `innerHTML` do primeiro link, sem `amp;` e com `.strip()`. Os cards carregados pela rolagem trazem quebras de linha e espaços em volta do título.
+- **URL**: `href` desse mesmo primeiro link (`a.crayons-story__hidden-navigation-link`), cortado no `?`. Posts promovidos pelo dev.to vêm com parâmetro de rastreio (ex.: `?bb=264890`). Conferido em 02/12/2026 nos cards iniciais e nos carregados pela rolagem.
 - **Reações** (`get_number_reactions`): dígitos do contador, como inteiro. Se não houver contador, `0`.
 - **Comentários** (`get_number_comments`): procura, entre os links da barra, o que tem `href` terminando em `#comments`, independente da posição dele, e pega os dígitos do texto. Se não houver link ou número ("Add Comment"), `0`.
 - **Tags**: `tag.text[2:]`. O Selenium devolve o texto como `"# discuss"`, então o corte remove o `#` e o espaço.

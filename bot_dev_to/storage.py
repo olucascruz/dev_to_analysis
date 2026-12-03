@@ -18,6 +18,7 @@ from pathlib import Path
 CSV_FIELDS = [
     "id",
     "title",
+    "url",
     "number_reactions",
     "number_comments",
     "tags",

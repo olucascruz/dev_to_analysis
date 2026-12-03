@@ -1,123 +1,150 @@
+"""Leitura das extrações em data/ e agregações usadas pelo painel."""
 import json
 import os
-import matplotlib.pyplot as plt
-from wordcloud import WordCloud
+import re
+from collections import Counter
 
-
-def count_tag_occurrences(tags):
-    """
-    Counts the occurrences of individual tags in a list of tags.
-
-    Args:
-        tags (list): A list containing tags.
-
-    Returns:
-        dict: A dictionary containing the counts of individual tags.
-    """
-    tags_counts = {}
-    for tag in tags:
-        if type(tag) != str:
-            continue
-        split_tags = tag.split(", ")
-
-        for individual_tag  in split_tags:
-            tags_counts[individual_tag] = tags_counts.get(individual_tag, 0) + 1
-    return tags_counts
-
-def get_articles_most_reacted(data, n=5):
-    """
-    Returns the top N articles with the highest number of reactions from the provided DataFrame.
-
-    Args:
-        data (DataFrame): The DataFrame containing the articles data.
-        n (int, optional): The number of top articles to return. Defaults to 5.
-
-    Returns:
-        DataFrame: A DataFrame containing the top N articles with the highest number of reactions.
-    """
-    df_dev_to_sorted_reactions = data.sort_values(by='number_reactions', ascending=False)
-    articles_most_reacted = df_dev_to_sorted_reactions.head(n)
-    return articles_most_reacted   
+import pandas as pd
+from wordcloud import STOPWORDS  # English stopword list, the same one the old word cloud used
 
 DATA_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data"))
+INDEX_PATH = os.path.join(DATA_DIR, "index.json")
+
+GROUP_ORG = "Organização"
+GROUP_INDEPENDENT = "Independente"
 
 
-def get_data_path() -> str:
-    """
-    Returns the path to the 'data.csv' of the latest extraction, read from data/index.json.
-
-    Returns:
-        str: The full path to the CSV file (it may not exist yet).
-    """
-    index_path = os.path.join(DATA_DIR, "index.json")
+def load_index():
+    """Returns data/index.json as a dict, or None if it does not exist or is invalid."""
     try:
-        with open(index_path, encoding="utf-8") as file:
+        with open(INDEX_PATH, encoding="utf-8") as file:
             index = json.load(file)
-        latest = next(e for e in index["extractions"] if e["date"] == index["latest"])
-        return os.path.join(DATA_DIR, os.path.normpath(latest["csv"]))
-    except (OSError, ValueError, KeyError, StopIteration):
-        # No extraction yet: return the expected index path, so the error message points to it.
-        return index_path
+        return index if index.get("extractions") else None
+    except (OSError, ValueError):
+        return None
 
 
-def plot_bar_chart(st, labels, sizes, title, xlabel = "Items", ylabel="Occurrences") -> None:
+def load_extraction(json_relative_path: str):
+    """Loads one extraction (path relative to data/). Returns (metadata, DataFrame)."""
+    with open(os.path.join(DATA_DIR, os.path.normpath(json_relative_path)), encoding="utf-8") as file:
+        doc = json.load(file)
+    df = pd.DataFrame(doc["articles"])
+    if "url" not in df:  # extractions made before the bot collected the article URL
+        df["url"] = None
+    df["rank"] = range(1, len(df) + 1)
+    df["group"] = df["organization_slug"].map(lambda slug: GROUP_ORG if slug else GROUP_INDEPENDENT)
+    # Comments per reaction: > 1 means the article generated more conversation than applause.
+    df["comments_per_reaction"] = (df["number_comments"] / df["number_reactions"].where(df["number_reactions"] > 0)).round(2)
+    df["tags_text"] = df["tags"].map(lambda tags: ", ".join(tags))
+    meta = {key: value for key, value in doc.items() if key != "articles"}
+    return meta, df
+
+
+def group_summary(df: pd.DataFrame) -> pd.DataFrame:
+    """Organization vs independent: number of articles and medians."""
+    return (
+        df.groupby("group")
+        .agg(
+            artigos=("id", "count"),
+            reacoes_mediana=("number_reactions", "median"),
+            comentarios_mediana=("number_comments", "median"),
+            leitura_mediana=("minutes_to_read", "median"),
+        )
+        .reindex([GROUP_ORG, GROUP_INDEPENDENT])
+        .dropna(how="all")
+        .reset_index()
+    )
+
+
+def organization_summary(df: pd.DataFrame) -> pd.DataFrame:
+    """One row per organization: articles, authors and reactions."""
+    orgs = df[df["organization_slug"] != ""]
+    return (
+        orgs.groupby("organization_name")
+        .agg(
+            artigos=("id", "count"),
+            autores=("author_username", "nunique"),
+            reacoes_total=("number_reactions", "sum"),
+            reacoes_mediana=("number_reactions", "median"),
+            comentarios_total=("number_comments", "sum"),
+        )
+        .sort_values(["artigos", "reacoes_total"], ascending=False)
+        .reset_index()
+    )
+
+
+def author_summary(df: pd.DataFrame) -> pd.DataFrame:
+    """One row per author: articles, organizations they published for, and reactions."""
+
+    def publishers(names: pd.Series) -> str:
+        # "Independente" for posts without organization; organizations in alphabetical order.
+        labels = {name if name else GROUP_INDEPENDENT for name in names}
+        return ", ".join(sorted(labels - {GROUP_INDEPENDENT}) + sorted(labels & {GROUP_INDEPENDENT}))
+
+    return (
+        df.groupby("author_username")
+        .agg(
+            author_name=("author_name", "first"),
+            organizacoes=("organization_name", publishers),
+            artigos=("id", "count"),
+            reacoes_total=("number_reactions", "sum"),
+            reacoes_mediana=("number_reactions", "median"),
+            comentarios_total=("number_comments", "sum"),
+        )
+        .sort_values(["artigos", "reacoes_total"], ascending=False)
+        .reset_index()
+    )
+
+
+def top_articles_of_top_organizations(df: pd.DataFrame, n_orgs: int = 5, n_articles: int = 3) -> pd.DataFrame:
+    """The n_articles most reacted articles of each of the n_orgs organizations with most articles in the top.
+
+    Organizations keep the order of organization_summary (articles, then total reactions).
     """
-    Plots a bar chart.
+    top_orgs = organization_summary(df)["organization_name"].head(n_orgs).tolist()
+    rows = [
+        df[df["organization_name"] == org].nlargest(n_articles, "number_reactions")
+        for org in top_orgs
+    ]
+    if not rows:
+        return df.head(0)
+    return pd.concat(rows)[["organization_name", "title", "number_reactions", "number_comments", "url"]]
 
-    Args:
-        st (streamlit): Streamlit object for displaying the chart.
-        labels (list): List of labels for the bars.
-        sizes (list): List of sizes (values) for the bars.
-        title (str): Title of the chart.
-        xlabel (str): Label for the x-axis
-        ylabel (str): Label for the y-axis
 
+def tag_summary(df: pd.DataFrame) -> pd.DataFrame:
+    """One row per tag: articles and median reactions/comments."""
+    tags = df.explode("tags").dropna(subset=["tags"])
+    return (
+        tags.groupby("tags")
+        .agg(
+            artigos=("id", "count"),
+            reacoes_mediana=("number_reactions", "median"),
+            comentarios_mediana=("number_comments", "median"),
+        )
+        .sort_values(["artigos", "reacoes_mediana"], ascending=False)
+        .reset_index()
+        .rename(columns={"tags": "tag"})
+    )
+
+
+# Words like "c++", "c#", "node.js" and "don't" stay whole; surrounding punctuation is dropped.
+WORD_PATTERN = re.compile(r"\w[\w+#'.-]*[\w+#]|\w")
+
+
+def top_title_words(titles: pd.Series, n: int = 10) -> pd.DataFrame:
+    """The n most frequent words in the titles, ignoring English stopwords and pure numbers.
+
+    Counting is case-insensitive; each word is shown in its most common spelling (e.g. "AI").
     """
-    # Create the bar chart
-    figure = plt.figure(figsize=(10, 6))
-    bars = plt.bar(labels, sizes, color='skyblue')
-
-    # Add labels and title
-    plt.xlabel(xlabel)
-    plt.ylabel(ylabel)
-    plt.title(title)
-
-    # Rotate x-axis labels for better readability
-    plt.xticks(rotation=45, ha='right')
-
-    # Add value labels on top of bars
-    for bar, size in zip(bars, sizes):
-        plt.text(bar.get_x() + bar.get_width() / 2, bar.get_height(), str(size), ha='center', va='bottom')
-
-    # Display the chart
-    plt.tight_layout()
-    st.pyplot(figure)
-
-
-def plot_wordcloud(st, words:str)-> None:
-    """
-    Plots a wordcloud.
-
-    Args:
-        st (streamlit): Streamlit object for displaying the chart.
-        words (str): Str with all words separate for ' ' (white space) 
-    """
-    # Generate a word cloud object
-    wordcloud = WordCloud(width=800, height=400, background_color='white').generate(words)
-
-    # Plot the word cloud
-    figure = plt.figure(figsize=(10, 5))
-    plt.imshow(wordcloud, interpolation='bilinear')
-    plt.axis('off')
-    st.pyplot(figure)
-
-def add_blank_spaces(st, num_spaces=4):
-    """
-    Adds blank spaces to the Streamlit app.
-
-    Args:
-        st (streamlit): Streamlit object for adding elements to the app.
-        num_spaces (int, optional): The number of blank spaces to add. Defaults to 4.
-    """
-    for _ in range(num_spaces):
-        st.markdown('##')
+    counts, spellings = Counter(), {}
+    for title in titles:
+        for word in WORD_PATTERN.findall(title):
+            key = word.lower()
+            if key in STOPWORDS or key.isdigit() or len(key) < 2:
+                continue
+            counts[key] += 1
+            spellings.setdefault(key, Counter())[word] += 1
+    return pd.DataFrame(
+        [(spellings[key].most_common(1)[0][0], total) for key, total in counts.most_common(n)],
+        columns=["palavra", "ocorrencias"],
+    )

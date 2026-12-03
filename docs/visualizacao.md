@@ -3,57 +3,72 @@
 ## Como executar
 
 ```powershell
-cd visualization\src
-uv run streamlit run streamlit.py
+uv run streamlit run visualization\src\streamlit.py
 ```
 
-Como os caminhos são calculados a partir do próprio arquivo, o painel também pode ser aberto de outra pasta, como a raiz do repositório: `uv run streamlit run visualization\src\streamlit.py`. O bot já precisa ter gerado pelo menos uma extração em `data/`. O painel mostra sempre a **mais recente** (`latest` em `data/index.json`).
+Os caminhos são calculados a partir do próprio arquivo. Por isso o painel também roda de dentro da pasta, com `cd visualization\src` e depois `uv run streamlit run streamlit.py`. Antes, o bot precisa ter gerado pelo menos uma extração em `data/`.
 
-## `streamlit.py`
+## Arquivos
 
-### Carregamento
-
-- O `style.css` é lido pelo caminho absoluto `CSS_PATH`, ao lado do script. Se não for encontrado, o terminal mostra `[aviso] style.css não carregado: ...` e o painel continua com o estilo padrão do Streamlit.
-- `load_data()` (com `@st.cache_data`) lê o CSV pelo caminho de `utils.get_data_path()`. Se o arquivo não existir, a página mostra um **erro** com o caminho esperado e o comando para rodar o bot, e para de renderizar (`st.stop()`).
-- Tags vazias (lidas como `NaN`) são convertidas em string vazia.
-
-### Layout
-
-Página larga (`layout="wide"`, título da aba "dev.to top week") com duas colunas iguais.
-
-**Coluna 1**
-
-1. Título "Dados - Dev.to top week".
-2. **Mais reagidos**: os 5 artigos com mais reações, com a contagem de cada um.
-3. "TAGS:" com as 5 tags mais comuns entre esses 5 artigos.
-4. **Tag com maior frequência**: a tag mais comum no conjunto inteiro.
-5. **As tags mais frequentes**: gráfico de barras com as 10 tags mais comuns.
-6. Nuvem de palavras das tags.
-
-**Coluna 2**
-
-1. **Média do tempo de leitura**: média de `minutes_to_read`, arredondada.
-2. **Mais comentados**: os 5 artigos com mais comentários, com a contagem de cada um.
-3. "TAGS:" com as 5 tags mais comuns entre esses 5 artigos.
-4. **Palavras mais frequentes nos títulos**: nuvem de palavras dos títulos.
-
-Os rankings percorrem as linhas do DataFrame já ordenado (`iterrows()`), então cada posição mostra o título e a contagem da mesma linha, mesmo que haja títulos repetidos.
-
-## `utils.py`
-
-| Função | O que faz |
+| Arquivo | Papel |
 |---|---|
-| `count_tag_occurrences(tags)` | Recebe uma série de strings `"a, b, c"` e devolve um `dict` tag → contagem. Ignora valores que não são string. |
-| `get_articles_most_reacted(data, n=5)` | Os `n` artigos com mais reações. |
-| `get_data_path()` | Lê `data/index.json` e devolve o caminho absoluto do `data.csv` da extração mais recente. Se o índice não existir ou estiver inválido, devolve o caminho do próprio `index.json`, para que a mensagem de erro do painel aponte para ele. |
-| `plot_bar_chart(st, labels, sizes, title, xlabel, ylabel)` | Gráfico de barras em matplotlib (azul-claro, rótulos inclinados 45° e valor sobre cada barra), exibido com `st.pyplot`. |
-| `plot_wordcloud(st, words)` | Nuvem de palavras 800×400 com fundo branco, exibida com `st.pyplot`. |
-| `add_blank_spaces(st, num_spaces=4)` | Insere `num_spaces` espaçadores (`st.markdown('##')`) para alinhar as colunas. |
+| `streamlit.py` | Layout da página, filtros e cards de destaque |
+| `utils.py` | Leitura de `data/index.json` e das extrações, agregações (grupos, organizações, tags) e palavras mais frequentes nos títulos |
+| `charts.py` | Gráficos em Altair, todos com tooltip |
+| `style.css` | Fonte do sistema, cor do texto e espaçamentos |
+| `.streamlit/config.toml` | Tema claro fixo. Há uma cópia na raiz do repositório porque o Streamlit lê o arquivo do diretório de onde é executado. |
 
-## `style.css`
+## Dados
 
-- Importa a fonte **Roboto** do Google Fonts (por isso precisa de internet para carregar a fonte).
-- Fonte de 12px, cor `#091747`.
-- Ajusta o padding do `.block-container` (5rem nas laterais, quase zero em cima e embaixo).
+- `utils.load_index()` lê `data/index.json`. Se o arquivo não existir ou estiver inválido, a página mostra um **erro** com o caminho esperado e o comando para rodar o bot, e para de renderizar (`st.stop()`).
+- O seletor **Extração**, no canto superior direito, lista as datas do índice com a mais recente primeiro.
+- `utils.load_extraction(json)` lê o `data.json` da data escolhida (cacheado com `@st.cache_data`) e acrescenta as colunas abaixo.
 
-O CSS é injetado com `st.markdown(..., unsafe_allow_html=True)`.
+| Coluna | Significado |
+|---|---|
+| `rank` | Posição do artigo na página do dev.to (1 = primeiro card) |
+| `group` | `Organização` se o artigo foi publicado "for" uma organização; `Independente` caso contrário |
+| `comments_per_reaction` | Comentários ÷ reações. Acima de 1, o artigo teve mais conversa do que aplauso. |
+| `tags_text` | Tags juntadas por vírgula, para exibir na tabela |
+
+## Layout (de cima para baixo)
+
+1. **Cabeçalho**: título, quantidade de artigos, data e hora da coleta e fonte.
+2. **Números gerais**: artigos, % publicados por organizações, medianas de reações, comentários e tempo de leitura. O painel usa medianas porque poucos artigos muito reagidos puxariam a média para cima.
+3. **Destaques**: quatro cards com o **título do artigo em evidência** (link para o artigo), autor (`nome (@usuário) · for organização`) e a métrica que o destacou.
+   - Mais reagido.
+   - Mais comentado.
+   - Mais conversa por reação: só concorrem os artigos com reações acima da mediana, senão um artigo com 3 reações e 6 comentários ganharia.
+   - Leitura mais longa.
+4. **Artigos**: tabela com todos os artigos, pensada para minerar os melhores.
+   - Filtros: busca no título, tags (o artigo precisa ter **todas** as escolhidas), "Publicado por" (todos, independentes ou uma organização) e ordenação.
+   - Colunas: posição, título, link ("abrir ↗"), autor, usuário, organização, reações (com barra), comentários, comentários por reação, leitura e tags.
+5. **Organização vs. independente**: tabela com contagem e medianas por grupo, ao lado de um gráfico de pontos (um ponto por artigo, com traço na mediana).
+6. **Organizações: volume × engajamento**: dispersão com artigos no top (x), mediana de reações (y) e total de reações (tamanho do ponto). Só organizações com 3+ artigos têm rótulo. Ao lado, a tabela com os valores.
+   - Abaixo, uma tabela com os **3 artigos mais reagidos das 5 organizações com mais artigos no top**: organização, título, reações, comentários e link (`utils.top_articles_of_top_organizations`). Empates no número de artigos são desfeitos pelo total de reações.
+7. **Autores: volume × engajamento**: o mesmo gráfico, por autor (`utils.author_summary`).
+   - Só entram no gráfico os autores com 2+ artigos; com 1 artigo, todos se amontoariam em x = 1.
+   - Têm rótulo os 3 autores com mais artigos e os 3 com mais reações no total.
+   - A tabela ao lado lista todos os autores, com "Publicou por": as organizações em que o autor publicou, mais "Independente" se também publicou sem organização.
+8. **Tags: popularidade × engajamento**: dispersão com artigos com a tag (x, escala logarítmica) e mediana de reações (y).
+   - Tags que aparecem em 1 artigo só ficam de fora.
+   - Têm rótulo as 3 tags mais frequentes e as 3 que mais engajam (entre as que têm 5+ artigos); as demais aparecem no tooltip e na tabela ao lado.
+9. **Palavras mais frequentes nos títulos**: tabela com as 10 palavras mais frequentes e o número de ocorrências de cada uma (`utils.top_title_words`).
+   - A contagem não diferencia maiúsculas; cada palavra aparece na grafia mais comum (ex.: "AI").
+   - Ficam de fora as stopwords em inglês (a lista `STOPWORDS` do pacote `wordcloud`) e os números.
+   - Palavras com símbolos, como "c++", "c#" e "node.js", ficam inteiras.
+   - Não há agrupamento por radical: "Agent" e "Agents" contam separado.
+
+## Cores e acessibilidade
+
+- Paleta validada com o validador da skill de dataviz (modo claro, todos os pares):
+  - azul `#257de0` para série única e "Organização";
+  - laranja `#f47230` para "Independente".
+- O laranja tem contraste abaixo de 3:1 com o fundo branco. Para compensar, todo gráfico com as duas cores tem legenda ou rótulo de eixo nomeando o grupo, tooltip e uma tabela com os mesmos números.
+- Grade e eixos em cinza claro (`#e7e7e7` / `#c2c2c2`), textos em `#191919` e `#666666`.
+- O tema do Streamlit fica fixo em **claro** (`.streamlit/config.toml`), porque a paleta foi validada para fundo claro e os gráficos têm fundo branco.
+
+## Dependências
+
+- O Altair vem junto com o Streamlit.
+- O `st.dataframe` usa o `pyarrow`, fixado em `<26` no `pyproject.toml`. O pyarrow 26 exige NumPy 2 sem declarar isso no pacote, e o projeto está em `numpy<2`.

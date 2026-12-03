@@ -81,9 +81,10 @@ Esses comandos atualizam o `pyproject.toml` e o `uv.lock` juntos. Commite os doi
 | `setuptools` | sem versão fixa | Fornece o módulo `distutils`, removido no Python 3.12, que o `undetected-chromedriver` (dependência do BotCity 1.x) importa. Sem ele, `import botcity.web` falha com `ModuleNotFoundError: No module named 'distutils'` |
 | `pandas` | 2.2.1 | Leitura e manipulação do CSV |
 | `numpy` | < 2 | pandas 2.2.1 foi compilado para numpy 1.x |
-| `streamlit` | 1.33.0 | Painel |
+| `streamlit` | 1.33.0 | Painel (traz o Altair, usado nos gráficos do painel) |
+| `pyarrow` | < 26 | Usado pelo `st.dataframe`. O pyarrow 26 exige numpy 2 sem declarar isso no pacote |
 | `matplotlib` | 3.8.4 | Gráficos |
-| `wordcloud` | 1.9.3 | Nuvens de palavras |
+| `wordcloud` | 1.9.3 | Nuvens de palavras do notebook; o painel usa só a lista de stopwords |
 
 ### Grupo `dev`
 

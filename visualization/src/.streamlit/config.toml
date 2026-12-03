@@ -1,0 +1,10 @@
+# Tema do painel. Os gráficos usam a paleta validada para fundo claro,
+# então o tema é fixo em claro (não segue o tema do sistema).
+# O Streamlit lê este arquivo do diretório de onde é executado: há uma cópia
+# igual em .streamlit/ na raiz do repositório para quem roda de lá.
+[theme]
+base = "light"
+primaryColor = "#257de0"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f9f9f9"
+textColor = "#191919"

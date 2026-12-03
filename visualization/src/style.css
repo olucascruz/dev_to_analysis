@@ -1,15 +1,29 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100&display=swap'); 
-
+/* Fonte do sistema e tinta principal da paleta (#191919) */
 html, body, [class*="css"] {
-    font-family: 'Roboto', sans-serif; 
-    font-size: 12px;
-    font-weight: 500;
-    color: #091747;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #191919;
 }
 
 .block-container {
-    padding-top: 0.5rem;
-    padding-bottom: 0rem;
-    padding-left: 5rem;
-    padding-right: 5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+    padding-left: 4rem;
+    padding-right: 4rem;
+}
+
+/* Títulos dos artigos nos destaques: em evidência, sem margem extra */
+[data-testid="stVerticalBlockBorderWrapper"] h4 {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    line-height: 1.3;
+}
+
+/* Título-link: cor do texto, sublinhado só ao passar o mouse */
+[data-testid="stVerticalBlockBorderWrapper"] h4 a {
+    color: #191919;
+    text-decoration: none;
+}
+[data-testid="stVerticalBlockBorderWrapper"] h4 a:hover {
+    color: #257de0;
+    text-decoration: underline;
 }

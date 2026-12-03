@@ -14,6 +14,7 @@ dependencies = [
     "pandas==2.2.1",
     "numpy<2",                    # pandas 2.2.1 foi compilado para numpy 1.x
     "streamlit==1.33.0",
+    "pyarrow<26",                 # usado pelo st.dataframe; o pyarrow 26 exige numpy 2 (sem declarar no pacote)
     "matplotlib==3.8.4",
     "wordcloud==1.9.3",
 ]

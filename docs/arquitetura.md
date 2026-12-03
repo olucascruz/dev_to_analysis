@@ -22,9 +22,11 @@ dev_to_analysis/
 │     └─ data.csv
 ├─ visualization/
 │  └─ src/
-│     ├─ streamlit.py          # Painel
-│     ├─ utils.py              # Leitura dos dados, contagens e gráficos
-│     └─ style.css             # Estilo do painel
+│     ├─ streamlit.py          # Painel (layout, filtros, destaques)
+│     ├─ utils.py              # Leitura das extrações e agregações
+│     ├─ charts.py             # Gráficos em Altair
+│     ├─ style.css             # Estilo do painel
+│     └─ .streamlit/config.toml  # Tema claro (cópia também na raiz)
 ├─ docs/                       # Esta documentação
 ├─ pyproject.toml              # Dependências do projeto (uv)
 ├─ uv.lock                     # Versões exatas das dependências
@@ -52,7 +54,7 @@ Veja [ambiente.md](ambiente.md) para os detalhes do ambiente.
        │
        ▼
  visualization/src/streamlit.py
-   (extração mais recente, via utils.get_data_path() e data/index.json)
+   (qualquer extração do data/index.json, escolhida no seletor; padrão: a mais recente)
 ```
 
 As partes se comunicam só pelos arquivos em `data/`. Não há banco de dados, agendamento nem API.
@@ -106,6 +108,7 @@ Os mesmos artigos em formato plano, em UTF-8 e com cabeçalho. As tags ficam em 
 |---|---|---|---|
 | `id` | inteiro | atributo `data-feed-content-id` | ID do artigo no dev.to |
 | `title` | texto | `innerHTML` do primeiro `<a>` | Sem `amp;` (`&amp;` → `&`) e sem espaços nas pontas |
+| `url` | texto | `href` do primeiro `<a>` (`a.crayons-story__hidden-navigation-link`) | Sem query string (posts promovidos vêm com `?bb=...`). Extrações anteriores a este campo não o têm. |
 | `number_reactions` | inteiro | `.aggregate_reactions_counter` | `0` se não houver contador |
 | `number_comments` | inteiro | link de `.crayons-story__details` com `href` terminando em `#comments` | `0` se não houver link ou número |
 | `tags` | lista de textos | links em `.crayons-story__tags` | Sem o `#` |

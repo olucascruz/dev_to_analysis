@@ -66,9 +66,13 @@ def get_author_and_organization(story) -> dict:
 
 def scrape_story(story) -> dict:
     """Extracts the data of a single article card."""
-    title = story.find_element(By.TAG_NAME, "a").get_attribute("innerHTML")
+    # The first link of the card (crayons-story__hidden-navigation-link) has the title and the article URL.
+    link = story.find_element(By.TAG_NAME, "a")
+    title = link.get_attribute("innerHTML")
     # Cards loaded by scrolling have line breaks and indentation around the title.
     title = title.replace("amp;", "").strip()
+    # Promoted cards carry tracking parameters (e.g. ?bb=264890); keep only the article address.
+    url = link.get_attribute("href").split("?")[0]
 
     div_with_tags = story.find_element(By.CLASS_NAME, "crayons-story__tags")
     tags = div_with_tags.find_elements(By.TAG_NAME, "a")
@@ -83,6 +87,7 @@ def scrape_story(story) -> dict:
     return {
         "id": int(story.get_attribute("data-feed-content-id")),
         "title": title,
+        "url": url,
         "number_reactions": get_number_reactions(story),
         "number_comments": get_number_comments(story),
         "tags": list_tags,

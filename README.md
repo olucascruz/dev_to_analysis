@@ -45,6 +45,8 @@ A documentação completa está em [docs/](docs/README.md).
 dev_to_analysis
 ├─ .gitignore
 ├─ .python-version
+├─ .streamlit
+│  └─ config.toml
 ├─ bot_dev_to
 │  ├─ analysis.ipynb
 │  ├─ bot.py
@@ -69,6 +71,9 @@ dev_to_analysis
 ├─ uv.lock
 └─ visualization
    └─ src
+      ├─ .streamlit
+      │  └─ config.toml
+      ├─ charts.py
       ├─ streamlit.py
       ├─ style.css
       └─ utils.py
