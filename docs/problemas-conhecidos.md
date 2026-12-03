@@ -6,20 +6,20 @@ Levantamento iniciado em 02/12/2026. Itens corrigidos vão para a subseção "Re
 
 | # | Problema | Onde | Efeito |
 |---|---|---|---|
-| B2 | Não há tratamento de erro em `main()` | `bot.py` | Uma falha fora da raspagem dos cards (navegador, gravação) deixa o navegador aberto |
-| B3 | Linhas com erro são descartadas sem aviso | `bot.py`, `except: continue` | O CSV pode ficar incompleto sem que ninguém perceba |
 | B5 | Só lê os artigos da primeira carga da página | `scraping_data.py` | Sem rolagem, os artigos carregados depois ficam de fora |
 | B6 | Seletores e cortes de texto fixos | `scraping_data.py` (`[2:]`, `[:-9]`, classes CSS) | **Verificado em 02/12/2026: os cortes funcionam** (`"# discuss"` → `discuss`, `"7 min read"` → `7`). Risco só se o dev.to mudar o HTML ou o idioma
-| B7 | `results/` é relativa ao diretório atual | `bot.py` | Rodar o bot de outra pasta grava os resultados onde o painel não os encontra |
-| B8 | `download_folder_path` aponta para `bot_dev_to\results` | `config/bot_config.py` | Não bate com a pasta real; não quebra nada porque o bot não baixa arquivos |
-| B9 | `json.dump` sem `encoding` | `bot.py` | Usa a codificação padrão do sistema (inofensivo hoje porque `ensure_ascii=True`) |
 
 ### Resolvidos
 
 | # | Problema | Solução |
 |---|---|---|
 | B1 | Comentários lidos pela posição `a[1]` e reações sem valor padrão | O link de comentários é achado pelo `href` (`#comments`); sem contador ou link, o valor é `"0"`; cada card fica num `try` próprio e, se falhar, é ignorado com aviso. Testado em `/top/week` e `/latest` |
+| B2 | Sem tratamento de erro em `main()`: uma falha deixava o navegador aberto | Fluxo dentro de `try/finally`, com `stop_browser()` no `finally`. Testado com uma falha simulada: o chromedriver foi encerrado |
+| B3 | Linhas do CSV com erro eram descartadas sem aviso | Cada falha gera `[aviso] artigo <id> não gravado no CSV`, e o resumo final mostra coletados e gravados |
 | B4 | Lista vazia quebrava a gravação (`IndexError`) | `bot.py` avisa, fecha o navegador e sai com código 1 sem gravar nada |
+| B7 | `results/` era relativa ao diretório atual | `RESULTS_DIR` em `config/bot_config.py`, calculado a partir de `__file__`. Testado rodando da raiz do repositório |
+| B8 | `download_folder_path` não batia com a pasta real | Passou a usar `RESULTS_DIR` |
+| B9 | `json.dump` sem `encoding` | Grava em UTF-8 |
 | B10 | `webdriver-manager` 4.0.1 devolvia o caminho de `THIRD_PARTY_NOTICES.chromedriver` em vez de `chromedriver.exe`, e o bot não abria o Chrome (`WinError 193`) | Atualizado para 4.1.2. Veja em [ambiente.md](ambiente.md#chromedriver) como limpar o cache, se o erro voltar |
 
 ## Painel

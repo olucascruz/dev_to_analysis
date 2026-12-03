@@ -1,6 +1,11 @@
 from botcity.web import WebBot, Browser, PageLoadStrategy
 from botcity.web.browsers.chrome import default_options
 from webdriver_manager.chrome import ChromeDriverManager
+from pathlib import Path
+
+# bot_dev_to/results, independente do diretório de onde o bot é executado
+RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
+
 
 def webbot_config(webbot: WebBot, headless: bool = False) -> WebBot:
     """
@@ -22,7 +27,7 @@ def webbot_config(webbot: WebBot, headless: bool = False) -> WebBot:
 
     def_options = default_options(
         headless=webbot.headless,
-        download_folder_path=r"bot_dev_to\results",
+        download_folder_path=str(RESULTS_DIR),
         user_data_dir=None,  # Informing None here will generate a temporary directory
         page_load_strategy=PageLoadStrategy.NORMAL
     )

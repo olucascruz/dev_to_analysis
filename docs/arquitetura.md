@@ -64,5 +64,5 @@ Cada artigo vira um registro com estes campos:
 | `tags` | links em `.crayons-story__tags` | texto | Tags separadas por `", "`, sem o `#` |
 | `minutes_to_read` | texto do `<small>` | inteiro | Ex.: `"5 min read"` → `"5"` |
 
-- **JSON** (`data.json`): lista de objetos. As tags já estão unidas em string, e o arquivo é gravado com a codificação padrão do sistema.
+- **JSON** (`data.json`): lista de objetos. As tags já estão unidas em string, e o arquivo é gravado em UTF-8 (caracteres não ASCII, como emojis nos títulos, aparecem escapados como `\uXXXX`).
 - **CSV** (`data.csv`): UTF-8, com cabeçalho e as colunas na ordem da tabela acima.

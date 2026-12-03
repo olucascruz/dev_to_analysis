@@ -8,15 +8,19 @@ Projeto criado a partir do template **BotCity Web**. Usa a classe `WebBot`, que 
 
 1. Cria um `WebBot` e o configura com `webbot_config()` (veja abaixo).
 2. Abre `https://dev.to/top/week` e maximiza a janela.
-3. Chama `devto_scraping_data(webbot)` para obter a lista de artigos. Se a lista vier vazia, imprime `[erro] nenhum artigo coletado...`, fecha o navegador e encerra com código de saída 1, sem gravar arquivos.
+3. Chama `devto_scraping_data(webbot)` para obter a lista de artigos. Se a lista vier vazia, imprime `[erro] nenhum artigo coletado...` e encerra com código de saída 1, sem gravar arquivos.
 4. Converte a lista de tags de cada artigo em uma string separada por `", "`.
-5. Cria `results/` (`os.makedirs(..., exist_ok=True)`) **relativo ao diretório atual**.
-6. Grava `results/data.json` com `json.dump`.
-7. Grava `results/data.csv` com `csv.DictWriter`, usando as chaves do primeiro artigo como cabeçalho. Se uma linha der erro ao ser gravada, ela é ignorada (`except: continue`).
-8. Imprime a lista e a quantidade de artigos no console.
-9. Espera 3 segundos e fecha o navegador.
+5. Cria a pasta `RESULTS_DIR` (`bot_dev_to/results/`, veja abaixo).
+6. Grava `data.json` em UTF-8 com `json.dump`.
+7. Grava `data.csv` em UTF-8 com `csv.DictWriter`, usando as chaves do primeiro artigo como cabeçalho. Se uma linha der erro, ela não é gravada, e o bot imprime `[aviso] artigo <id> não gravado no CSV: <erro>`.
+8. Imprime a lista e o resumo `N artigos coletados, M gravados no CSV em <pasta>`.
+9. Espera 3 segundos.
 
-Um erro em um card isolado não interrompe o bot (veja abaixo). Já um erro fora da raspagem dos cards (abrir o navegador, gravar arquivos) encerra o bot, e o navegador pode ficar aberto.
+Todo o fluxo fica dentro de um `try/finally`: **o navegador é sempre fechado**, inclusive quando há erro ou saída antecipada. A exceção, se houver, continua aparecendo no console.
+
+Um erro em um card isolado não interrompe o bot (veja abaixo).
+
+Como os caminhos são calculados a partir do próprio arquivo, o bot pode ser executado de qualquer pasta (por exemplo, `uv run python bot_dev_to\bot.py` na raiz do repositório). Os resultados sempre vão para `bot_dev_to/results/`.
 
 ## `scraping_data.py` — extração
 
@@ -48,6 +52,8 @@ O módulo usa a API `find_element_by_*` / `find_elements_by_*`, que só existe n
 
 ## `config/bot_config.py` — configuração
 
+O módulo define **`RESULTS_DIR`**: o caminho absoluto de `bot_dev_to/results/`, calculado a partir de `__file__`. É a pasta onde o bot grava `data.json` e `data.csv`.
+
 `webbot_config(webbot, headless=False) -> WebBot`
 
 | Configuração | Valor |
@@ -56,7 +62,7 @@ O módulo usa a API `find_element_by_*` / `find_elements_by_*`, que só existe n
 | Driver | baixado automaticamente com `webdriver_manager` (`ChromeDriverManager().install()`) |
 | Headless | `False` por padrão (o navegador aparece na tela) |
 | Perfil | temporário (`user_data_dir=None`) |
-| Pasta de download | `bot_dev_to\results` (relativa; o bot não faz downloads) |
+| Pasta de download | `RESULTS_DIR` (o bot não faz downloads) |
 | Estratégia de carregamento | `PageLoadStrategy.NORMAL` |
 | Argumento extra | `--incognito` |
 
@@ -78,4 +84,4 @@ cd bot_dev_to
 uv run python bot.py
 ```
 
-O comando precisa ser executado **de dentro de `bot_dev_to/`**, para que `results/` seja criada no lugar onde o painel e o notebook esperam encontrá-la.
+O bot também pode ser executado de outra pasta, como a raiz do repositório (`uv run python bot_dev_to\bot.py`). Os resultados sempre vão para `bot_dev_to/results/`.
