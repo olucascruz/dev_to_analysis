@@ -4,7 +4,7 @@ Esta pasta descreve o projeto **no estado em que ele se encontra**. Nada aqui de
 
 ## O que o projeto faz
 
-1. Um **bot** (BotCity + Selenium/Chrome) abre `https://dev.to/top/week`, lê os artigos listados na página e salva os dados em `bot_dev_to/results/data.csv` e `data.json`.
+1. Um **bot** (BotCity + Selenium/Chrome) abre `https://dev.to/top/week`, rola a página, lê os artigos (incluindo autor e organização) e salva cada extração em `data/<data>/` (`data.json` e `data.csv`), registrando-a em `data/index.json`.
 2. Um **painel Streamlit** lê esse CSV e mostra rankings, tags mais frequentes, tempo médio de leitura e nuvens de palavras.
 3. Um **notebook Jupyter** (`analysis.ipynb`) contém a análise exploratória que deu origem ao painel.
 

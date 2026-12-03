@@ -7,7 +7,7 @@ cd visualization\src
 uv run streamlit run streamlit.py
 ```
 
-Como os caminhos são calculados a partir do próprio arquivo, o painel também pode ser aberto de outra pasta, como a raiz do repositório: `uv run streamlit run visualization\src\streamlit.py`. O bot já precisa ter gerado `bot_dev_to/results/data.csv`.
+Como os caminhos são calculados a partir do próprio arquivo, o painel também pode ser aberto de outra pasta, como a raiz do repositório: `uv run streamlit run visualization\src\streamlit.py`. O bot já precisa ter gerado pelo menos uma extração em `data/`. O painel mostra sempre a **mais recente** (`latest` em `data/index.json`).
 
 ## `streamlit.py`
 
@@ -45,7 +45,7 @@ Os rankings percorrem as linhas do DataFrame já ordenado (`iterrows()`), então
 |---|---|
 | `count_tag_occurrences(tags)` | Recebe uma série de strings `"a, b, c"` e devolve um `dict` tag → contagem. Ignora valores que não são string. |
 | `get_articles_most_reacted(data, n=5)` | Os `n` artigos com mais reações. |
-| `get_data_path()` | Caminho absoluto de `../../bot_dev_to/results/data.csv`, calculado a partir de `__file__`. |
+| `get_data_path()` | Lê `data/index.json` e devolve o caminho absoluto do `data.csv` da extração mais recente. Se o índice não existir ou estiver inválido, devolve o caminho do próprio `index.json`, para que a mensagem de erro do painel aponte para ele. |
 | `plot_bar_chart(st, labels, sizes, title, xlabel, ylabel)` | Gráfico de barras em matplotlib (azul-claro, rótulos inclinados 45° e valor sobre cada barra), exibido com `st.pyplot`. |
 | `plot_wordcloud(st, words)` | Nuvem de palavras 800×400 com fundo branco, exibida com `st.pyplot`. |
 | `add_blank_spaces(st, num_spaces=4)` | Insere `num_spaces` espaçadores (`st.markdown('##')`) para alinhar as colunas. |

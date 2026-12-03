@@ -1,6 +1,6 @@
 # Análise exploratória (`bot_dev_to/analysis.ipynb`)
 
-Notebook usado para explorar os dados antes de montar o painel. Ele lê `results/data.csv` com caminho relativo à pasta do notebook. Esse é o diretório de trabalho padrão ao abrir o notebook no Jupyter ou no VS Code, e o caminho funciona em qualquer sistema operacional.
+Notebook usado para explorar os dados antes de montar o painel. Ele lê a **extração mais recente**: abre `../data/index.json`, imprime a data e o número de artigos, e carrega o `data.csv` dessa extração. Os caminhos são relativos à pasta do notebook, que é o diretório de trabalho padrão ao abrir o notebook no Jupyter ou no VS Code, e funcionam em qualquer sistema operacional.
 
 O kernel vem do grupo `dev` do uv (`ipykernel`). Selecione `.venv\Scripts\python.exe` como interpretador.
 

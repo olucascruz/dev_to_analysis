@@ -1,5 +1,5 @@
 # Dev.to analysis
-> Bot faz web scraping no site [dev.to](https://dev.to/) pegando os dados dos artigos mais populares da semana e gera um csv com esses dados. <br>
+> Bot faz web scraping no site [dev.to](https://dev.to/) pegando os dados dos artigos mais populares da semana (incluindo autor e organização) e salva cada extração em `data/<data>/` (JSON e CSV). <br>
 > Gera um painel com os dados obtidos do site.
 
 
@@ -56,8 +56,13 @@ dev_to_analysis
 │  │  └─ bot_config.py
 │  ├─ resources
 │  │  └─ start.png
-│  ├─ results
-│  └─ scraping_data.py
+│  ├─ scraping_data.py
+│  └─ storage.py
+├─ data
+│  ├─ index.json
+│  └─ <AAAA-MM-DD>
+│     ├─ data.csv
+│     └─ data.json
 ├─ docs
 ├─ pyproject.toml
 ├─ README.md

@@ -4,25 +4,25 @@ Projeto criado a partir do template **BotCity Web**. Usa a classe `WebBot`, que 
 
 ## `bot.py` — ponto de entrada
 
-A constante **`MAX_ARTICLES`**, no topo do arquivo, define quantos artigos coletar. O padrão é **`150`**, o número escolhido para a análise. Com `None`, o bot coleta tudo o que a página carregar.
+Constantes no topo do arquivo:
+
+| Constante | Valor | O que define |
+|---|---|---|
+| `SOURCE_URL` | `https://dev.to/top/week` | Página raspada; também é gravada na extração |
+| `MAX_ARTICLES` | `150` | Quantos artigos coletar. É o número escolhido para a análise. Com `None`, o bot coleta tudo o que a página carregar |
 
 `main()` executa, nesta ordem:
 
 1. Cria um `WebBot` e o configura com `webbot_config()` (veja abaixo).
-2. Abre `https://dev.to/top/week` e maximiza a janela.
-3. Chama `devto_scraping_data(webbot, max_articles=MAX_ARTICLES)` para obter a lista de artigos. Se a lista vier vazia, imprime `[erro] nenhum artigo coletado...` e encerra com código de saída 1, sem gravar arquivos.
-4. Converte a lista de tags de cada artigo em uma string separada por `", "`.
-5. Cria a pasta `RESULTS_DIR` (`bot_dev_to/results/`, veja abaixo).
-6. Grava `data.json` em UTF-8 com `json.dump`.
-7. Grava `data.csv` em UTF-8 com `csv.DictWriter`, usando as chaves do primeiro artigo como cabeçalho. Se uma linha der erro, ela não é gravada, e o bot imprime `[aviso] artigo <id> não gravado no CSV: <erro>`.
-8. Imprime a lista e o resumo `N artigos coletados, M gravados no CSV em <pasta>`.
-9. Espera 3 segundos.
+2. Registra a data e a hora da extração (com o fuso local).
+3. Abre `SOURCE_URL` e maximiza a janela.
+4. Chama `devto_scraping_data(webbot, max_articles=MAX_ARTICLES)` para obter a lista de artigos. Se a lista vier vazia, imprime `[erro] nenhum artigo coletado...` e encerra com código de saída 1, sem gravar arquivos.
+5. Salva a extração com `save_extraction()` (veja [`storage.py`](#storagepy--salvamento)).
+6. Espera 3 segundos.
 
 Todo o fluxo fica dentro de um `try/finally`: **o navegador é sempre fechado**, inclusive quando há erro ou saída antecipada. A exceção, se houver, continua aparecendo no console.
 
 Um erro em um card isolado não interrompe o bot (veja abaixo).
-
-Como os caminhos são calculados a partir do próprio arquivo, o bot pode ser executado de qualquer pasta (por exemplo, `uv run python bot_dev_to\bot.py` na raiz do repositório). Os resultados sempre vão para `bot_dev_to/results/`.
 
 ## `scraping_data.py` — extração
 
@@ -38,11 +38,16 @@ Como os caminhos são calculados a partir do próprio arquivo, o bot pode ser ex
 
 **Quantos artigos a página carrega:** nos testes de 02/12/2026, em `/top/week` e `/top/month`, o carregamento parou em **150** na maioria das execuções e em **300** em uma delas. O motivo da diferença não foi investigado. Como o padrão é `MAX_ARTICLES = 150`, a coleta fica em 150 nos dois casos. Até 150, a rolagem leva cerca de 20 segundos.
 
-Card a card: por `scrape_story(story)`, dentro de um `try`. Se um card falhar, o bot imprime `[aviso] card <id> ignorado: <erro>` e continua com os outros.
-
 ### Estrutura de um card (verificada em 02/12/2026)
 
-Na barra `.crayons-story__details` de cada card:
+**Topo do card** (`.crayons-story__meta`):
+
+| Situação | Links |
+|---|---|
+| Artigo de um autor | `a.crayons-avatar` → `/<usuário>`; `a.crayons-story__secondary` com o nome do autor |
+| Artigo de um autor **para uma organização** ("Jess Lee for The DEV Team") | além dos anteriores, `a.crayons-logo` → `/<organização>` e um segundo `a.crayons-story__secondary` com o nome da organização |
+
+**Barra de baixo** (`.crayons-story__details`):
 
 | Situação | Contador `.aggregate_reactions_counter` | Links `<a>` na barra |
 |---|---|---|
@@ -51,19 +56,34 @@ Na barra `.crayons-story__details` de cada card:
 
 ### Campos
 
+A lista completa de campos e tipos está em [arquitetura.md](arquitetura.md#campos-de-cada-artigo). Como cada um é extraído:
+
 - **Título**: `innerHTML` do primeiro link, sem `amp;` e com `.strip()`. Os cards carregados pela rolagem trazem quebras de linha e espaços em volta do título.
-- **Reações** (`get_number_reactions`): dígitos do contador. Se não houver contador, `"0"`.
-- **Comentários** (`get_number_comments`): procura, entre os links da barra, o que tem `href` terminando em `#comments`, independente da posição dele, e pega os dígitos do texto. Se não houver link ou número ("Add Comment"), `"0"`.
+- **Reações** (`get_number_reactions`): dígitos do contador, como inteiro. Se não houver contador, `0`.
+- **Comentários** (`get_number_comments`): procura, entre os links da barra, o que tem `href` terminando em `#comments`, independente da posição dele, e pega os dígitos do texto. Se não houver link ou número ("Add Comment"), `0`.
 - **Tags**: `tag.text[2:]`. O Selenium devolve o texto como `"# discuss"`, então o corte remove o `#` e o espaço.
-- **Tempo de leitura**: `text[:-9]`, que remove o sufixo `" min read"`.
+- **Tempo de leitura**: `text[:-9]`, que remove o sufixo `" min read"`, convertido para inteiro.
+- **Autor e organização** (`get_author_and_organization`): o username e o slug vêm do caminho do `href` do avatar e do logo. Cada nome vem do link `a.crayons-story__secondary` que aponta para o mesmo caminho, lido com `textContent` porque um deles fica oculto pelo CSS em telas largas. Sem logo, os campos de organização ficam vazios.
 
-A raspagem foi testada em `/top/week` (18 artigos iniciais, iguais ao HTML da página, e com rolagem até 50 e até 300 artigos, todos com ID único) e em `/latest` (artigos com 0 reações e 0 comentários).
+A raspagem foi testada em `/top/week` (18 artigos iniciais, iguais ao HTML da página, e com rolagem até 50, 150 e 300 artigos, todos com ID único) e em `/latest` (artigos com 0 reações e 0 comentários). Autor e organização foram conferidos nos 150 artigos: todos têm autor, e as 77 organizações vieram com nome.
 
-O módulo usa a API do **Selenium 4**: `find_element(By.CLASS_NAME, ...)` e `find_elements(By.TAG_NAME, ...)`.
+O módulo usa a API do **Selenium 4**: `find_element(By.CLASS_NAME, ...)`, `find_elements(By.CSS_SELECTOR, ...)` etc.
+
+## `storage.py` — salvamento
+
+`save_extraction(data_dir, articles, source_url, extracted_at) -> Path`
+
+1. Cria `data/<AAAA-MM-DD>/`, usando a data da extração.
+2. Grava `data.json`: cabeçalho (`extracted_at`, `source`, `count`) mais a lista `articles`, com tipos nativos, em UTF-8 legível e indentado.
+3. Grava `data.csv`, com as colunas de `CSV_FIELDS` e as tags unidas por `", "`. Se uma linha der erro, ela não é gravada, e o bot imprime `[aviso] artigo <id> não gravado no CSV: <erro>`.
+4. Atualiza `data/index.json` com `update_index()`: adiciona a extração (ou substitui a do mesmo dia), ordena da mais recente para a mais antiga e atualiza `latest`.
+5. Imprime `N artigos salvos em <pasta> (M no CSV)`.
+
+O formato dos arquivos está em [arquitetura.md](arquitetura.md#armazenamento-das-extrações).
 
 ## `config/bot_config.py` — configuração
 
-O módulo define **`RESULTS_DIR`**: o caminho absoluto de `bot_dev_to/results/`, calculado a partir de `__file__`. É a pasta onde o bot grava `data.json` e `data.csv`.
+O módulo define **`DATA_DIR`**: o caminho absoluto de `data/` na raiz do repositório, calculado a partir de `__file__`. A pasta fica fora de `bot_dev_to/` porque também é lida pelo painel e pelo notebook.
 
 `webbot_config(webbot, headless=False) -> WebBot`
 
@@ -73,7 +93,7 @@ O módulo define **`RESULTS_DIR`**: o caminho absoluto de `bot_dev_to/results/`,
 | Driver | baixado automaticamente com `webdriver_manager` (`ChromeDriverManager().install()`) |
 | Headless | `False` por padrão (o navegador aparece na tela) |
 | Perfil | temporário (`user_data_dir=None`) |
-| Pasta de download | `RESULTS_DIR` (o bot não faz downloads) |
+| Pasta de download | `DATA_DIR` (o bot não faz downloads) |
 | Estratégia de carregamento | `PageLoadStrategy.NORMAL` |
 | Argumento extra | `--incognito` |
 
@@ -86,7 +106,7 @@ A função `main()` não passa `headless`, então o bot sempre roda com janela v
 - **`build.ps1`** / **`build.bat`**: compactam o conteúdo de `bot_dev_to/` em `bot_dev_to.zip`, excluindo `venv` e o próprio zip. O `.bat` só chama o `.ps1` com `-executionpolicy bypass`.
 - **`build.sh`**: equivalente em Bash, usando `zip`.
 
-O zip gerado é o pacote que se envia ao **BotCity Maestro** para orquestrar o bot. O código atual não usa o SDK do Maestro (`botcity-maestro-sdk` está instalado, mas não é importado).
+O zip gerado é o pacote que se envia ao **BotCity Maestro** para orquestrar o bot. O código atual não usa o SDK do Maestro. Como `DATA_DIR` fica dois níveis acima de `bot.py`, um bot executado a partir do zip grava as extrações fora da pasta do pacote.
 
 ## Como executar
 
@@ -95,4 +115,4 @@ cd bot_dev_to
 uv run python bot.py
 ```
 
-O bot também pode ser executado de outra pasta, como a raiz do repositório (`uv run python bot_dev_to\bot.py`). Os resultados sempre vão para `bot_dev_to/results/`.
+O bot também pode ser executado de outra pasta, como a raiz do repositório (`uv run python bot_dev_to\bot.py`). As extrações sempre vão para `data/`, na raiz do repositório.

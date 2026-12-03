@@ -1,29 +1,67 @@
+from urllib.parse import urlparse
+
 from botcity.web import WebBot, By
 
 
-def only_digits(text: str) -> str:
-    """Keeps only the digits of a text ("185 reactions" -> "185")."""
-    return "".join(char for char in text if char.isdigit())
+def only_digits(text: str) -> int:
+    """Keeps only the digits of a text ("185 reactions" -> 185). Without digits, 0."""
+    digits = "".join(char for char in text if char.isdigit())
+    return int(digits) if digits else 0
 
 
-def get_number_reactions(story) -> str:
-    """Returns the number of reactions of a card, or "0" if it has no counter."""
+def url_slug(href: str) -> str:
+    """Path of a dev.to link without slashes ("https://dev.to/devteam" -> "devteam")."""
+    return urlparse(href or "").path.strip("/")
+
+
+def element_text(element) -> str:
+    """Text of an element, including hidden ones, with whitespace normalized."""
+    return " ".join((element.get_attribute("textContent") or "").split())
+
+
+def get_number_reactions(story) -> int:
+    """Returns the number of reactions of a card, or 0 if it has no counter."""
     counters = story.find_elements(By.CLASS_NAME, "aggregate_reactions_counter")
     if not counters:
-        return "0"
-    return only_digits(counters[0].get_attribute("innerHTML")) or "0"
+        return 0
+    return only_digits(counters[0].get_attribute("innerHTML"))
 
 
-def get_number_comments(story) -> str:
-    """Returns the number of comments of a card, or "0" if it has none.
+def get_number_comments(story) -> int:
+    """Returns the number of comments of a card, or 0 if it has none.
 
     The comments link is the one whose href ends with "#comments".
     """
     links = story.find_element(By.CLASS_NAME, "crayons-story__details").find_elements(By.TAG_NAME, "a")
     comment_links = [link for link in links if (link.get_attribute("href") or "").endswith("#comments")]
     if not comment_links:
-        return "0"
-    return only_digits(comment_links[0].text) or "0"
+        return 0
+    return only_digits(comment_links[0].text)
+
+
+def get_author_and_organization(story) -> dict:
+    """Returns the author and, when the article was posted for one, the organization.
+
+    In the card header (.crayons-story__meta):
+    - a.crayons-avatar links to the author ("/jess");
+    - a.crayons-logo only exists for organization posts and links to it ("/devteam");
+    - a.crayons-story__secondary links carry the names of both.
+    """
+    avatar = story.find_elements(By.CSS_SELECTOR, ".crayons-story__meta a.crayons-avatar")
+    logo = story.find_elements(By.CSS_SELECTOR, ".crayons-story__meta a.crayons-logo")
+    name_links = story.find_elements(By.CSS_SELECTOR, ".crayons-story__meta a.crayons-story__secondary")
+
+    def name_for(slug):
+        return next((element_text(a) for a in name_links if slug and url_slug(a.get_attribute("href")) == slug), "")
+
+    author_username = url_slug(avatar[0].get_attribute("href")) if avatar else ""
+    organization_slug = url_slug(logo[0].get_attribute("href")) if logo else ""
+    return {
+        "author_username": author_username,
+        "author_name": name_for(author_username),
+        "organization_slug": organization_slug,
+        "organization_name": name_for(organization_slug),
+    }
 
 
 def scrape_story(story) -> dict:
@@ -43,12 +81,13 @@ def scrape_story(story) -> dict:
     time_to_read = story.find_element(By.TAG_NAME, "small").text[:-9]
 
     return {
-        "id": story.get_attribute("data-feed-content-id"),
+        "id": int(story.get_attribute("data-feed-content-id")),
         "title": title,
         "number_reactions": get_number_reactions(story),
         "number_comments": get_number_comments(story),
         "tags": list_tags,
-        "minutes_to_read": time_to_read,
+        "minutes_to_read": int(time_to_read),
+        **get_author_and_organization(story),
     }
 
 

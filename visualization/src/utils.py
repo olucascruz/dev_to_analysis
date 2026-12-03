@@ -1,3 +1,4 @@
+import json
 import os
 import matplotlib.pyplot as plt
 from wordcloud import WordCloud
@@ -38,16 +39,25 @@ def get_articles_most_reacted(data, n=5):
     articles_most_reacted = df_dev_to_sorted_reactions.head(n)
     return articles_most_reacted   
 
+DATA_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data"))
+
+
 def get_data_path() -> str:
     """
-    Returns the path to the 'data.csv' file within the 'bot_dev_to' directory.
+    Returns the path to the 'data.csv' of the latest extraction, read from data/index.json.
 
     Returns:
-        str: The full path to the 'data.csv' file.
+        str: The full path to the CSV file (it may not exist yet).
     """
-    src_dir = os.path.dirname(__file__)
-    data_path = os.path.join(src_dir, "..", "..", "bot_dev_to", "results", "data.csv")
-    return data_path
+    index_path = os.path.join(DATA_DIR, "index.json")
+    try:
+        with open(index_path, encoding="utf-8") as file:
+            index = json.load(file)
+        latest = next(e for e in index["extractions"] if e["date"] == index["latest"])
+        return os.path.join(DATA_DIR, os.path.normpath(latest["csv"]))
+    except (OSError, ValueError, KeyError, StopIteration):
+        # No extraction yet: return the expected index path, so the error message points to it.
+        return index_path
 
 
 def plot_bar_chart(st, labels, sizes, title, xlabel = "Items", ylabel="Occurrences") -> None:
