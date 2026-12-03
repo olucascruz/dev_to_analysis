@@ -1,0 +1,42 @@
+/* Design tokens: the only place with colors, fonts and spacing.
+   Same palette as visualization/src/charts.py (validated with the dataviz skill, light mode).
+   The charts read these variables too (js/charts/theme.js). */
+:root {
+  /* data colors */
+  --color-blue: #257de0;      /* single series, "Organização", "Top da semana" */
+  --color-orange: #f47230;    /* "Independente" (contrast < 3:1: always with legend/label + table) */
+  --color-gray: #8a8a8a;      /* "Todos os posts": the neutral base of a comparison */
+
+  /* ink and surfaces */
+  --ink: #191919;
+  --ink-secondary: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --surface: #ffffff;
+  --surface-muted: #f6f7f9;
+  --border: #e4e4e8;
+  --link: #1f6fd1;
+  --notice-bg: #eaf3fd;
+  --notice-ink: #174e8c;
+  --error-bg: #fdecea;
+  --error-ink: #8c1d18;
+
+  /* type */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.6rem;
+  --text-xxl: 2.4rem;
+
+  /* spacing and shape */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.5rem;
+  --radius: 0.5rem;
+  --container: 1400px;
+}

@@ -1,6 +1,6 @@
 # Dev.to analysis
 > Bot faz web scraping no site [dev.to](https://dev.to/) pegando os dados dos artigos mais populares da semana (incluindo autor e organização) e salva cada extração em `data/<data>/` (JSON e CSV). <br>
-> Gera um painel com os dados obtidos do site.
+> Gera um painel com os dados obtidos do site, também publicado como site estático no [GitHub Pages](https://olucascruz.github.io/dev_to_analysis/).
 
 
 ## 💻 Pré-requisitos
@@ -36,6 +36,10 @@ uv run python bot.py
 # abrir o painel
 cd ..\visualization\src
 uv run streamlit run app.py
+
+# atualizar os dados do site estático (na raiz do projeto)
+cd ..\..
+uv run python visualization\src\export_web.py
 ```
 
 A documentação completa está em [docs/](docs/README.md).
@@ -43,6 +47,9 @@ A documentação completa está em [docs/](docs/README.md).
 ## Project Tree
 ```
 dev_to_analysis
+├─ .github
+│  └─ workflows
+│     └─ pages.yml
 ├─ .gitignore
 ├─ .python-version
 ├─ .streamlit
@@ -70,6 +77,11 @@ dev_to_analysis
 ├─ README.md
 ├─ uv.lock
 └─ visualization
+   ├─ web                 site estático (GitHub Pages)
+   │  ├─ index.html
+   │  ├─ css
+   │  ├─ js
+   │  └─ data            JSONs gerados por export_web.py
    └─ src
       ├─ .streamlit
       │  └─ config.toml
@@ -80,9 +92,11 @@ dev_to_analysis
       │  ├─ reading_time.py
       │  ├─ tags.py
       │  └─ users.py
+      ├─ web_export
       ├─ app.py
       ├─ charts.py
       ├─ data.py
+      ├─ export_web.py
       ├─ labels.py
       ├─ metrics.py
       ├─ style.css

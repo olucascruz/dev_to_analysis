@@ -2,3 +2,7 @@ venv
 .venv
 .vscode
 __pycache__
+
+# temporary folders of visualization/src/export_web.py
+visualization/web/data.tmp/
+visualization/web/data.old/

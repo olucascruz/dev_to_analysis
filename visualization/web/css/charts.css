@@ -1,0 +1,16 @@
+/* Chart containers: the canvas fills a box whose height comes from the chart module */
+.chart { margin: 0; display: grid; gap: var(--space-2); }
+.chart-box { position: relative; width: 100%; }
+
+/* HTML legend above the chart (series colors, bubble sizes) */
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+.legend-title { margin-right: var(--space-1); }
+.legend-item { display: inline-flex; align-items: center; gap: var(--space-1); }
+.legend-swatch { display: inline-block; border-radius: 50%; }

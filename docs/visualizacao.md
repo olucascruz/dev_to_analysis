@@ -8,6 +8,8 @@ uv run streamlit run visualization\src\app.py
 
 Os caminhos são calculados a partir do próprio arquivo. Por isso o painel também roda de dentro da pasta, com `cd visualization\src` e depois `uv run streamlit run app.py`. Antes, o bot precisa ter gerado pelo menos uma extração em `data/`.
 
+Há também uma versão estática deste painel, para o GitHub Pages, gerada a partir dos mesmos `metrics.py`, `texts.py` e `labels.py`. Ela está descrita em [site.md](site.md).
+
 ## Arquivos
 
 | Arquivo | Papel |
