@@ -5,6 +5,9 @@ import csv
 import sys
 from config.bot_config import webbot_config, RESULTS_DIR
 
+# Maximum number of articles to collect. None = all the page loads.
+MAX_ARTICLES = 150
+
 def main():
     webbot = webbot_config(WebBot())
     try:
@@ -12,7 +15,7 @@ def main():
         webbot.browse("https://dev.to/top/week")
         webbot.maximize_window()
 
-        list_dict_stories = devto_scraping_data(webbot)
+        list_dict_stories = devto_scraping_data(webbot, max_articles=MAX_ARTICLES)
 
         if not list_dict_stories:
             print("[erro] nenhum artigo coletado: a estrutura da página pode ter mudado. Nada foi gravado.")

@@ -6,7 +6,6 @@ Levantamento iniciado em 02/12/2026. Itens corrigidos vão para a subseção "Re
 
 | # | Problema | Onde | Efeito |
 |---|---|---|---|
-| B5 | Só lê os artigos da primeira carga da página | `scraping_data.py` | Sem rolagem, os artigos carregados depois ficam de fora |
 | B6 | Seletores e cortes de texto fixos | `scraping_data.py` (`[2:]`, `[:-9]`, classes CSS) | **Verificado em 02/12/2026: os cortes funcionam** (`"# discuss"` → `discuss`, `"7 min read"` → `7`). Risco só se o dev.to mudar o HTML ou o idioma
 
 ### Resolvidos
@@ -17,6 +16,7 @@ Levantamento iniciado em 02/12/2026. Itens corrigidos vão para a subseção "Re
 | B2 | Sem tratamento de erro em `main()`: uma falha deixava o navegador aberto | Fluxo dentro de `try/finally`, com `stop_browser()` no `finally`. Testado com uma falha simulada: o chromedriver foi encerrado |
 | B3 | Linhas do CSV com erro eram descartadas sem aviso | Cada falha gera `[aviso] artigo <id> não gravado no CSV`, e o resumo final mostra coletados e gravados |
 | B4 | Lista vazia quebrava a gravação (`IndexError`) | `bot.py` avisa, fecha o navegador e sai com código 1 sem gravar nada |
+| B5 | Só lia os 18 artigos da primeira carga da página | `load_articles` rola a página até atingir `MAX_ARTICLES` (padrão 150) ou até a página parar de carregar. Os títulos dos cards carregados pela rolagem vinham com quebras de linha e agora passam por `.strip()` |
 | B7 | `results/` era relativa ao diretório atual | `RESULTS_DIR` em `config/bot_config.py`, calculado a partir de `__file__`. Testado rodando da raiz do repositório |
 | B8 | `download_folder_path` não batia com a pasta real | Passou a usar `RESULTS_DIR` |
 | B9 | `json.dump` sem `encoding` | Grava em UTF-8 |

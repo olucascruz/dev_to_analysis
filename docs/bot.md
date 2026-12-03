@@ -4,11 +4,13 @@ Projeto criado a partir do template **BotCity Web**. Usa a classe `WebBot`, que 
 
 ## `bot.py` — ponto de entrada
 
+A constante **`MAX_ARTICLES`**, no topo do arquivo, define quantos artigos coletar. O padrão é **`150`**, o número escolhido para a análise. Com `None`, o bot coleta tudo o que a página carregar.
+
 `main()` executa, nesta ordem:
 
 1. Cria um `WebBot` e o configura com `webbot_config()` (veja abaixo).
 2. Abre `https://dev.to/top/week` e maximiza a janela.
-3. Chama `devto_scraping_data(webbot)` para obter a lista de artigos. Se a lista vier vazia, imprime `[erro] nenhum artigo coletado...` e encerra com código de saída 1, sem gravar arquivos.
+3. Chama `devto_scraping_data(webbot, max_articles=MAX_ARTICLES)` para obter a lista de artigos. Se a lista vier vazia, imprime `[erro] nenhum artigo coletado...` e encerra com código de saída 1, sem gravar arquivos.
 4. Converte a lista de tags de cada artigo em uma string separada por `", "`.
 5. Cria a pasta `RESULTS_DIR` (`bot_dev_to/results/`, veja abaixo).
 6. Grava `data.json` em UTF-8 com `json.dump`.
@@ -24,11 +26,19 @@ Como os caminhos são calculados a partir do próprio arquivo, o bot pode ser ex
 
 ## `scraping_data.py` — extração
 
-`devto_scraping_data(bot: WebBot) -> list[dict]`
+`devto_scraping_data(bot: WebBot, max_articles=None) -> list[dict]`
 
-- Busca todos os elementos com classe `crayons-story` **que já estão carregados na página**. Não há rolagem, então só entram os artigos da primeira carga (o dev.to carrega mais conforme a rolagem).
-- Ignora cards sem o atributo `data-content-user-id`. Na página, esses cards são os **billboards** (anúncios, classe `crayons-story__billboard`).
-- Cada card é extraído por `scrape_story(story)`, dentro de um `try`. Se um card falhar, o bot imprime `[aviso] card <id> ignorado: <erro>` e continua com os outros.
+1. **Carrega os artigos rolando a página** (`load_articles`). O dev.to mostra 18 artigos de início e carrega mais a cada rolagem até o fim da página. A função:
+   - rola até o fim da página e espera 2,5 s (`wait_ms`);
+   - repete até atingir `max_articles` ou até passar 2 rolagens seguidas (`stable_scrolls`) sem artigos novos;
+   - imprime `N artigos carregados na página`.
+2. Busca os cards de artigo (`find_article_cards`): elementos com classe `crayons-story` que têm o atributo `data-content-user-id`. Os que não têm são os **billboards** (anúncios, classe `crayons-story__billboard`).
+3. Se houver `max_articles`, mantém só os primeiros `max_articles` cards, na ordem da página.
+4. Extrai cada card com `scrape_story(story)`, dentro de um `try`. Se um card falhar, o bot imprime `[aviso] card <id> ignorado: <erro>` e continua com os outros.
+
+**Quantos artigos a página carrega:** nos testes de 02/12/2026, em `/top/week` e `/top/month`, o carregamento parou em **150** na maioria das execuções e em **300** em uma delas. O motivo da diferença não foi investigado. Como o padrão é `MAX_ARTICLES = 150`, a coleta fica em 150 nos dois casos. Até 150, a rolagem leva cerca de 20 segundos.
+
+Card a card: por `scrape_story(story)`, dentro de um `try`. Se um card falhar, o bot imprime `[aviso] card <id> ignorado: <erro>` e continua com os outros.
 
 ### Estrutura de um card (verificada em 02/12/2026)
 
@@ -41,12 +51,13 @@ Na barra `.crayons-story__details` de cada card:
 
 ### Campos
 
+- **Título**: `innerHTML` do primeiro link, sem `amp;` e com `.strip()`. Os cards carregados pela rolagem trazem quebras de linha e espaços em volta do título.
 - **Reações** (`get_number_reactions`): dígitos do contador. Se não houver contador, `"0"`.
 - **Comentários** (`get_number_comments`): procura, entre os links da barra, o que tem `href` terminando em `#comments`, independente da posição dele, e pega os dígitos do texto. Se não houver link ou número ("Add Comment"), `"0"`.
 - **Tags**: `tag.text[2:]`. O Selenium devolve o texto como `"# discuss"`, então o corte remove o `#` e o espaço.
 - **Tempo de leitura**: `text[:-9]`, que remove o sufixo `" min read"`.
 
-A raspagem foi testada em `/top/week` (18 artigos, iguais ao HTML da página) e em `/latest` (artigos com 0 reações e 0 comentários).
+A raspagem foi testada em `/top/week` (18 artigos iniciais, iguais ao HTML da página, e com rolagem até 50 e até 300 artigos, todos com ID único) e em `/latest` (artigos com 0 reações e 0 comentários).
 
 O módulo usa a API do **Selenium 4**: `find_element(By.CLASS_NAME, ...)` e `find_elements(By.TAG_NAME, ...)`.
 
