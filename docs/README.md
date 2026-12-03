@@ -16,5 +16,6 @@ Esta pasta descreve o projeto **no estado em que ele se encontra**. Nada aqui de
 | [bot.md](bot.md) | Bot de raspagem: `bot.py`, `scraping_data.py`, `config/bot_config.py`, scripts de build |
 | [visualizacao.md](visualizacao.md) | Painel Streamlit: `app.py`, `sections/`, `data.py`, `metrics.py`, `charts.py`, `labels.py`, `ui.py`, `style.css` |
 | [notebook.md](notebook.md) | Análise exploratória em `analysis.ipynb` |
+| [api.md](api.md) | Coleta de todos os posts da semana pela API (`api_dev_to/`), base de comparação para o top |
 | [ambiente.md](ambiente.md) | Requisitos, instalação, dependências e como executar |
 | [problemas-conhecidos.md](problemas-conhecidos.md) | Limitações, bugs e fragilidades do código atual |
