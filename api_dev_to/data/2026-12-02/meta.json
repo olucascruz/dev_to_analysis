@@ -1,0 +1,10 @@
+{
+  "collected_at": "2026-12-02T23:24:04-04:00",
+  "source": "https://dev.to/api/articles/latest",
+  "requested_since": "2026-11-25T23:24:04-04:00",
+  "covered_since": "2026-11-28T03:35:35Z",
+  "complete": false,
+  "stopped_by": "HTTP 401 na página 32",
+  "requests": 32,
+  "count": 30981
+}
