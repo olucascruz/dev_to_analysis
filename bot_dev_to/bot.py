@@ -3,6 +3,7 @@ from scraping_data import devto_scraping_data
 import json
 import csv
 import os
+import sys
 from config.bot_config import webbot_config
 
 def main():
@@ -13,6 +14,11 @@ def main():
     webbot.maximize_window()
   
     list_dict_stories = devto_scraping_data(webbot)
+
+    if not list_dict_stories:
+        print("[erro] nenhum artigo coletado: a estrutura da página pode ter mudado. Nada foi gravado.")
+        webbot.stop_browser()
+        sys.exit(1)
 
     for story_dict in list_dict_stories:
         story_dict["tags"] = ', '.join(story_dict["tags"])
