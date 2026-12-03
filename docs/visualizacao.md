@@ -15,6 +15,8 @@ Os caminhos são calculados a partir do próprio arquivo. Por isso o painel tamb
 | `app.py` | Layout da página, filtros e cards de destaque |
 | `utils.py` | Leitura de `data/index.json` e das extrações, agregações (grupos, organizações, tags) e palavras mais frequentes nos títulos |
 | `charts.py` | Gráficos em Altair, todos com tooltip |
+| `labels.py` | Nome de cada coluna na tela (tabelas e tooltips) e os textos de ajuda. Para renomear uma coluna em todo o painel, mude só aqui. |
+| `ui.py` | Peças de Streamlit reaproveitadas. `ui.table()` mostra um DataFrame com os nomes de `labels.py` e o formato padrão de cada coluna: link "abrir ↗", título largo, medianas sem casas decimais, leitura em "min". `overrides` troca o formato de uma coluna só naquela tabela, como a barra de reações. |
 | `style.css` | Fonte do sistema, cor do texto e espaçamentos |
 | `.streamlit/config.toml` | Tema claro fixo. Há uma cópia na raiz do repositório porque o Streamlit lê o arquivo do diretório de onde é executado. |
 
@@ -58,7 +60,7 @@ Em `app.py`, cada seção é uma função `render_*`, e `main()` só monta o cab
    - Leitura mais longa.
 4. **Artigos** (dentro do botão expansível): tabela com todos os artigos, pensada para minerar os melhores. O rótulo do botão é fixo: se mudasse (por exemplo, com a contagem), o Streamlit recriaria o elemento e o fecharia ao mexer nos filtros.
    - Filtros: busca no título, tags (o artigo precisa ter **todas** as escolhidas), "Publicado por" (todos, independentes ou uma organização) e ordenação.
-   - Colunas: posição, título, link ("abrir ↗"), autor, usuário, organização, reações (com barra), comentários, comentários por reação, leitura e tags.
+   - Colunas: posição, título, link ("abrir ↗"), usuário (nome), perfil (@), organização, reações (com barra), comentários, comentários por reação, leitura e tags.
 5. **Organização vs. independente**: tabela com contagem e medianas por grupo, ao lado de um gráfico de pontos (um ponto por artigo, com traço na mediana).
 6. **Organizações: volume × engajamento**: dispersão com artigos no top (x), mediana de reações (y) e total de reações (tamanho do ponto). Só organizações com 3+ artigos têm rótulo. Ao lado, a tabela com os valores.
    - Abaixo, uma tabela com os **3 artigos mais reagidos das 5 organizações com mais artigos no top**: organização, título, reações, comentários e link (`utils.top_articles_of_top_organizations`). Empates no número de artigos são desfeitos pelo total de reações.

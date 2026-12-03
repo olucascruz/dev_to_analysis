@@ -5,7 +5,9 @@ import pandas as pd
 import streamlit as st
 
 import charts
+import ui
 import utils
+from labels import LABELS
 
 CSS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css")
 
@@ -36,15 +38,6 @@ def title_markdown(row) -> str:
     """The title as a markdown link to the article (plain text if the extraction has no URL)."""
     title = row["title"].replace("[", "\\[").replace("]", "\\]")
     return f"[{title}]({row['url']})" if row["url"] else title
-
-
-def link_column():
-    return st.column_config.LinkColumn("Link", display_text="abrir ↗", width="small")
-
-
-def full_height(df: pd.DataFrame) -> int:
-    """Table height that shows every row, without inner scroll."""
-    return (len(df) + 1) * 35 + 3
 
 
 def highlight_card(label: str, row, metric: str) -> None:
@@ -123,31 +116,13 @@ def render_articles(data: pd.DataFrame) -> None:
     view = view.sort_values(SORT_OPTIONS[sort_label], ascending=False)
 
     st.caption(f"{len(view)} de {len(data)} artigos")
-    st.dataframe(
+    ui.table(
         view[[
             "rank", "title", "url", "author_name", "author_username", "organization_name",
             "number_reactions", "number_comments", "comments_per_reaction", "minutes_to_read", "tags_text",
         ]],
-        hide_index=True,
-        use_container_width=True,
         height=420,
-        column_config={
-            "rank": st.column_config.NumberColumn("#", help="Posição na página do dev.to", width="small"),
-            "title": st.column_config.TextColumn("Título", width="large"),
-            "url": link_column(),
-            "author_name": st.column_config.TextColumn("Autor"),
-            "author_username": st.column_config.TextColumn("Usuário"),
-            "organization_name": st.column_config.TextColumn("Organização"),
-            "number_reactions": st.column_config.ProgressColumn(
-                "Reações", format="%d", min_value=0, max_value=int(data["number_reactions"].max())
-            ),
-            "number_comments": st.column_config.NumberColumn("Comentários"),
-            "comments_per_reaction": st.column_config.NumberColumn(
-                "Coment. por reação", help="Acima de 1, o artigo teve mais comentários do que reações", format="%.2f"
-            ),
-            "minutes_to_read": st.column_config.NumberColumn("Leitura", format="%d min"),
-            "tags_text": st.column_config.TextColumn("Tags"),
-        },
+        overrides={"number_reactions": ui.progress_column("number_reactions", data["number_reactions"].max())},
     )
 
 
@@ -160,18 +135,7 @@ def render_groups(data: pd.DataFrame) -> None:
     summary = utils.group_summary(data)
     col_table, col_chart = st.columns([1, 1])
     with col_table:
-        st.dataframe(
-            summary,
-            hide_index=True,
-            use_container_width=True,
-            column_config={
-                "group": "Grupo",
-                "artigos": "Artigos",
-                "reacoes_mediana": st.column_config.NumberColumn("Mediana de reações", format="%.0f"),
-                "comentarios_mediana": st.column_config.NumberColumn("Mediana de comentários", format="%.0f"),
-                "leitura_mediana": st.column_config.NumberColumn("Mediana de leitura", format="%.0f min"),
-            },
-        )
+        ui.table(summary)
     with col_chart:
         st.altair_chart(charts.group_strip(data), use_container_width=True)
         st.caption("Cada ponto é um artigo; o traço escuro marca a mediana do grupo.")
@@ -189,36 +153,10 @@ def render_organizations(data: pd.DataFrame) -> None:
     with col_chart:
         st.altair_chart(charts.organizations_scatter(orgs), use_container_width=True)
     with col_table:
-        st.dataframe(
-            orgs,
-            hide_index=True,
-            use_container_width=True,
-            height=380,
-            column_config={
-                "organization_name": "Organização",
-                "artigos": "Artigos",
-                "autores": "Autores",
-                "reacoes_total": "Total de reações",
-                "reacoes_mediana": st.column_config.NumberColumn("Mediana de reações", format="%.0f"),
-                "comentarios_total": "Total de comentários",
-            },
-        )
+        ui.table(orgs, height=380)
 
     st.markdown("**Os 3 artigos mais reagidos das 5 organizações com mais artigos no top**")
-    top_org_articles = utils.top_articles_of_top_organizations(data, n_orgs=5, n_articles=3)
-    st.dataframe(
-        top_org_articles,
-        hide_index=True,
-        use_container_width=True,
-        height=full_height(top_org_articles),
-        column_config={
-            "organization_name": st.column_config.TextColumn("Organização"),
-            "title": st.column_config.TextColumn("Título", width="large"),
-            "number_reactions": st.column_config.NumberColumn("Reações"),
-            "number_comments": st.column_config.NumberColumn("Comentários"),
-            "url": link_column(),
-        },
-    )
+    ui.table(utils.top_articles_of_top_organizations(data, n_orgs=5, n_articles=3), height="full")
 
 
 def render_users(data: pd.DataFrame) -> None:
@@ -235,39 +173,18 @@ def render_users(data: pd.DataFrame) -> None:
     with col_chart:
         st.altair_chart(charts.authors_scatter(authors), use_container_width=True)
     with col_table:
-        st.dataframe(
-            # The username stays out of the table (the name is enough here); it is in the chart tooltip.
+        # The username stays out of the table (the name is enough here); it is in the chart tooltip.
+        ui.table(
             authors[["author_name", "artigos", "reacoes_total", "reacoes_mediana", "comentarios_total", "organizacoes"]],
-            hide_index=True,
-            use_container_width=True,
             height=380,
-            column_config={
-                "author_name": "Usuário",
-                "organizacoes": "Publicou por",
-                "artigos": "Artigos",
-                "reacoes_total": "Total de reações",
-                "reacoes_mediana": st.column_config.NumberColumn("Mediana de reações", format="%.0f"),
-                "comentarios_total": "Total de comentários",
-            },
         )
 
     st.markdown("**Os 3 artigos mais reagidos dos 5 usuários com mais artigos no top**")
     top_author_articles = utils.top_articles_of_top_authors(data, n_authors=5, n_articles=3)
-    top_author_articles["organization_name"] = top_author_articles["organization_name"].replace("", utils.GROUP_INDEPENDENT)
-    st.dataframe(
-        top_author_articles,
-        hide_index=True,
-        use_container_width=True,
-        height=full_height(top_author_articles),
-        column_config={
-            "author_name": st.column_config.TextColumn("Usuário"),
-            "title": st.column_config.TextColumn("Título", width="large"),
-            "organization_name": st.column_config.TextColumn("Publicado por"),
-            "number_reactions": st.column_config.NumberColumn("Reações"),
-            "number_comments": st.column_config.NumberColumn("Comentários"),
-            "url": link_column(),
-        },
-    )
+    # Here the organization column also says when the article was published without one.
+    top_author_articles = top_author_articles.rename(columns={"organization_name": "publicado_por"})
+    top_author_articles["publicado_por"] = top_author_articles["publicado_por"].replace("", utils.GROUP_INDEPENDENT)
+    ui.table(top_author_articles, height="full")
 
 
 def render_tags(data: pd.DataFrame) -> None:
@@ -282,18 +199,7 @@ def render_tags(data: pd.DataFrame) -> None:
     with col_chart:
         st.altair_chart(charts.tags_scatter(tags), use_container_width=True)
     with col_table:
-        st.dataframe(
-            tags,
-            hide_index=True,
-            use_container_width=True,
-            height=380,
-            column_config={
-                "tag": "Tag",
-                "artigos": "Artigos",
-                "reacoes_mediana": st.column_config.NumberColumn("Mediana de reações", format="%.0f"),
-                "comentarios_mediana": st.column_config.NumberColumn("Mediana de comentários", format="%.0f"),
-            },
-        )
+        ui.table(tags, height=380)
 
 
 def render_reading_time(data: pd.DataFrame) -> None:
@@ -305,22 +211,17 @@ def render_reading_time(data: pd.DataFrame) -> None:
     summary = utils.reading_time_summary(data)
     col_reactions, col_comments, col_table = st.columns([2, 2, 2])
     with col_reactions:
-        st.altair_chart(charts.reading_time_bars(summary, "reacoes_mediana", "Mediana de reações"), use_container_width=True)
+        st.altair_chart(charts.reading_time_bars(summary, "reacoes_mediana"), use_container_width=True)
     with col_comments:
-        st.altair_chart(
-            charts.reading_time_bars(summary, "comentarios_mediana", "Mediana de comentários"), use_container_width=True
-        )
+        st.altair_chart(charts.reading_time_bars(summary, "comentarios_mediana"), use_container_width=True)
     with col_table:
-        st.dataframe(
+        # One decimal here, the same values written on the bars.
+        ui.table(
             summary,
-            hide_index=True,
-            use_container_width=True,
-            height=full_height(summary),
-            column_config={
-                "faixa": "Leitura",
-                "artigos": "Artigos",
-                "reacoes_mediana": st.column_config.NumberColumn("Mediana de reações", format="%.1f"),
-                "comentarios_mediana": st.column_config.NumberColumn("Mediana de comentários", format="%.1f"),
+            height="full",
+            overrides={
+                column: st.column_config.NumberColumn(LABELS[column], format="%.1f")
+                for column in ("reacoes_mediana", "comentarios_mediana")
             },
         )
 
@@ -334,18 +235,7 @@ def render_title_words(data: pd.DataFrame) -> None:
     words = utils.top_title_words(data["title"], n=10)
     col_table, _ = st.columns([2, 3])
     with col_table:
-        st.dataframe(
-            words,
-            hide_index=True,
-            use_container_width=True,
-            height=full_height(words),
-            column_config={
-                "palavra": "Palavra",
-                "ocorrencias": st.column_config.ProgressColumn(
-                    "Ocorrências", format="%d", min_value=0, max_value=int(words["ocorrencias"].max())
-                ),
-            },
-        )
+        ui.table(words, height="full", overrides={"ocorrencias": ui.progress_column("ocorrencias", words["ocorrencias"].max())})
 
 
 # ---------------------------------------------------------------- page

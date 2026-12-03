@@ -8,6 +8,7 @@ Paleta (validada com o validador da skill de dataviz, modo claro, todos os pares
 import altair as alt
 import pandas as pd
 
+from labels import LABELS
 from utils import GROUP_INDEPENDENT, GROUP_ORG
 
 BLUE = "#257de0"
@@ -22,6 +23,11 @@ FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif'
 GROUP_SCALE = alt.Scale(domain=[GROUP_ORG, GROUP_INDEPENDENT], range=[BLUE, ORANGE])
 
 POINT_SIZE = 90  # ~10px de diâmetro (mínimo de 8px)
+
+
+def tip(field_type: str, **kwargs) -> alt.Tooltip:
+    """Tooltip for "column:type", titled with the column's name from labels.py."""
+    return alt.Tooltip(field_type, title=LABELS[field_type.split(":")[0]], **kwargs)
 
 
 def _style(chart: alt.Chart, height: int) -> alt.Chart:
@@ -60,7 +66,7 @@ def volume_engagement_scatter(summary: pd.DataFrame, name_field: str, tooltip: l
         y=alt.Y("reacoes_mediana:Q", title="Mediana de reações por artigo", scale=alt.Scale(zero=True)),
     )
     points = base.mark_circle(color=BLUE, opacity=0.75, stroke=SURFACE, strokeWidth=2).encode(
-        size=alt.Size("reacoes_total:Q", title="Total de reações", scale=alt.Scale(range=[80, 900])),
+        size=alt.Size("reacoes_total:Q", title=LABELS["reacoes_total"], scale=alt.Scale(range=[80, 900])),
         tooltip=tooltip,
     )
     # dx clears the radius of the biggest bubble (size 900 -> ~17px radius).
@@ -76,12 +82,12 @@ def organizations_scatter(orgs: pd.DataFrame, label_min_articles: int = 3) -> al
         orgs.assign(label=orgs["artigos"] >= label_min_articles),
         "organization_name",
         [
-            alt.Tooltip("organization_name:N", title="Organização"),
-            alt.Tooltip("artigos:Q", title="Artigos"),
-            alt.Tooltip("autores:Q", title="Autores"),
-            alt.Tooltip("reacoes_mediana:Q", title="Mediana de reações"),
-            alt.Tooltip("reacoes_total:Q", title="Total de reações"),
-            alt.Tooltip("comentarios_total:Q", title="Total de comentários"),
+            tip("organization_name:N"),
+            tip("artigos:Q"),
+            tip("autores:Q"),
+            tip("reacoes_mediana:Q"),
+            tip("reacoes_total:Q"),
+            tip("comentarios_total:Q"),
         ],
     )
 
@@ -98,13 +104,13 @@ def authors_scatter(authors: pd.DataFrame, min_articles: int = 2) -> alt.Chart:
         data,
         "author_name",
         [
-            alt.Tooltip("author_name:N", title="Usuário"),
-            alt.Tooltip("author_username:N", title="Perfil"),
-            alt.Tooltip("organizacoes:N", title="Publicou por"),
-            alt.Tooltip("artigos:Q", title="Artigos"),
-            alt.Tooltip("reacoes_mediana:Q", title="Mediana de reações"),
-            alt.Tooltip("reacoes_total:Q", title="Total de reações"),
-            alt.Tooltip("comentarios_total:Q", title="Total de comentários"),
+            tip("author_name:N"),
+            tip("author_username:N"),
+            tip("organizacoes:N"),
+            tip("artigos:Q"),
+            tip("reacoes_mediana:Q"),
+            tip("reacoes_total:Q"),
+            tip("comentarios_total:Q"),
         ],
     )
 
@@ -126,21 +132,21 @@ def tags_scatter(tags: pd.DataFrame, min_articles: int = 2) -> alt.Chart:
             scale=alt.Scale(type="log", domain=[min_articles, x_max], nice=False),
             axis=alt.Axis(values=[2, 3, 5, 10, 20, 30, 50], format="d"),
         ),
-        y=alt.Y("reacoes_mediana:Q", title="Mediana de reações", scale=alt.Scale(zero=True)),
+        y=alt.Y("reacoes_mediana:Q", title=LABELS["reacoes_mediana"], scale=alt.Scale(zero=True)),
     )
     points = base.mark_circle(color=BLUE, size=POINT_SIZE, opacity=0.8, stroke=SURFACE, strokeWidth=2).encode(
         tooltip=[
-            alt.Tooltip("tag:N", title="Tag"),
-            alt.Tooltip("artigos:Q", title="Artigos"),
-            alt.Tooltip("reacoes_mediana:Q", title="Mediana de reações"),
-            alt.Tooltip("comentarios_mediana:Q", title="Mediana de comentários"),
+            tip("tag:N"),
+            tip("artigos:Q"),
+            tip("reacoes_mediana:Q"),
+            tip("comentarios_mediana:Q"),
         ]
     )
     labels = base.transform_filter(alt.datum.label).mark_text(align="left", dx=9, dy=-2).encode(text="tag:N")
     return _style(points + labels, height=380)
 
 
-def reading_time_bars(summary: pd.DataFrame, field: str, title: str) -> alt.Chart:
+def reading_time_bars(summary: pd.DataFrame, field: str) -> alt.Chart:
     """Median of `field` per reading time range: one blue bar per range, value on top.
 
     Reactions and comments go in two separate charts (small multiples), each with its own
@@ -148,11 +154,11 @@ def reading_time_bars(summary: pd.DataFrame, field: str, title: str) -> alt.Char
     """
     base = alt.Chart(summary).encode(
         x=alt.X("faixa:N", title="Tempo de leitura", sort=list(summary["faixa"]), axis=alt.Axis(labelAngle=0)),
-        y=alt.Y(f"{field}:Q", title=title, scale=alt.Scale(zero=True), axis=alt.Axis(tickCount=5)),
+        y=alt.Y(f"{field}:Q", title=LABELS[field], scale=alt.Scale(zero=True), axis=alt.Axis(tickCount=5)),
         tooltip=[
-            alt.Tooltip("faixa:N", title="Leitura"),
-            alt.Tooltip("artigos:Q", title="Artigos"),
-            alt.Tooltip(f"{field}:Q", title=title, format=".1f"),
+            tip("faixa:N"),
+            tip("artigos:Q"),
+            tip(f"{field}:Q", format=".1f"),
         ],
     )
     bars = base.mark_bar(color=BLUE, size=48, cornerRadiusTopLeft=4, cornerRadiusTopRight=4)
@@ -170,15 +176,15 @@ def group_strip(df: pd.DataFrame) -> alt.Chart:
         yOffset=alt.YOffset("jitter:Q"),
         color=alt.Color("group:N", title=None, scale=GROUP_SCALE, legend=None),
         tooltip=[
-            alt.Tooltip("title:N", title="Artigo"),
-            alt.Tooltip("author_name:N", title="Autor"),
-            alt.Tooltip("organization_name:N", title="Organização"),
-            alt.Tooltip("number_reactions:Q", title="Reações"),
+            tip("title:N"),
+            tip("author_name:N"),
+            tip("organization_name:N"),
+            tip("number_reactions:Q"),
         ],
     ).transform_calculate(jitter="random()")
     median = alt.Chart(df).mark_tick(color=INK, thickness=2, size=34).encode(
         x=alt.X("median(number_reactions):Q"),
         y=alt.Y("group:N", sort=[GROUP_ORG, GROUP_INDEPENDENT]),
-        tooltip=[alt.Tooltip("group:N", title="Grupo"), alt.Tooltip("median(number_reactions):Q", title="Mediana")],
+        tooltip=[tip("group:N"), alt.Tooltip("median(number_reactions):Q", title="Mediana")],
     )
     return _style(jitter + median, height=170)
