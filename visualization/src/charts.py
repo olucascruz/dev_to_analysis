@@ -98,8 +98,8 @@ def authors_scatter(authors: pd.DataFrame, min_articles: int = 2) -> alt.Chart:
         data,
         "author_name",
         [
-            alt.Tooltip("author_name:N", title="Autor"),
-            alt.Tooltip("author_username:N", title="Usuário"),
+            alt.Tooltip("author_name:N", title="Usuário"),
+            alt.Tooltip("author_username:N", title="@"),
             alt.Tooltip("organizacoes:N", title="Publicou por"),
             alt.Tooltip("artigos:Q", title="Artigos"),
             alt.Tooltip("reacoes_mediana:Q", title="Mediana de reações"),

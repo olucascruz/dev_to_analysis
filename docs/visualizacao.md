@@ -46,10 +46,11 @@ Os caminhos são calculados a partir do próprio arquivo. Por isso o painel tamb
 5. **Organização vs. independente**: tabela com contagem e medianas por grupo, ao lado de um gráfico de pontos (um ponto por artigo, com traço na mediana).
 6. **Organizações: volume × engajamento**: dispersão com artigos no top (x), mediana de reações (y) e total de reações (tamanho do ponto). Só organizações com 3+ artigos têm rótulo. Ao lado, a tabela com os valores.
    - Abaixo, uma tabela com os **3 artigos mais reagidos das 5 organizações com mais artigos no top**: organização, título, reações, comentários e link (`utils.top_articles_of_top_organizations`). Empates no número de artigos são desfeitos pelo total de reações.
-7. **Autores: volume × engajamento**: o mesmo gráfico, por autor (`utils.author_summary`).
-   - Só entram no gráfico os autores com 2+ artigos; com 1 artigo, todos se amontoariam em x = 1.
-   - Têm rótulo os 3 autores com mais artigos e os 3 com mais reações no total.
-   - A tabela ao lado lista todos os autores, com "Publicou por": as organizações em que o autor publicou, mais "Independente" se também publicou sem organização.
+7. **Usuários: volume × engajamento**: a mesma estrutura da seção de organizações, por usuário (autor) (`utils.author_summary`).
+   - Só entram no gráfico os usuários com 2+ artigos; com 1 artigo, todos se amontoariam em x = 1.
+   - Têm rótulo os 3 usuários com mais artigos e os 3 com mais reações no total.
+   - A tabela ao lado lista todos os usuários, com "Publicou por": as organizações em que o usuário publicou, mais "Independente" se também publicou sem organização.
+   - Abaixo, os **3 artigos mais reagidos dos 5 usuários com mais artigos no top**: usuário, título, publicado por (organização ou "Independente"), reações, comentários e link (`utils.top_articles_of_top_authors`). Empates no número de artigos são desfeitos pelo total de reações.
 8. **Tags: popularidade × engajamento**: dispersão com artigos com a tag (x, escala logarítmica) e mediana de reações (y).
    - Tags que aparecem em 1 artigo só ficam de fora.
    - Têm rótulo as 3 tags mais frequentes e as 3 que mais engajam (entre as que têm 5+ artigos); as demais aparecem no tooltip e na tabela ao lado.

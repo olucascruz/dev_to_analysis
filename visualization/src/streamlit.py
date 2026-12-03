@@ -247,12 +247,12 @@ def main():
 
     st.divider()
 
-    # ---------- Autores ----------
+    # ---------- Usuários (autores) ----------
     authors = utils.author_summary(data)
     recurring = int((authors["artigos"] >= 2).sum())
     section_header(
-        "Autores: volume × engajamento",
-        f"{len(authors)} autores no top, {recurring} com 2 ou mais artigos (os únicos no gráfico). "
+        "Usuários: volume × engajamento",
+        f"{len(authors)} usuários no top, {recurring} com 2 ou mais artigos (os únicos no gráfico). "
         "Mais à direita: mais artigos; mais acima: cada artigo engaja mais. O tamanho do ponto é o total de reações.",
     )
     col_chart, col_table = st.columns([3, 2])
@@ -266,7 +266,7 @@ def main():
             use_container_width=True,
             height=380,
             column_config={
-                "author_name": "Autor",
+                "author_name": "Usuário",
                 "organizacoes": "Publicou por",
                 "artigos": "Artigos",
                 "reacoes_total": "Reações (total)",
@@ -274,6 +274,24 @@ def main():
                 "comentarios_total": "Comentários (total)",
             },
         )
+
+    st.markdown("**Os 3 artigos mais reagidos dos 5 usuários com mais artigos no top**")
+    top_author_articles = utils.top_articles_of_top_authors(data, n_authors=5, n_articles=3)
+    top_author_articles["organization_name"] = top_author_articles["organization_name"].replace("", utils.GROUP_INDEPENDENT)
+    st.dataframe(
+        top_author_articles,
+        hide_index=True,
+        use_container_width=True,
+        height=(len(top_author_articles) + 1) * 35 + 3,  # all rows visible, no inner scroll
+        column_config={
+            "author_name": st.column_config.TextColumn("Usuário"),
+            "title": st.column_config.TextColumn("Título", width="large"),
+            "organization_name": st.column_config.TextColumn("Publicado por"),
+            "number_reactions": st.column_config.NumberColumn("Reações"),
+            "number_comments": st.column_config.NumberColumn("Comentários"),
+            "url": link_column(),
+        },
+    )
 
     st.divider()
 

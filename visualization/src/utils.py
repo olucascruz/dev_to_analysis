@@ -102,13 +102,26 @@ def top_articles_of_top_organizations(df: pd.DataFrame, n_orgs: int = 5, n_artic
     Organizations keep the order of organization_summary (articles, then total reactions).
     """
     top_orgs = organization_summary(df)["organization_name"].head(n_orgs).tolist()
-    rows = [
-        df[df["organization_name"] == org].nlargest(n_articles, "number_reactions")
-        for org in top_orgs
+    return _top_articles_of(df, "organization_name", top_orgs, n_articles)[
+        ["organization_name", "title", "number_reactions", "number_comments", "url"]
     ]
-    if not rows:
-        return df.head(0)
-    return pd.concat(rows)[["organization_name", "title", "number_reactions", "number_comments", "url"]]
+
+
+def top_articles_of_top_authors(df: pd.DataFrame, n_authors: int = 5, n_articles: int = 3) -> pd.DataFrame:
+    """The n_articles most reacted articles of each of the n_authors authors with most articles in the top.
+
+    Authors keep the order of author_summary (articles, then total reactions).
+    """
+    top_authors = author_summary(df)["author_username"].head(n_authors).tolist()
+    return _top_articles_of(df, "author_username", top_authors, n_articles)[
+        ["author_name", "title", "organization_name", "number_reactions", "number_comments", "url"]
+    ]
+
+
+def _top_articles_of(df: pd.DataFrame, column: str, values: list, n_articles: int) -> pd.DataFrame:
+    """The n_articles most reacted articles of each value, in the order of `values`."""
+    rows = [df[df[column] == value].nlargest(n_articles, "number_reactions") for value in values]
+    return pd.concat(rows) if rows else df.head(0)
 
 
 def tag_summary(df: pd.DataFrame) -> pd.DataFrame:
