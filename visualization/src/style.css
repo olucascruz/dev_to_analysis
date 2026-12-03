@@ -18,6 +18,29 @@ html, body, [class*="css"] {
     line-height: 1.3;
 }
 
+/* Abas das análises: nomes maiores, para serem notadas como navegação */
+button[data-baseweb="tab"] p {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Cards de destaque com a mesma altura.
+   A coluna já estica até o card mais alto (align-items: stretch); aqui cada nível
+   entre a coluna e o card ocupa 100% dela. Só afeta colunas com card (têm h4). */
+[data-testid="column"]:has(h4) > [data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="column"]:has(h4) > [data-testid="stVerticalBlockBorderWrapper"] > div,
+[data-testid="column"]:has(h4) > [data-testid="stVerticalBlockBorderWrapper"] > div > [data-testid="stVerticalBlock"],
+[data-testid="column"]:has(h4) > [data-testid="stVerticalBlockBorderWrapper"] > div > [data-testid="stVerticalBlock"] > [data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="column"]:has(h4) > [data-testid="stVerticalBlockBorderWrapper"] > div > [data-testid="stVerticalBlock"] > [data-testid="stVerticalBlockBorderWrapper"] > div,
+[data-testid="column"]:has(h4) > [data-testid="stVerticalBlockBorderWrapper"] > div > [data-testid="stVerticalBlock"] > [data-testid="stVerticalBlockBorderWrapper"] > div > [data-testid="stVerticalBlock"] {
+    height: 100%;
+}
+
+/* Dentro do card, a métrica (último elemento) vai para o rodapé: alinhada entre os cards */
+[data-testid="column"]:has(h4) [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stVerticalBlock"] > [data-testid="element-container"]:last-child {
+    margin-top: auto;
+}
+
 /* Título-link: cor do texto, sublinhado só ao passar o mouse */
 [data-testid="stVerticalBlockBorderWrapper"] h4 a {
     color: #191919;
