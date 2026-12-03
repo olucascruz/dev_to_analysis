@@ -22,7 +22,16 @@ dependencies = [
 [dependency-groups]
 dev = [
     "ipykernel==6.29.4",          # notebook bot_dev_to/analysis.ipynb
+    "pytest>=9.2.0",              # testes em tests/
 ]
 
 [tool.uv]
 package = false                   # é um app, não uma biblioteca a ser instalada
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["visualization/src"]   # os testes importam os módulos do painel direto
+addopts = "-p no:cacheprovider"      # sem pasta .pytest_cache no repositório
+filterwarnings = [
+    "ignore::DeprecationWarning:matplotlib.*",  # avisos internos do matplotlib 3.8 com o pyparsing atual
+]

@@ -40,7 +40,7 @@ uv run python bot.py
 
 # 2. Abrir o painel
 cd ..\visualization\src
-uv run streamlit run streamlit.py
+uv run streamlit run app.py
 ```
 
 O passo 1 abre uma janela do Chrome (modo anônimo), que fecha sozinha ao terminar. O passo 2 abre o painel no navegador (por padrão em `http://localhost:8501`).
@@ -48,6 +48,22 @@ O passo 1 abre uma janela do Chrome (modo anônimo), que fecha sozinha ao termin
 Para o notebook, selecione no editor o kernel `.venv\Scripts\python.exe`.
 
 Para empacotar o bot para o BotCity Maestro, rode `build.bat` dentro de `bot_dev_to/`.
+
+> O arquivo do painel se chama `app.py`, e não `streamlit.py`. Com o nome antigo, `import streamlit` importava o próprio arquivo em vez da biblioteca sempre que `visualization/src` estava no caminho de imports, como nos testes.
+
+## Testes
+
+```powershell
+uv run pytest
+```
+
+Os testes ficam em `tests/` e não precisam do bot nem da internet:
+
+- `conftest.py`: uma extração pequena, feita à mão no mesmo formato que o bot salva, e fixtures que carregam esses dados.
+- `test_metrics.py`: leitura das extrações e agregações (grupos, organizações, usuários, tags, tempo de leitura, palavras dos títulos). Os valores esperados podem ser conferidos à mão.
+- `test_app.py`: o painel inteiro rodando no `AppTest` do Streamlit, numa cópia de `visualization/src` com os dados de teste. Cobre todas as seções, a opção da equipe DEV, a busca no título e o caso sem dados.
+
+Rode os testes antes de commitar qualquer mudança no painel.
 
 ## ChromeDriver
 
@@ -91,5 +107,6 @@ Esses comandos atualizam o `pyproject.toml` e o `uv.lock` juntos. Commite os doi
 | Pacote | Versão | Uso |
 |---|---|---|
 | `ipykernel` | 6.29.4 | Kernel do notebook `analysis.ipynb` |
+| `pytest` | ≥ 9.2 | Testes em `tests/` |
 
 O bot (BotCity, Selenium e webdriver-manager) usa as versões mais recentes, de 02/12/2026. O painel e o notebook mantêm as versões do antigo `requirements.txt`.

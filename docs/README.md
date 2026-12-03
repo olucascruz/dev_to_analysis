@@ -14,7 +14,7 @@ Esta pasta descreve o projeto **no estado em que ele se encontra**. Nada aqui de
 |---|---|
 | [arquitetura.md](arquitetura.md) | Estrutura de pastas, fluxo de dados e formato do CSV/JSON |
 | [bot.md](bot.md) | Bot de raspagem: `bot.py`, `scraping_data.py`, `config/bot_config.py`, scripts de build |
-| [visualizacao.md](visualizacao.md) | Painel Streamlit: `streamlit.py`, `utils.py`, `charts.py`, `style.css` |
+| [visualizacao.md](visualizacao.md) | Painel Streamlit: `app.py`, `utils.py`, `charts.py`, `style.css` |
 | [notebook.md](notebook.md) | Análise exploratória em `analysis.ipynb` |
 | [ambiente.md](ambiente.md) | Requisitos, instalação, dependências e como executar |
 | [problemas-conhecidos.md](problemas-conhecidos.md) | Limitações, bugs e fragilidades do código atual |

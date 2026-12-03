@@ -3,16 +3,16 @@
 ## Como executar
 
 ```powershell
-uv run streamlit run visualization\src\streamlit.py
+uv run streamlit run visualization\src\app.py
 ```
 
-Os caminhos são calculados a partir do próprio arquivo. Por isso o painel também roda de dentro da pasta, com `cd visualization\src` e depois `uv run streamlit run streamlit.py`. Antes, o bot precisa ter gerado pelo menos uma extração em `data/`.
+Os caminhos são calculados a partir do próprio arquivo. Por isso o painel também roda de dentro da pasta, com `cd visualization\src` e depois `uv run streamlit run app.py`. Antes, o bot precisa ter gerado pelo menos uma extração em `data/`.
 
 ## Arquivos
 
 | Arquivo | Papel |
 |---|---|
-| `streamlit.py` | Layout da página, filtros e cards de destaque |
+| `app.py` | Layout da página, filtros e cards de destaque |
 | `utils.py` | Leitura de `data/index.json` e das extrações, agregações (grupos, organizações, tags) e palavras mais frequentes nos títulos |
 | `charts.py` | Gráficos em Altair, todos com tooltip |
 | `style.css` | Fonte do sistema, cor do texto e espaçamentos |
@@ -46,7 +46,7 @@ A página tem três partes:
   - **Organizações**: itens 5 e 6;
   - **Tempo de leitura**: item 10.
 
-Em `streamlit.py`, cada seção é uma função `render_*`, e `main()` só monta o cabeçalho e distribui as seções.
+Em `app.py`, cada seção é uma função `render_*`, e `main()` só monta o cabeçalho e distribui as seções.
 
 1. **Cabeçalho**: título, quantidade de artigos, data e hora da coleta e fonte.
 2. **Números gerais**: artigos, % publicados por organizações, medianas de reações, comentários e tempo de leitura. O painel usa medianas porque poucos artigos muito reagidos puxariam a média para cima.

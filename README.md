@@ -35,7 +35,7 @@ uv run python bot.py
 
 # abrir o painel
 cd ..\visualization\src
-uv run streamlit run streamlit.py
+uv run streamlit run app.py
 ```
 
 A documentação completa está em [docs/](docs/README.md).
@@ -74,7 +74,7 @@ dev_to_analysis
       ├─ .streamlit
       │  └─ config.toml
       ├─ charts.py
-      ├─ streamlit.py
+      ├─ app.py
       ├─ style.css
       └─ utils.py
 ```

@@ -22,7 +22,7 @@ dev_to_analysis/
 │     └─ data.csv
 ├─ visualization/
 │  └─ src/
-│     ├─ streamlit.py          # Painel (layout, filtros, destaques)
+│     ├─ app.py                # Painel (layout, filtros, destaques)
 │     ├─ utils.py              # Leitura das extrações e agregações
 │     ├─ charts.py             # Gráficos em Altair
 │     ├─ style.css             # Estilo do painel
@@ -53,7 +53,7 @@ Veja [ambiente.md](ambiente.md) para os detalhes do ambiente.
        ├────────────► analysis.ipynb   (extração mais recente, via ../data/index.json)
        │
        ▼
- visualization/src/streamlit.py
+ visualization/src/app.py
    (qualquer extração do data/index.json, escolhida no seletor; padrão: a mais recente)
 ```
 
