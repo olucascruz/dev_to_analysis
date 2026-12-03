@@ -8,8 +8,8 @@ Paleta (validada com o validador da skill de dataviz, modo claro, todos os pares
 import altair as alt
 import pandas as pd
 
+from data import GROUP_INDEPENDENT, GROUP_ORG
 from labels import LABELS
-from utils import GROUP_INDEPENDENT, GROUP_ORG
 
 BLUE = "#257de0"
 ORANGE = "#f47230"

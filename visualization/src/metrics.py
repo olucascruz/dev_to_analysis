@@ -1,46 +1,11 @@
-"""Leitura das extrações em data/ e agregações usadas pelo painel."""
-import json
-import os
+"""Aggregations the dashboard shows: per group, organization, user, tag, reading time and title word."""
 import re
 from collections import Counter
 
 import pandas as pd
 from wordcloud import STOPWORDS  # English stopword list, the same one the old word cloud used
 
-DATA_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data"))
-INDEX_PATH = os.path.join(DATA_DIR, "index.json")
-
-# Organization of dev.to's own staff: announcements, weekly threads, "Top 7 Featured" etc.
-DEV_TEAM_SLUG = "devteam"
-
-GROUP_ORG = "Organização"
-GROUP_INDEPENDENT = "Independente"
-
-
-def load_index():
-    """Returns data/index.json as a dict, or None if it does not exist or is invalid."""
-    try:
-        with open(INDEX_PATH, encoding="utf-8") as file:
-            index = json.load(file)
-        return index if index.get("extractions") else None
-    except (OSError, ValueError):
-        return None
-
-
-def load_extraction(json_relative_path: str):
-    """Loads one extraction (path relative to data/). Returns (metadata, DataFrame)."""
-    with open(os.path.join(DATA_DIR, os.path.normpath(json_relative_path)), encoding="utf-8") as file:
-        doc = json.load(file)
-    df = pd.DataFrame(doc["articles"])
-    if "url" not in df:  # extractions made before the bot collected the article URL
-        df["url"] = None
-    df["rank"] = range(1, len(df) + 1)
-    df["group"] = df["organization_slug"].map(lambda slug: GROUP_ORG if slug else GROUP_INDEPENDENT)
-    # Comments per reaction: > 1 means the article generated more conversation than applause.
-    df["comments_per_reaction"] = (df["number_comments"] / df["number_reactions"].where(df["number_reactions"] > 0)).round(2)
-    df["tags_text"] = df["tags"].map(lambda tags: ", ".join(tags))
-    meta = {key: value for key, value in doc.items() if key != "articles"}
-    return meta, df
+from data import GROUP_INDEPENDENT, GROUP_ORG
 
 
 def group_summary(df: pd.DataFrame) -> pd.DataFrame:
@@ -126,7 +91,6 @@ def _top_articles_of(df: pd.DataFrame, column: str, values: list, n_articles: in
     rows = [df[df[column] == value].nlargest(n_articles, "number_reactions") for value in values]
     return pd.concat(rows) if rows else df.head(0)
 
-
 # Reading time ranges (minutes): label -> inclusive upper bound.
 READING_TIME_RANGES = {"1–3 min": 3, "4–6 min": 6, "7–10 min": 10, "11+ min": float("inf")}
 
@@ -165,7 +129,6 @@ def tag_summary(df: pd.DataFrame) -> pd.DataFrame:
         .reset_index()
         .rename(columns={"tags": "tag"})
     )
-
 
 # Words like "c++", "c#", "node.js" and "don't" stay whole; surrounding punctuation is dropped.
 WORD_PATTERN = re.compile(r"\w[\w+#'.-]*[\w+#]|\w")

@@ -73,8 +73,18 @@ dev_to_analysis
    └─ src
       ├─ .streamlit
       │  └─ config.toml
-      ├─ charts.py
+      ├─ sections
+      │  ├─ articles.py
+      │  ├─ organizations.py
+      │  ├─ overview.py
+      │  ├─ reading_time.py
+      │  ├─ tags.py
+      │  └─ users.py
       ├─ app.py
+      ├─ charts.py
+      ├─ data.py
+      ├─ labels.py
+      ├─ metrics.py
       ├─ style.css
-      └─ utils.py
+      └─ ui.py
 ```

@@ -16,7 +16,7 @@ O kernel vem do grupo `dev` do uv (`ipykernel`). Selecione `.venv\Scripts\python
 
 1. **Imports**: pandas, matplotlib e wordcloud.
 2. **Carga e inspeção**: `head()` e `info()` do DataFrame.
-3. **Funções**: `count_tag_occurrences` e `count_occurrences_with_threshold`, `count_tag_occurrences` também está em `visualization/src/utils.py`. As duas versões ignoram artigos sem tags (`NaN`). `count_occurrences_with_threshold` só existe no notebook, onde é usada no gráfico de pizza.
+3. **Funções**: `count_tag_occurrences` e `count_occurrences_with_threshold`, no painel, a contagem de tags é feita por `metrics.tag_summary` (`visualization/src/metrics.py`). As duas ignoram artigos sem tags (`NaN`). `count_occurrences_with_threshold` só existe no notebook, onde é usada no gráfico de pizza.
 4. **Frequência de tags**:
    - lista de todas as tags com suas contagens;
    - gráfico de pizza agrupando em "other" as tags com menos de 4 ocorrências;

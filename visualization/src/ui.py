@@ -47,3 +47,30 @@ def table(df: pd.DataFrame, height="auto", overrides: dict | None = None) -> Non
     config.update(overrides or {})
     kwargs = {"height": full_height(df) if height == "full" else height} if height != "auto" else {}
     st.dataframe(df, hide_index=True, use_container_width=True, column_config=config, **kwargs)
+
+
+def author_line(row) -> str:
+    """'Jess Lee · The DEV Team', or just the author's name for independent posts."""
+    if row["organization_name"]:
+        return f"{row['author_name']} · {row['organization_name']}"
+    return row["author_name"]
+
+
+def title_markdown(row) -> str:
+    """The title as a markdown link to the article (plain text if the extraction has no URL)."""
+    title = row["title"].replace("[", "\\[").replace("]", "\\]")
+    return f"[{title}]({row['url']})" if row["url"] else title
+
+
+def highlight_card(label: str, row, metric: str) -> None:
+    """Card with the article title in evidence, its author and the metric that put it there."""
+    with st.container(border=True):
+        st.caption(label)
+        st.markdown(f"#### {title_markdown(row)}")
+        st.markdown(author_line(row))
+        st.caption(metric)
+
+
+def section_header(title: str, subtitle: str) -> None:
+    st.subheader(title)
+    st.caption(subtitle)

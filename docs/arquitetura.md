@@ -22,9 +22,13 @@ dev_to_analysis/
 │     └─ data.csv
 ├─ visualization/
 │  └─ src/
-│     ├─ app.py                # Painel (layout, filtros, destaques)
-│     ├─ utils.py              # Leitura das extrações e agregações
+│     ├─ app.py                # Página: cabeçalho, seletor, opção da equipe DEV e abas
+│     ├─ sections/             # Uma parte da página por arquivo (resumo, artigos, abas)
+│     ├─ data.py               # Leitura das extrações
+│     ├─ metrics.py            # Agregações (grupos, organizações, usuários, tags...)
 │     ├─ charts.py             # Gráficos em Altair
+│     ├─ labels.py             # Nome de cada coluna na tela
+│     ├─ ui.py                 # Tabelas, cards e cabeçalhos reaproveitados
 │     ├─ style.css             # Estilo do painel
 │     └─ .streamlit/config.toml  # Tema claro (cópia também na raiz)
 ├─ docs/                       # Esta documentação

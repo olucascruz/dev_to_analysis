@@ -59,11 +59,11 @@ def write_extraction(data_dir: Path, articles: list, date: str = "2026-12-02") -
 @pytest.fixture
 def articles_df(tmp_path, monkeypatch):
     """ARTICLES loaded through the dashboard's own loader."""
-    import utils
+    import data
 
     write_extraction(tmp_path, ARTICLES)
-    monkeypatch.setattr(utils, "DATA_DIR", str(tmp_path))
-    _, df = utils.load_extraction("2026-12-02/data.json")
+    monkeypatch.setattr(data, "DATA_DIR", str(tmp_path))
+    _, df = data.load_extraction("2026-12-02/data.json")
     return df
 
 

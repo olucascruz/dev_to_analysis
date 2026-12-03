@@ -12,23 +12,25 @@ Os caminhos são calculados a partir do próprio arquivo. Por isso o painel tamb
 
 | Arquivo | Papel |
 |---|---|
-| `app.py` | Layout da página, filtros e cards de destaque |
-| `utils.py` | Leitura de `data/index.json` e das extrações, agregações (grupos, organizações, tags) e palavras mais frequentes nos títulos |
+| `app.py` | A página: cabeçalho, seletor de extração, opção da equipe DEV, lista de artigos e abas. Não calcula nem desenha nada; chama as seções. |
+| `sections/` | Uma parte da página por arquivo, cada um com `render(df)`: `overview.py` (números e destaques), `articles.py` (lista com filtros), `tags.py`, `users.py`, `organizations.py` e `reading_time.py` (as abas) |
+| `data.py` | Leitura de `data/index.json` e das extrações, colunas derivadas e as constantes de grupo (`Organização`, `Independente`, `devteam`) |
+| `metrics.py` | Agregações: grupos, organizações, usuários, tags, faixas de tempo de leitura e palavras mais frequentes nos títulos. Só pandas, sem Streamlit. |
 | `charts.py` | Gráficos em Altair, todos com tooltip |
 | `labels.py` | Nome de cada coluna na tela (tabelas e tooltips) e os textos de ajuda. Para renomear uma coluna em todo o painel, mude só aqui. |
-| `ui.py` | Peças de Streamlit reaproveitadas. `ui.table()` mostra um DataFrame com os nomes de `labels.py` e o formato padrão de cada coluna: link "abrir ↗", título largo, medianas sem casas decimais, leitura em "min". `overrides` troca o formato de uma coluna só naquela tabela, como a barra de reações. |
+| `ui.py` | Peças de Streamlit reaproveitadas: cards de destaque, cabeçalho de seção e `ui.table()`, que mostra um DataFrame com os nomes de `labels.py` e o formato padrão de cada coluna: link "abrir ↗", título largo, medianas sem casas decimais, leitura em "min". `overrides` troca o formato de uma coluna só naquela tabela, como a barra de reações. |
 | `style.css` | Fonte do sistema, cor do texto e espaçamentos |
 | `.streamlit/config.toml` | Tema claro fixo. Há uma cópia na raiz do repositório porque o Streamlit lê o arquivo do diretório de onde é executado. |
 
 ## Dados
 
-- `utils.load_index()` lê `data/index.json`. Se o arquivo não existir ou estiver inválido, a página mostra um **erro** com o caminho esperado e o comando para rodar o bot, e para de renderizar (`st.stop()`).
+- `data.load_index()` lê `data/index.json`. Se o arquivo não existir ou estiver inválido, a página mostra um **erro** com o caminho esperado e o comando para rodar o bot, e para de renderizar (`st.stop()`).
 - O seletor **Extração**, no canto superior direito, lista as datas do índice com a mais recente primeiro.
 - A opção **Incluir posts da equipe DEV**, logo abaixo, vem **desligada** por padrão.
   - Desligada, ela remove de todo o painel (números, destaques, tabela e gráficos) os artigos da organização `devteam` (The DEV Team): anúncios, threads semanais e "Top 7 Featured". Assim os destaques mostram artigos da comunidade. O cabeçalho informa quantos posts foram ocultados.
   - O filtro é só pela organização, não por tag. A tag `watercooler` também aparece em artigos de conteúdo, que esconder por tag tiraria do painel (conferido na extração de 02/12/2026).
   - Posts de membros da equipe publicados sem a organização, como o "Meme Monday", continuam no painel.
-- `utils.load_extraction(json)` lê o `data.json` da data escolhida (cacheado com `@st.cache_data`) e acrescenta as colunas abaixo.
+- `data.load_extraction(json)` lê o `data.json` da data escolhida (cacheado com `@st.cache_data`) e acrescenta as colunas abaixo.
 
 | Coluna | Significado |
 |---|---|
@@ -48,7 +50,7 @@ A página tem três partes:
   - **Organizações**: itens 5 e 6;
   - **Tempo de leitura**: item 10.
 
-Em `app.py`, cada seção é uma função `render_*`, e `main()` só monta o cabeçalho e distribui as seções.
+Cada parte da página é um módulo em `sections/` com uma função `render(df)`. O `main()` do `app.py` só monta o cabeçalho e chama as seções. Para mudar uma aba, mexa só no arquivo dela.
 
 1. **Cabeçalho**: título, quantidade de artigos, data e hora da coleta e fonte.
 2. **Números gerais**: artigos, % publicados por organizações, medianas de reações, comentários e tempo de leitura. O painel usa medianas porque poucos artigos muito reagidos puxariam a média para cima.
@@ -63,21 +65,21 @@ Em `app.py`, cada seção é uma função `render_*`, e `main()` só monta o cab
    - Colunas: posição, título, link ("abrir ↗"), usuário (nome), perfil (@), organização, reações (com barra), comentários, comentários por reação, leitura e tags.
 5. **Organização vs. independente**: tabela com contagem e medianas por grupo, ao lado de um gráfico de pontos (um ponto por artigo, com traço na mediana).
 6. **Organizações: volume × engajamento**: dispersão com artigos no top (x), mediana de reações (y) e total de reações (tamanho do ponto). Só organizações com 3+ artigos têm rótulo. Ao lado, a tabela com os valores.
-   - Abaixo, uma tabela com os **3 artigos mais reagidos das 5 organizações com mais artigos no top**: organização, título, reações, comentários e link (`utils.top_articles_of_top_organizations`). Empates no número de artigos são desfeitos pelo total de reações.
-7. **Usuários: volume × engajamento**: a mesma estrutura da seção de organizações, por usuário (autor) (`utils.author_summary`).
+   - Abaixo, uma tabela com os **3 artigos mais reagidos das 5 organizações com mais artigos no top**: organização, título, reações, comentários e link (`metrics.top_articles_of_top_organizations`). Empates no número de artigos são desfeitos pelo total de reações.
+7. **Usuários: volume × engajamento**: a mesma estrutura da seção de organizações, por usuário (autor) (`metrics.author_summary`).
    - Só entram no gráfico os usuários com 2+ artigos; com 1 artigo, todos se amontoariam em x = 1.
    - Têm rótulo os 3 usuários com mais artigos e os 3 com mais reações no total.
    - A tabela ao lado lista todos os usuários, com "Publicou por": as organizações em que o usuário publicou, mais "Independente" se também publicou sem organização.
-   - Abaixo, os **3 artigos mais reagidos dos 5 usuários com mais artigos no top**: usuário, título, publicado por (organização ou "Independente"), reações, comentários e link (`utils.top_articles_of_top_authors`). Empates no número de artigos são desfeitos pelo total de reações.
+   - Abaixo, os **3 artigos mais reagidos dos 5 usuários com mais artigos no top**: usuário, título, publicado por (organização ou "Independente"), reações, comentários e link (`metrics.top_articles_of_top_authors`). Empates no número de artigos são desfeitos pelo total de reações.
 8. **Tags: popularidade × engajamento**: dispersão com artigos com a tag (x, escala logarítmica) e mediana de reações (y).
    - Tags que aparecem em 1 artigo só ficam de fora.
    - Têm rótulo as 3 tags mais frequentes e as 3 que mais engajam (entre as que têm 5+ artigos); as demais aparecem no tooltip e na tabela ao lado.
-9. **Palavras mais frequentes nos títulos**: tabela com as 10 palavras mais frequentes e o número de ocorrências de cada uma (`utils.top_title_words`).
+9. **Palavras mais frequentes nos títulos**: tabela com as 10 palavras mais frequentes e o número de ocorrências de cada uma (`metrics.top_title_words`).
    - A contagem não diferencia maiúsculas; cada palavra aparece na grafia mais comum (ex.: "AI").
    - Ficam de fora as stopwords em inglês (a lista `STOPWORDS` do pacote `wordcloud`) e os números.
    - Palavras com símbolos, como "c++", "c#" e "node.js", ficam inteiras.
    - Não há agrupamento por radical: "Agent" e "Agents" contam separado.
-10. **Tempo de leitura × engajamento**: mediana de reações e de comentários por faixa de tempo de leitura (1–3, 4–6, 7–10 e 11+ min; `utils.reading_time_summary`).
+10. **Tempo de leitura × engajamento**: mediana de reações e de comentários por faixa de tempo de leitura (1–3, 4–6, 7–10 e 11+ min; `metrics.reading_time_summary`).
     - São dois gráficos de barras separados, cada um com sua escala, em vez de duas cores num gráfico só, porque o laranja já significa "Independente" no painel.
     - Cada barra mostra o valor. Ao lado, uma tabela com os mesmos números e a quantidade de artigos por faixa.
 

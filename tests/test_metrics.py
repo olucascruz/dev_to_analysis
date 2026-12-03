@@ -3,8 +3,8 @@ import math
 
 import pandas as pd
 
-import utils as metrics  # the aggregations module
-import utils as data  # the loading module
+import data
+import metrics
 from conftest import ARTICLES, article, write_extraction
 
 
