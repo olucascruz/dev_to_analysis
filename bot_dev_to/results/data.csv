@@ -9,7 +9,7 @@ id,title,number_reactions,number_comments,tags,minutes_to_read
 5137763,"30 minutes, they said 😅",69,30,"discuss, devlife, humor, community",1
 5134033,Zero Repeat Regressions: The Golden Metric & The Future of Agentic Trust,46,62,"ai, programming, architecture, softwareengineering",19
 5153695,is-kit Reached 200 Stars ⭐🎉 It's No Longer Just My Project!,67,13,"typescript, opensource, webdev, frontend",6
-5119621,🗓️ Monthly Dev Report: November 2026,106,26,"discuss, community, devjournal, programming",2
+5119621,🗓️ Monthly Dev Report: November 2026,105,26,"discuss, community, devjournal, programming",2
 5131295,How I built my own OS,95,29,"ai, linux, programming, opensource",30
 5144985,🐾 DEV Pet Corner #8: Show Us Your Pets!,100,45,"discuss, community, watercooler, pets",3
 5147322,"A Minimal WebMCP Demo in Chrome: Typed, Tested Headless, and Driven by an Agent",29,17,"webmcp, chrome, ai, webdev",11
@@ -17,3 +17,135 @@ id,title,number_reactions,number_comments,tags,minutes_to_read
 5151123,The Third Cup: Still Unfinished Things,101,52,"discuss, career, programming, ai",6
 5124143,"From a feed full of Fable 5.2 demos to a 20-episode Indian epic: how I built ""The Eighteen Days""",34,14,"showdev, python, ai, animation",22
 5136909,I Opened My Diary to Solve His Problem. He Didn't Expect What He Saw.,61,17,"discuss, writing, beginners, productivity",2
+5017667,Placeholder não é instrução: uma lição de UX no meu MVP,105,3,"braziliandevs, ux, webdev, beginners",9
+5134550,"Dev Opportunity Radar #27: $400K Google AI Competition, Vercel X AI Accelerator, and Fully Funded AI Evaluation Programme",96,13,"discuss, community, opportunities, resources",13
+5145605,Top 7 Featured DEV Posts of the Week,91,39,"discuss, top7",3
+5152662,"Atomic Settlement in Blockchain Finance: Architecture, Smart Contracts, and Digital Asset Exchange",83,0,"architecture, blockchain, crypto, web3",5
+5122176,"Pull Up a Chair ☕ Welcome, New Faces at The Startup Café (Part 2)",75,21,"discuss, welcome, startup, community",7
+5129821,Jujutsu Kaisen e UX: por que o feitiço de Kirara me lembrou um Service Blueprint,74,2,"ux, braziliandevs, jujutsukaizen, productivity",3
+5051814,"I didn't know what a ""git forge"" was until last month",74,10,"ai, git",1
+5134340,Building the Financial Oracle Layer: Connecting Market Data to Smart Contracts,73,1,"architecture, blockchain, systemdesign, web3",5
+5140828,"Formal Verification, Pac-Man, and Me: 1 + 1 = 2. Until It's 255.",70,36,"discuss, ai, programming, beginners",8
+5025718,"Building a Discourse bot: API keys, signed webhooks, and rate limits",68,27,"discourse, opensource, programming, ai",4
+5153843,My second project,64,41,"discuss, css, javascript, necoz",1
+5132252,"Writing Is Really Fun, But My Luck Had Other Plans 🐿",62,28,"discuss, writing, cafe",2
+5130559,The Best Café in Town Turns People Away. Your System Should Too,61,33,"discuss, api, backend, webdev",7
+5124079,How Exastro Agentic AI Turns Natural Language Requests into Governed Automation with the AI Assistant in Exastro,61,1,"exastro, ansible, aiagents, guardrails",15
+5152084,Meme Monday,60,28,"discuss, watercooler, jokes",1
+5148996,How to Connect Amazon Bedrock to the AI Assistant in Exastro,57,0,"exastro, amazonbedrock, awscli, aiagents",6
+5130877,How to Install Exastro with Docker Compose and Finish the Initial Setup,57,0,"exastro, docker, dockercompose, automation",8
+5113714,"Why Can't We Just #include ""functions.c"" in ""main.c""? 🤔",57,102,"programming, tutorial, beginners, c",3
+5125542,Why Do You Bookmark Articles?,55,16,"discuss, bookmark, necoz",1
+5152961,Tuesday music,53,23,"music, necoz",1
+5120547,A picture is worth a thousand words,51,34,"codenewbiestory, codenewbie, ai, beginners",2
+5151706,The Coffee Test ☕ Can a Stranger Get Value From Your Product Before Their Coffee Cools?,49,6,"discuss, security, python, productivity",2
+5157245,The Third Cup: Where Do I Go From Here?,48,28,"discuss, career, programming, webdev",8
+5164890,How Exastro Separates What from How: The Design Behind Trusted Autonomy,47,0,"exastro, ansible, terraform, iac",15
+5151758,How a Language Made Me Cry Before I Even Started Learning It,46,12,"discuss, rust, beginners, learning",4
+5157578,Your AI Can Write The Code. ReptClip Makes it Happen.,45,16,"ai, productivity, programming, opensource",10
+5123826,"2026 Black Friday Deals for Developers: AI Tools, DevTools, Hosting, and more",45,7,"blackfriday, webdev, programming, beginners",20
+5147006,One Unprotected AI Endpoint Can Drain Your Startup's API Budget Overnight,44,36,"ai, security, startup, webdev",4
+5139375,I Provisioned My Keycloak Infrastructure With Terraform. Here’s What I’d Automate,44,5,"keycloak, terraform, automation, security",13
+5089063,LiteLLM Rust vs Bifrost: Which AI Gateway Can Handle Production Traffic?,44,16,"ai, llm, apigateway, rust",12
+5128451,I Got Two AI Agents Talking. Then I Found Out They Weren't Hearing Each Other.,43,45,"ai, agents, discord, python",7
+5103038,Unify.ai alternatives: 5 multi-model AI API platforms,43,3,"ai, webdev, llm, api",16
+5137621,"One Developer, Five Roles",40,15,"discuss, webdev, career, freelance",4
+5161310,Hello DEV! Can We Start With Coffee? ☕,39,8,"discuss, devto",1
+5160281,How we made an AI workflow 100x cheaper and 27% faster: we stopped asking an LLM to decide,39,60,"ai, agents, machinelearning, opensource",12
+5144405,Do You Remember Our Past Projects?,39,9,"discuss, javascript, css, necoz",1
+5128322,"New Mask. Same Mission. Akhouri Systems, Reborn.",39,63,"showdev, windows, privacy, productivity",2
+5159322,What If Developers Could Bring Their Own AI Models to a Cursor-Like IDE?,38,5,"ai, vibecoding",3
+5140330,Help Me Decide What to Build Next on The Startup Café,38,9,"showdev, discuss, webdev, startup",4
+5103080,Chorus alternatives for real-time sales coaching in 2026,38,0,"ai, webdev, productivity, career",16
+5167776,How to Crash tsc,37,11,"tsc, typescript, compiler, beginners",2
+5153175,"Three Projects, Three Orgs, and The Third Cup",37,42,"discuss, ai, startup, career",2
+5151766,What's one thing you're figuring out this week?,37,14,"discuss, thestartupcafe, community, devto",1
+5122751,The Third Cup: You Don't Have to Run Faster Than AI,37,11,"ai, programming, productivity, beginners",4
+5119528,I Gave BrandCrowd One Business Name and Got Thousands of Logo Ideas,37,4,"ai, design, uidesign, programming",11
+5159008,Rocket.new Alternative: Move Your App Before Dec 31,36,0,"ai, webdev, lowcode, react",7
+5128335,I Changed My Company's Face Today. Here's Why Nothing Else Changed.,36,37,"showdev, discuss, productivity, software",2
+5126732,"Before You Trust the Canary, Plant a Bug",36,42,"ai, testing, rust, programming",10
+5122097,My Simulation Exaggerated the Cost of My Own Safety Feature,36,34,"discuss, ai, rag, productivity",6
+4779896,A Practical Guide to Engineering with AI Agents,36,37,"ai, agents, learning, programming",6
+5124086,A Hacker Attacked Wealtii for Nearly 7 Hours and Stole $0: The Crypto Security Features We Added,35,1,"crypto, cybersecurity, security, web3",8
+5165080,"How Can Multiple People Work in One Live Agent Session? Monitor, Redirect, Hand Off",34,0,"ai, webdev, productivity, programming",9
+5138084,What's Your WPM? ⌨️,34,42,"discuss, necoz, watercooler",1
+5145627,BeeLadybug: born from a daydream,33,5,"javascript, css, opensource, webdev",2
+5138940,Minecraft Is Java. GTA Is C++. ChatGPT Is Python. Here's Why Language Choice Matters,33,32,"discuss, programming, python, java",8
+5124260,Build a ToolJet App from a Figma Design with AI Builder,33,0,"ai, productivity, react, webdev",7
+5162523,"Approved, but Locked Outside My Own House 🐝🔑",32,12,"wordpress, php, opensource, devjournal",1
+5130468,How Do You Get Different AI Tools to Work Together?,32,10,"ai, webdev, productivity",10
+5120921,System Design Terms That Sound Scarier Than They Are 😭,32,10,"architecture, backend, scalability, systemdesign",2
+5096649,What Does the MCP Apps 2.1 WebMCP Bridge Actually Expose?,32,30,"mcp, typescript, testing, webdev",4
+5159371,Your Network Is Your Net Worth. Does It Actually Matter?,31,4,"discuss, networking, career, startup",6
+5131536,"My Husband Built His Own Linux Desktop, and I Think You Should See It",31,1,"showdev, linux, community, ai",1
+5127977,3Draft: Terminal based 3D editor,31,12,"discuss, claude, linux, deno",1
+5139567,Building More Than Projects: How We Can Grow Together as a Developer Community,30,22,"community, necoz, programming, productivity",3
+5138597,What If Your Phone Could Solve Everyday Digital Problems Without Depending on AI?,30,17,"techtalks, productivity, javascript, programming",3
+5137547,What If Every AI Model Was a Pokémon? I Built It.,30,20,"showdev, ai, nextjs, webdev",3
+5161175,Found a six-month-old AGI whitepaper sitting in my drafts today,29,2,"discuss, ai, startup, machinelearning",3
+5157596,How to Sell White-Label AI Agent Retainers,29,6,"ai, webdev, saas, automation",4
+5135744,"Two Sisters Tinctures, Now in Motion: An AI Ad Made with Migoo",29,6,"showdev, ai, buildinpublic, antigravity",6
+5131022,Black Hole Benchmark,29,0,"discuss, rust, performance, cli",4
+5167038,View from my coffee shop,28,6,"discuss, rust, architecture, coding",1
+5161776,Shorten the CLI command for AWS Amplify,28,3,"aws, amplify, cli",1
+5157826,"Pre-Inference Guardrails & Prompt DLP: Stopping PII, Secrets & Prompt Injection Before Your LLM",28,4,"ai, security, llm, opensource",5
+5151952,cargo install spi3derr,28,1,"showdev, rust, cli, discuss",1
+5135039,"C# 15 Unpacked: Closed Hierarchies, the Members-Only Club for Your Classes",28,5,"microsoft, dotnet, csharp, programming",6
+5156988,Learning about anything with Antigravity,27,0,"googleantigravity, gemini, llm, machinelearning",7
+5153516,What do you do when your side project stops being fun?,27,57,"discuss, sideprojects, watercooler",2
+5144615,C# 15 Unpacked: Collection Expressions Finally Take Arguments,26,8,"microsoft, dotnet, csharp, programming",4
+5144165,"Harness Engineering: Building Efficient Loops, and How to Implement",26,1,"harnessengineering, loopengineering, agenticai, googleantigravity",15
+5143491,"What If Necoz Built Its Own AI Model? A Community of Developers, One Big Vision.",26,15,"ai, productivity, programming, python",3
+5141875,I Planted 20 Bugs for Three AI Reviewers. Being Right Wasn't Enough.,26,13,"ai, testing, codereview, python",5
+5134064,Philosophical Landslide,26,3,"mentalhealth, beginners, webdev, productivity",4
+5122237,7 Best Shadow AI Detection Tools,26,0,"ai, webdev, programming",14
+5166300,How to Build a Privacy-First Image Editor (No Uploads) – APIC Studio,25,27,"showdev, privacy, webdev, javascript",5
+5159125,The hacker group bmulclan has become a white-hat group.,25,1,"news, security, privacy, networking",1
+5145236,Let's Build an Open-Source Coding Intelligence Project Together,25,3,"ai, productivity",3
+5134132,Can AI agents maintain our software architecture documentation?,25,51,"ai, tooling, architecture, productivity",7
+5130146,Day 95: An Empty List That Is True and an Empty List That Is Not,25,4,"devops, terraform, azure, aws",7
+5126766,Benchmarking Gemma 4 E2B with Long Contexts,25,3,"gemma, llm, benchmark, ai",12
+5125308,What Is the Difference Between an AI Model and an AI Agent?,25,0,"ai, agents, llm",1
+5125306,Beyond the IDE: Installing & Running Google Cloud Data Agent Kit in the Antigravity App,25,0,"googlecloud, ai, bigquery, antigravity",12
+5120667,"Engineering Resilient Agentic AI: Database Performance, Scalability & Observability with AlloyDB on GKE",25,1,"ai, googlecloud, database",9
+5149834,ModelDex Hit 200+ Visitors — Here’s What I Shipped From Your Comments (v1.3.0),24,4,"showdev, aiops, nextjs, webdev",4
+5147169,Google Workspace MCP Is Generally Available: What Changed for Claude Code,24,1,"claudecode, mcp, googleworkspace, oauth",10
+5138696,"Python Requests Proxy Setup: HTTP, HTTPS & SOCKS5 Guide",24,15,"discuss, python, webscraping, productivity",7
+4991468,Rules My Agent Actually Follows (and How a Violation Log Taught Me to Write Them),24,43,"discuss, ai, agents, productivity",4
+5155178,"TPU Agent Suite: Onboard, Profile and Tune PyTorch on Cloud TPU",23,0,"tpu, pytorch, agents, machinelearning",36
+5144363,No YAML Required: Rethinking Development Environment Configuration,23,23,"showdev, devrel, buildinpublic, hynastage",3
+5133876,Thinking on Constrained Deployments: Gemma E4B on 4GB 1650,23,11,"gemma, llm, benchmark, ai",11
+5096618,A WebMCP Tool Is Registered but Failing: Debug the Contract in Chrome,23,16,"mcp, debugging, playwright, webdev",4
+5147154,"Nano Banana 2.1 or Nano Banana 2 Lite? Same Price per Image, Lite Twice as Fast",22,2,"gemini, ai, mcp, benchmark",8
+5142822,I built a 3D Formula-style racing game in the browser (with online multiplayer) and the bugs nearly broke me,22,7,"webdev, javascript, gamedev, threejs",3
+5136411,What Actually Happens Behind the `hyna-stage up` Command?,22,5,"showdev, buildinpublic, cli, cloud",4
+5132795,How I Built a Cloud Environment Provisioning Workflow That Takes 7–15 Seconds,22,12,"showdev, buildinpublic, devrel, cloud",3
+5130176,Day 96: A Private Key in the State File and a 409 That Meant Something Else,22,7,"devops, terraform, azure, aws",7
+5126583,C# 15 Unpacked: Popping the Hood on Labeled Loops and Finding No Labels at All,22,2,"microsoft, dotnet, csharp, programming",6
+5096616,Native WebMCP or a Polyfill? Build a Comparison You Can Trust,22,17,"mcp, react, typescript, webdev",4
+5032812,Your On-Device AI Works Offline. Does Your Web App?,22,22,"pwa, ai, webdev, javascript",4
+4991533,What Managing Humans Taught Me About Managing Agents,22,5,"discuss, ai, leadership, career",4
+5157743,"As a Dev, the Best WordPress Social Media Plugins for Auto Posting",21,11,"discuss, wordpress, socialmedia, productivity",12
+5155176,vLLM and SGLang on TPU: Production Serving with llm-d 1.0,21,1,"tpu, vllm, llm, kubernetes",29
+5153257,"Research Index: What I've Tested About Trusting AI Agents, and What It Shows",21,0,"ai, testing, security, agents",9
+5146865,Using the Gemini Decisions API to Speed Up My Agentic Evaluations,21,5,"gemini, ai, agents, python",18
+5146158,Who Pages You When Your Incident Bot Breaks?,21,9,"aws, security, devops, sre",6
+5145222,GPT-6 Luna vs Auto: Which ToolJet AI Builder Model to Use,21,0,"ai, productivity, webdev, lowcode",10
+5139600,Scrape Flipkart Price Tracker Data in Python (With Price-Drop Alerts),21,12,"discuss, python, webscraping, productivity",7
+5130114,Day 94: A State File Is Not the Cloud and an Empty String That Deleted Something,21,15,"devops, terraform, azure, aws",7
+5097406,Your Second Brain Is Just A Digital Hoarding Pile (And How To Fix It),21,19,"productivity, pkm, learning",3
+5168317,"Reliable Background Jobs in Node.js with BullMQ: Paid Twice, Still No Cake",20,4,"node, bullmq, postgres, backend",20
+5165364,Building a Holiday Support Bot for Ecommerce,20,1,"ai, ecommerce, shopify, webdev",4
+5155897,"How I Built GitHub Hot-Reloading for HYNA-Stage (And Why It Takes 3–5 Seconds, Not Instant)",20,3,"buildinpublic, git, devrel, cloud",3
+5144633,The hacker group bmulclan has launched a campaign,20,2,"news, security, cybersecurity, networking",1
+5133809,How to Add Crash Reporting and Session Replay to a React Native App,20,0,"reactnative, android, mobile, observability",10
+5156743,How long Traefik keeps routing to a backend that's already gone,19,1,"traefik, docker, devops, networking",8
+5154039,Deploying open-weight models to vLLM-TorchTPU on GKE,19,8,"gke, vllm, torchtpu, tpu",3
+5151334,"APIC just learned to draw: doodle, erase and add arrows to your photos, free, in your browser",19,33,"showdev, webdev, javascript, productivity",4
+5150228,Your model upgrade is a dependency bump with a security surface. Stop shipping it like a config tweak.,19,2,"discuss, ai, security, programming",3
+5137438,Independet Programming,19,2,"discuss, programming, mentalhealth",5
+5129909,I Talk to Claude More Than My Wife.,19,4,"discuss, ai, humor, productivity",2
+5128562,The Check That Catches the Loop Misses the Fixation,19,62,"ai, agents, llm, testing",4
+5128119,"I'm starting a new game: ""A Phantomatic Cold Case: The Surgeon""",19,1,"news, gamedev, coding, programming",1
+5032810,Make Streaming AI Usable with Keyboards and Screen Readers,19,5,"a11y, react, ai, webdev",4
