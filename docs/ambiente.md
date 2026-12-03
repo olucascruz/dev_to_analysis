@@ -75,10 +75,10 @@ Esses comandos atualizam o `pyproject.toml` e o `uv.lock` juntos. Commite os doi
 
 | Pacote | Versão | Uso |
 |---|---|---|
-| `botcity-framework-web` | 0.8.4 | `WebBot`, `Browser`, `By`, `PageLoadStrategy` |
-| `selenium` | 3.141.0 | Base do BotCity; `scraping_data.py` usa a API `find_element_by_*`, que só existe no Selenium 3 |
-| `urllib3` | < 2 | Exigido pelo Selenium 3 |
-| `webdriver-manager` | 4.1.2 | Download automático do ChromeDriver. A 4.0.1 devolvia o arquivo errado com os ChromeDrivers atuais |
+| `botcity-framework-web` | 1.1.1 | `WebBot`, `Browser`, `By`, `PageLoadStrategy` |
+| `selenium` | 4.54.0 | Base do BotCity; `scraping_data.py` usa `find_element(By..., ...)` |
+| `webdriver-manager` | 4.1.2 | Download automático do ChromeDriver. É necessário porque o BotCity exige `driver_path` (ou um `chromedriver` no PATH) e não usa o Selenium Manager do Selenium 4. A 4.0.1 devolvia o arquivo errado com os ChromeDrivers atuais |
+| `setuptools` | sem versão fixa | Fornece o módulo `distutils`, removido no Python 3.12, que o `undetected-chromedriver` (dependência do BotCity 1.x) importa. Sem ele, `import botcity.web` falha com `ModuleNotFoundError: No module named 'distutils'` |
 | `pandas` | 2.2.1 | Leitura e manipulação do CSV |
 | `numpy` | < 2 | pandas 2.2.1 foi compilado para numpy 1.x |
 | `streamlit` | 1.33.0 | Painel |
@@ -91,4 +91,4 @@ Esses comandos atualizam o `pyproject.toml` e o `uv.lock` juntos. Commite os doi
 |---|---|---|
 | `ipykernel` | 6.29.4 | Kernel do notebook `analysis.ipynb` |
 
-As versões são as mesmas do antigo `requirements.txt`, exceto o `webdriver-manager`. A atualização para versões novas (principalmente Selenium 4) está registrada em [problemas-conhecidos.md](problemas-conhecidos.md).
+O bot (BotCity, Selenium e webdriver-manager) usa as versões mais recentes, de 02/12/2026. O painel e o notebook mantêm as versões do antigo `requirements.txt`.

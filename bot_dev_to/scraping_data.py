@@ -1,4 +1,4 @@
-from botcity.web import WebBot, Browser, By
+from botcity.web import WebBot, By
 
 
 def only_digits(text: str) -> str:
@@ -8,7 +8,7 @@ def only_digits(text: str) -> str:
 
 def get_number_reactions(story) -> str:
     """Returns the number of reactions of a card, or "0" if it has no counter."""
-    counters = story.find_elements_by_class_name("aggregate_reactions_counter")
+    counters = story.find_elements(By.CLASS_NAME, "aggregate_reactions_counter")
     if not counters:
         return "0"
     return only_digits(counters[0].get_attribute("innerHTML")) or "0"
@@ -19,7 +19,7 @@ def get_number_comments(story) -> str:
 
     The comments link is the one whose href ends with "#comments".
     """
-    links = story.find_element_by_class_name("crayons-story__details").find_elements_by_tag_name("a")
+    links = story.find_element(By.CLASS_NAME, "crayons-story__details").find_elements(By.TAG_NAME, "a")
     comment_links = [link for link in links if (link.get_attribute("href") or "").endswith("#comments")]
     if not comment_links:
         return "0"
@@ -28,18 +28,18 @@ def get_number_comments(story) -> str:
 
 def scrape_story(story) -> dict:
     """Extracts the data of a single article card."""
-    title = story.find_element_by_tag_name("a").get_attribute("innerHTML")
+    title = story.find_element(By.TAG_NAME, "a").get_attribute("innerHTML")
     title = title.replace("amp;", "")
 
-    div_with_tags = story.find_element_by_class_name("crayons-story__tags")
-    tags = div_with_tags.find_elements_by_tag_name("a")
+    div_with_tags = story.find_element(By.CLASS_NAME, "crayons-story__tags")
+    tags = div_with_tags.find_elements(By.TAG_NAME, "a")
 
     list_tags = []
     for tag in tags:
         text = tag.text[2:]
         list_tags.append(text)
 
-    time_to_read = story.find_element_by_tag_name("small").text[:-9]
+    time_to_read = story.find_element(By.TAG_NAME, "small").text[:-9]
 
     return {
         "id": story.get_attribute("data-feed-content-id"),

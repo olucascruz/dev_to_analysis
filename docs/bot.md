@@ -48,7 +48,7 @@ Na barra `.crayons-story__details` de cada card:
 
 A raspagem foi testada em `/top/week` (18 artigos, iguais ao HTML da página) e em `/latest` (artigos com 0 reações e 0 comentários).
 
-O módulo usa a API `find_element_by_*` / `find_elements_by_*`, que só existe no **Selenium 3**.
+O módulo usa a API do **Selenium 4**: `find_element(By.CLASS_NAME, ...)` e `find_elements(By.TAG_NAME, ...)`.
 
 ## `config/bot_config.py` — configuração
 

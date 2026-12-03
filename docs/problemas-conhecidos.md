@@ -50,13 +50,13 @@ Nenhum problema em aberto.
 
 | # | Problema | Efeito |
 |---|---|---|
-| A2 | Selenium 3.141.0 e `urllib3` 1.26 fixados | A API `find_element_by_*` foi removida no Selenium 4; atualizar exige reescrever a raspagem. Também gera vários `SyntaxWarning` no Python 3.12 (inofensivos) |
-| A7 | `botcity-framework-web` 0.8.4 ainda instala pacotes que o projeto não usa | `msedge-selenium-tools`, `opencv-python` e outros entram como dependências transitivas |
+| A7 | O BotCity instala pacotes que o projeto não usa | Na 1.1.1, `opencv-python`, `undetected-chromedriver`, `beautifulsoup4` e `pillow` entram como dependências transitivas. É uma escolha do próprio BotCity e só sai se o projeto deixar de usar o framework. O `msedge-selenium-tools` saiu com a migração |
 
 ### Resolvidos
 
 | # | Problema | Solução |
 |---|---|---|
+| A2 | Selenium 3.141.0 (2018) e `urllib3` 1.26 fixados, com `SyntaxWarning` no Python 3.12 | Migrado para Selenium 4.54.0 e BotCity 1.1.1 (`urllib3` 2.x). A raspagem passou a usar `find_element(By..., ...)`, e foi adicionado o `setuptools` (o `undetected-chromedriver` precisa de `distutils`). Testado: raspagem em `/top/week` e `/latest`, bot completo, falha simulada (navegador fechado) e painel |
 | A1 | `requirements.txt` em UTF-16 | Substituído por `pyproject.toml` + `uv.lock` |
 | A3 | `requirements.txt` com pacotes não usados | O `pyproject.toml` lista só as dependências diretas; Jupyter fica no grupo `dev` |
 | A4 | venv dependia de um Python da Microsoft Store que sumiu | Ambiente recriado pelo uv em `.venv/`, com o Python fixado em `.python-version` (o uv baixa um, se faltar) |
