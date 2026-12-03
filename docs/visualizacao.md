@@ -22,6 +22,10 @@ Os caminhos são calculados a partir do próprio arquivo. Por isso o painel tamb
 
 - `utils.load_index()` lê `data/index.json`. Se o arquivo não existir ou estiver inválido, a página mostra um **erro** com o caminho esperado e o comando para rodar o bot, e para de renderizar (`st.stop()`).
 - O seletor **Extração**, no canto superior direito, lista as datas do índice com a mais recente primeiro.
+- A opção **Incluir posts da equipe DEV**, logo abaixo, vem **desligada** por padrão.
+  - Desligada, ela remove de todo o painel (números, destaques, tabela e gráficos) os artigos da organização `devteam` (The DEV Team): anúncios, threads semanais e "Top 7 Featured". Assim os destaques mostram artigos da comunidade. O cabeçalho informa quantos posts foram ocultados.
+  - O filtro é só pela organização, não por tag. A tag `watercooler` também aparece em artigos de conteúdo, que esconder por tag tiraria do painel (conferido na extração de 02/12/2026).
+  - Posts de membros da equipe publicados sem a organização, como o "Meme Monday", continuam no painel.
 - `utils.load_extraction(json)` lê o `data.json` da data escolhida (cacheado com `@st.cache_data`) e acrescenta as colunas abaixo.
 
 | Coluna | Significado |
@@ -33,14 +37,26 @@ Os caminhos são calculados a partir do próprio arquivo. Por isso o painel tamb
 
 ## Layout (de cima para baixo)
 
+A página tem três partes:
+- o **resumo**, sempre visível (itens 1 a 3);
+- a **lista completa de artigos**, fechada num botão expansível "🔎 Explorar todos os artigos — buscar, filtrar e ordenar" (item 4). Ela só aparece para quem quer buscar;
+- as **análises em abas** (itens 5 a 10), nesta ordem:
+  - **Tags e títulos**: itens 8 e 9. É a aba aberta por padrão;
+  - **Usuários**: item 7;
+  - **Organizações**: itens 5 e 6;
+  - **Tempo de leitura**: item 10.
+
+Em `streamlit.py`, cada seção é uma função `render_*`, e `main()` só monta o cabeçalho e distribui as seções.
+
 1. **Cabeçalho**: título, quantidade de artigos, data e hora da coleta e fonte.
 2. **Números gerais**: artigos, % publicados por organizações, medianas de reações, comentários e tempo de leitura. O painel usa medianas porque poucos artigos muito reagidos puxariam a média para cima.
-3. **Destaques**: quatro cards com o **título do artigo em evidência** (link para o artigo), autor (`nome (@usuário) · for organização`) e a métrica que o destacou.
+3. **Destaques**: quatro cards com o **título do artigo em evidência** (link para o artigo), autor no formato `Nome · Organização`, ou só o nome quando o artigo é independente, e a métrica que o destacou.
+   - Os quatro cards têm a mesma altura, a do card com o título mais longo, e a métrica fica alinhada no rodapé. Isso é feito por CSS em `style.css`, que só afeta colunas com card (as que têm `h4`).
    - Mais reagido.
    - Mais comentado.
    - Mais conversa por reação: só concorrem os artigos com reações acima da mediana, senão um artigo com 3 reações e 6 comentários ganharia.
    - Leitura mais longa.
-4. **Artigos**: tabela com todos os artigos, pensada para minerar os melhores.
+4. **Artigos** (dentro do botão expansível): tabela com todos os artigos, pensada para minerar os melhores. O rótulo do botão é fixo: se mudasse (por exemplo, com a contagem), o Streamlit recriaria o elemento e o fecharia ao mexer nos filtros.
    - Filtros: busca no título, tags (o artigo precisa ter **todas** as escolhidas), "Publicado por" (todos, independentes ou uma organização) e ordenação.
    - Colunas: posição, título, link ("abrir ↗"), autor, usuário, organização, reações (com barra), comentários, comentários por reação, leitura e tags.
 5. **Organização vs. independente**: tabela com contagem e medianas por grupo, ao lado de um gráfico de pontos (um ponto por artigo, com traço na mediana).
@@ -59,6 +75,9 @@ Os caminhos são calculados a partir do próprio arquivo. Por isso o painel tamb
    - Ficam de fora as stopwords em inglês (a lista `STOPWORDS` do pacote `wordcloud`) e os números.
    - Palavras com símbolos, como "c++", "c#" e "node.js", ficam inteiras.
    - Não há agrupamento por radical: "Agent" e "Agents" contam separado.
+10. **Tempo de leitura × engajamento**: mediana de reações e de comentários por faixa de tempo de leitura (1–3, 4–6, 7–10 e 11+ min; `utils.reading_time_summary`).
+    - São dois gráficos de barras separados, cada um com sua escala, em vez de duas cores num gráfico só, porque o laranja já significa "Independente" no painel.
+    - Cada barra mostra o valor. Ao lado, uma tabela com os mesmos números e a quantidade de artigos por faixa.
 
 ## Cores e acessibilidade
 

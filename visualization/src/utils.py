@@ -10,6 +10,9 @@ from wordcloud import STOPWORDS  # English stopword list, the same one the old w
 DATA_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data"))
 INDEX_PATH = os.path.join(DATA_DIR, "index.json")
 
+# Organization of dev.to's own staff: announcements, weekly threads, "Top 7 Featured" etc.
+DEV_TEAM_SLUG = "devteam"
+
 GROUP_ORG = "Organização"
 GROUP_INDEPENDENT = "Independente"
 
@@ -122,6 +125,30 @@ def _top_articles_of(df: pd.DataFrame, column: str, values: list, n_articles: in
     """The n_articles most reacted articles of each value, in the order of `values`."""
     rows = [df[df[column] == value].nlargest(n_articles, "number_reactions") for value in values]
     return pd.concat(rows) if rows else df.head(0)
+
+
+# Reading time ranges (minutes): label -> inclusive upper bound.
+READING_TIME_RANGES = {"1–3 min": 3, "4–6 min": 6, "7–10 min": 10, "11+ min": float("inf")}
+
+
+def reading_time_summary(df: pd.DataFrame) -> pd.DataFrame:
+    """One row per reading time range: articles and median reactions/comments."""
+
+    def range_of(minutes: int) -> str:
+        return next(label for label, upper in READING_TIME_RANGES.items() if minutes <= upper)
+
+    return (
+        df.assign(faixa=df["minutes_to_read"].map(range_of))
+        .groupby("faixa")
+        .agg(
+            artigos=("id", "count"),
+            reacoes_mediana=("number_reactions", "median"),
+            comentarios_mediana=("number_comments", "median"),
+        )
+        .reindex(list(READING_TIME_RANGES))
+        .dropna(how="all")
+        .reset_index()
+    )
 
 
 def tag_summary(df: pd.DataFrame) -> pd.DataFrame:

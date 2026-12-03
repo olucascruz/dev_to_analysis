@@ -99,7 +99,7 @@ def authors_scatter(authors: pd.DataFrame, min_articles: int = 2) -> alt.Chart:
         "author_name",
         [
             alt.Tooltip("author_name:N", title="Usuário"),
-            alt.Tooltip("author_username:N", title="@"),
+            alt.Tooltip("author_username:N", title="Perfil"),
             alt.Tooltip("organizacoes:N", title="Publicou por"),
             alt.Tooltip("artigos:Q", title="Artigos"),
             alt.Tooltip("reacoes_mediana:Q", title="Mediana de reações"),
@@ -122,7 +122,7 @@ def tags_scatter(tags: pd.DataFrame, min_articles: int = 2) -> alt.Chart:
     x_max = int(data["artigos"].max() * 1.6)  # room for the label of the most frequent tag
     base = alt.Chart(data).encode(
         x=alt.X(
-            "artigos:Q", title="Artigos com a tag (escala logarítmica)",
+            "artigos:Q", title="Artigos com a tag · escala logarítmica",
             scale=alt.Scale(type="log", domain=[min_articles, x_max], nice=False),
             axis=alt.Axis(values=[2, 3, 5, 10, 20, 30, 50], format="d"),
         ),
@@ -138,6 +138,28 @@ def tags_scatter(tags: pd.DataFrame, min_articles: int = 2) -> alt.Chart:
     )
     labels = base.transform_filter(alt.datum.label).mark_text(align="left", dx=9, dy=-2).encode(text="tag:N")
     return _style(points + labels, height=380)
+
+
+def reading_time_bars(summary: pd.DataFrame, field: str, title: str) -> alt.Chart:
+    """Median of `field` per reading time range: one blue bar per range, value on top.
+
+    Reactions and comments go in two separate charts (small multiples), each with its own
+    scale, instead of two colors in one chart: orange already means "Independente" in the panel.
+    """
+    base = alt.Chart(summary).encode(
+        x=alt.X("faixa:N", title="Tempo de leitura", sort=list(summary["faixa"]), axis=alt.Axis(labelAngle=0)),
+        y=alt.Y(f"{field}:Q", title=title, scale=alt.Scale(zero=True), axis=alt.Axis(tickCount=5)),
+        tooltip=[
+            alt.Tooltip("faixa:N", title="Leitura"),
+            alt.Tooltip("artigos:Q", title="Artigos"),
+            alt.Tooltip(f"{field}:Q", title=title, format=".1f"),
+        ],
+    )
+    bars = base.mark_bar(color=BLUE, size=48, cornerRadiusTopLeft=4, cornerRadiusTopRight=4)
+    # Only 4 bars: the value on each one reads faster than the axis.
+    # ".1~f": one decimal only when there is one (32.5, 29), the same values as the table.
+    values = base.mark_text(dy=-8, color=INK).encode(text=alt.Text(f"{field}:Q", format=".1~f"))
+    return _style(bars + values, height=300)
 
 
 def group_strip(df: pd.DataFrame) -> alt.Chart:

@@ -22,10 +22,14 @@ def load_extraction(json_path: str):
     return utils.load_extraction(json_path)
 
 
+# ---------------------------------------------------------------- helpers
+
+
 def author_line(row) -> str:
-    """'Jess Lee for The DEV Team' or just the author's name."""
-    author = f"{row['author_name']} (@{row['author_username']})"
-    return f"{author} · for {row['organization_name']}" if row["organization_name"] else author
+    """'Jess Lee · The DEV Team', or just the author's name for independent posts."""
+    if row["organization_name"]:
+        return f"{row['author_name']} · {row['organization_name']}"
+    return row["author_name"]
 
 
 def title_markdown(row) -> str:
@@ -36,6 +40,11 @@ def title_markdown(row) -> str:
 
 def link_column():
     return st.column_config.LinkColumn("Link", display_text="abrir ↗", width="small")
+
+
+def full_height(df: pd.DataFrame) -> int:
+    """Table height that shows every row, without inner scroll."""
+    return (len(df) + 1) * 35 + 3
 
 
 def highlight_card(label: str, row, metric: str) -> None:
@@ -52,45 +61,11 @@ def section_header(title: str, subtitle: str) -> None:
     st.caption(subtitle)
 
 
-def main():
-    st.set_page_config(layout="wide", page_title="dev.to top week")
+# ---------------------------------------------------------------- sections
 
-    try:
-        with open(CSS_PATH, encoding="utf-8") as css:
-            st.markdown(f"<style>{css.read()}</style>", unsafe_allow_html=True)
-    except OSError as ex:
-        # Without the CSS the dashboard still works, only with the default style.
-        print(f"[aviso] style.css não carregado: {ex}")
 
-    index = utils.load_index()
-    if index is None:
-        st.error(
-            f"Nenhuma extração encontrada: `{utils.INDEX_PATH}`\n\n"
-            "Rode o bot primeiro: `uv run python bot_dev_to\\bot.py`"
-        )
-        st.stop()
-
-    # ---------- Cabeçalho e seletor de extração ----------
-    extractions = index["extractions"]
-    col_title, col_select = st.columns([4, 1])
-    with col_select:
-        date = st.selectbox(
-            "Extração",
-            [e["date"] for e in extractions],
-            format_func=lambda d: datetime.fromisoformat(d).strftime("%d/%m/%Y"),
-        )
-    entry = next(e for e in extractions if e["date"] == date)
-    meta, data = load_extraction(entry["json"])
-    extracted_at = datetime.fromisoformat(meta["extracted_at"])
-
-    with col_title:
-        st.title("Top da semana no dev.to")
-        st.caption(
-            f"{meta['count']} artigos mais reagidos da semana · coletados em "
-            f"{extracted_at.strftime('%d/%m/%Y às %H:%M')} · fonte: {meta['source']}"
-        )
-
-    # ---------- Números gerais ----------
+def render_overview(data: pd.DataFrame) -> None:
+    """General numbers and the highlight cards."""
     org_share = (data["group"] == utils.GROUP_ORG).mean()
     kpis = st.columns(5)
     kpis[0].metric("Artigos", len(data))
@@ -101,7 +76,6 @@ def main():
 
     st.divider()
 
-    # ---------- Artigos: destaques ----------
     section_header("Destaques", "Os artigos que se destacaram em cada critério")
     most_reacted = data.loc[data["number_reactions"].idxmax()]
     most_commented = data.loc[data["number_comments"].idxmax()]
@@ -124,8 +98,9 @@ def main():
     with cards[3]:
         highlight_card("Leitura mais longa", longest_read, f"{longest_read['minutes_to_read']} min de leitura")
 
-    # ---------- Artigos: explorador ----------
-    section_header("Artigos", "Todos os artigos da extração. Filtre e ordene para encontrar os melhores.")
+
+def render_articles(data: pd.DataFrame) -> None:
+    """Every article, with search, filters and sorting: the place to mine the best ones."""
     filters = st.columns([2, 2, 2, 1])
     search = filters[0].text_input("Buscar no título", placeholder="ex.: agents, python, career")
     all_tags = utils.tag_summary(data)["tag"].tolist()
@@ -168,19 +143,19 @@ def main():
             ),
             "number_comments": st.column_config.NumberColumn("Comentários"),
             "comments_per_reaction": st.column_config.NumberColumn(
-                "Coment./reação", help="Acima de 1: mais conversa do que aplauso", format="%.2f"
+                "Coment. por reação", help="Acima de 1, o artigo teve mais comentários do que reações", format="%.2f"
             ),
-            "minutes_to_read": st.column_config.NumberColumn("Leitura (min)"),
+            "minutes_to_read": st.column_config.NumberColumn("Leitura", format="%d min"),
             "tags_text": st.column_config.TextColumn("Tags"),
         },
     )
 
-    st.divider()
 
-    # ---------- B: organização vs independente ----------
+def render_groups(data: pd.DataFrame) -> None:
+    """B: organization vs independent."""
     section_header(
         "Organização vs. independente",
-        "Artigos publicados para uma organização (\"autor for organização\") comparados aos publicados só pelo autor",
+        "Artigos publicados por organizações comparados aos publicados pelos próprios autores.",
     )
     summary = utils.group_summary(data)
     col_table, col_chart = st.columns([1, 1])
@@ -192,23 +167,23 @@ def main():
             column_config={
                 "group": "Grupo",
                 "artigos": "Artigos",
-                "reacoes_mediana": st.column_config.NumberColumn("Reações (mediana)", format="%.0f"),
-                "comentarios_mediana": st.column_config.NumberColumn("Comentários (mediana)", format="%.0f"),
-                "leitura_mediana": st.column_config.NumberColumn("Leitura (mediana, min)", format="%.0f"),
+                "reacoes_mediana": st.column_config.NumberColumn("Mediana de reações", format="%.0f"),
+                "comentarios_mediana": st.column_config.NumberColumn("Mediana de comentários", format="%.0f"),
+                "leitura_mediana": st.column_config.NumberColumn("Mediana de leitura", format="%.0f min"),
             },
         )
     with col_chart:
         st.altair_chart(charts.group_strip(data), use_container_width=True)
         st.caption("Cada ponto é um artigo; o traço escuro marca a mediana do grupo.")
 
-    st.divider()
 
-    # ---------- A: organizações ----------
+def render_organizations(data: pd.DataFrame) -> None:
+    """A: organizations, volume x engagement, and the best articles of the biggest ones."""
     orgs = utils.organization_summary(data)
     section_header(
         "Organizações: volume × engajamento",
-        f"{len(orgs)} organizações no top. Mais à direita: mais artigos; mais acima: cada artigo engaja mais. "
-        "O tamanho do ponto é o total de reações.",
+        f"{len(orgs)} organizações no top. Quanto mais à direita, mais artigos; quanto mais alto, "
+        "mais reações por artigo. O tamanho do ponto indica o total de reações.",
     )
     col_chart, col_table = st.columns([3, 2])
     with col_chart:
@@ -223,9 +198,9 @@ def main():
                 "organization_name": "Organização",
                 "artigos": "Artigos",
                 "autores": "Autores",
-                "reacoes_total": "Reações (total)",
-                "reacoes_mediana": st.column_config.NumberColumn("Reações (mediana)", format="%.0f"),
-                "comentarios_total": "Comentários (total)",
+                "reacoes_total": "Total de reações",
+                "reacoes_mediana": st.column_config.NumberColumn("Mediana de reações", format="%.0f"),
+                "comentarios_total": "Total de comentários",
             },
         )
 
@@ -235,7 +210,7 @@ def main():
         top_org_articles,
         hide_index=True,
         use_container_width=True,
-        height=(len(top_org_articles) + 1) * 35 + 3,  # all rows visible, no inner scroll
+        height=full_height(top_org_articles),
         column_config={
             "organization_name": st.column_config.TextColumn("Organização"),
             "title": st.column_config.TextColumn("Título", width="large"),
@@ -245,15 +220,16 @@ def main():
         },
     )
 
-    st.divider()
 
-    # ---------- Usuários (autores) ----------
+def render_users(data: pd.DataFrame) -> None:
+    """Users (authors), volume x engagement, and the best articles of the most frequent ones."""
     authors = utils.author_summary(data)
     recurring = int((authors["artigos"] >= 2).sum())
     section_header(
         "Usuários: volume × engajamento",
-        f"{len(authors)} usuários no top, {recurring} com 2 ou mais artigos (os únicos no gráfico). "
-        "Mais à direita: mais artigos; mais acima: cada artigo engaja mais. O tamanho do ponto é o total de reações.",
+        f"{len(authors)} usuários no top; o gráfico mostra os {recurring} com 2 ou mais artigos. "
+        "Quanto mais à direita, mais artigos; quanto mais alto, mais reações por artigo. "
+        "O tamanho do ponto indica o total de reações.",
     )
     col_chart, col_table = st.columns([3, 2])
     with col_chart:
@@ -269,9 +245,9 @@ def main():
                 "author_name": "Usuário",
                 "organizacoes": "Publicou por",
                 "artigos": "Artigos",
-                "reacoes_total": "Reações (total)",
-                "reacoes_mediana": st.column_config.NumberColumn("Reações (mediana)", format="%.0f"),
-                "comentarios_total": "Comentários (total)",
+                "reacoes_total": "Total de reações",
+                "reacoes_mediana": st.column_config.NumberColumn("Mediana de reações", format="%.0f"),
+                "comentarios_total": "Total de comentários",
             },
         )
 
@@ -282,7 +258,7 @@ def main():
         top_author_articles,
         hide_index=True,
         use_container_width=True,
-        height=(len(top_author_articles) + 1) * 35 + 3,  # all rows visible, no inner scroll
+        height=full_height(top_author_articles),
         column_config={
             "author_name": st.column_config.TextColumn("Usuário"),
             "title": st.column_config.TextColumn("Título", width="large"),
@@ -293,14 +269,14 @@ def main():
         },
     )
 
-    st.divider()
 
-    # ---------- C: tags ----------
+def render_tags(data: pd.DataFrame) -> None:
+    """C: tags, popularity x engagement."""
     tags = utils.tag_summary(data)
     section_header(
         "Tags: popularidade × engajamento",
-        "Mais à direita: assunto mais frequente; mais acima: assunto que engaja mais por artigo. "
-        "Tags presentes em só 1 artigo ficam de fora do gráfico.",
+        "Quanto mais à direita, mais frequente o assunto; quanto mais alto, mais reações por artigo. "
+        "O gráfico mostra as tags presentes em 2 ou mais artigos.",
     )
     col_chart, col_table = st.columns([3, 2])
     with col_chart:
@@ -314,18 +290,46 @@ def main():
             column_config={
                 "tag": "Tag",
                 "artigos": "Artigos",
-                "reacoes_mediana": st.column_config.NumberColumn("Reações (mediana)", format="%.0f"),
-                "comentarios_mediana": st.column_config.NumberColumn("Comentários (mediana)", format="%.0f"),
+                "reacoes_mediana": st.column_config.NumberColumn("Mediana de reações", format="%.0f"),
+                "comentarios_mediana": st.column_config.NumberColumn("Mediana de comentários", format="%.0f"),
             },
         )
 
-    st.divider()
 
-    # ---------- Títulos ----------
+def render_reading_time(data: pd.DataFrame) -> None:
+    """Reading time ranges x median reactions and comments."""
+    section_header(
+        "Tempo de leitura × engajamento",
+        "Mediana de reações e de comentários por faixa de tempo de leitura estimado pelo dev.to.",
+    )
+    summary = utils.reading_time_summary(data)
+    col_reactions, col_comments, col_table = st.columns([2, 2, 2])
+    with col_reactions:
+        st.altair_chart(charts.reading_time_bars(summary, "reacoes_mediana", "Mediana de reações"), use_container_width=True)
+    with col_comments:
+        st.altair_chart(
+            charts.reading_time_bars(summary, "comentarios_mediana", "Mediana de comentários"), use_container_width=True
+        )
+    with col_table:
+        st.dataframe(
+            summary,
+            hide_index=True,
+            use_container_width=True,
+            height=full_height(summary),
+            column_config={
+                "faixa": "Leitura",
+                "artigos": "Artigos",
+                "reacoes_mediana": st.column_config.NumberColumn("Mediana de reações", format="%.1f"),
+                "comentarios_mediana": st.column_config.NumberColumn("Mediana de comentários", format="%.1f"),
+            },
+        )
+
+
+def render_title_words(data: pd.DataFrame) -> None:
+    """Top 10 words in the titles."""
     section_header(
         "Palavras mais frequentes nos títulos",
-        "Top 10 nos títulos de todos os artigos, sem diferenciar maiúsculas. "
-        "Palavras comuns do inglês (the, to, how...) e números ficam de fora.",
+        "As 10 palavras mais usadas nos títulos, sem contar números e palavras comuns do inglês, como the, to e how.",
     )
     words = utils.top_title_words(data["title"], n=10)
     col_table, _ = st.columns([2, 3])
@@ -334,7 +338,7 @@ def main():
             words,
             hide_index=True,
             use_container_width=True,
-            height=(len(words) + 1) * 35 + 3,  # all rows visible, no inner scroll
+            height=full_height(words),
             column_config={
                 "palavra": "Palavra",
                 "ocorrencias": st.column_config.ProgressColumn(
@@ -342,6 +346,84 @@ def main():
                 ),
             },
         )
+
+
+# ---------------------------------------------------------------- page
+
+
+def main():
+    st.set_page_config(layout="wide", page_title="dev.to top week")
+
+    try:
+        with open(CSS_PATH, encoding="utf-8") as css:
+            st.markdown(f"<style>{css.read()}</style>", unsafe_allow_html=True)
+    except OSError as ex:
+        # Without the CSS the dashboard still works, only with the default style.
+        print(f"[aviso] style.css não carregado: {ex}")
+
+    index = utils.load_index()
+    if index is None:
+        st.error(
+            f"Nenhuma extração encontrada: `{utils.INDEX_PATH}`\n\n"
+            "Rode o bot primeiro: `uv run python bot_dev_to\\bot.py`"
+        )
+        st.stop()
+
+    # ---------- Cabeçalho, seletor de extração e opção da equipe DEV ----------
+    extractions = index["extractions"]
+    col_title, col_select = st.columns([4, 1])
+    with col_select:
+        date = st.selectbox(
+            "Extração",
+            [e["date"] for e in extractions],
+            format_func=lambda d: datetime.fromisoformat(d).strftime("%d/%m/%Y"),
+        )
+        show_dev_team = st.toggle(
+            "Incluir posts da equipe DEV",
+            value=False,
+            help="Anúncios, threads semanais e o Top 7 publicados pela The DEV Team. "
+            "Ficam ocultos por padrão para destacar os artigos da comunidade.",
+        )
+    entry = next(e for e in extractions if e["date"] == date)
+    meta, all_data = load_extraction(entry["json"])
+    extracted_at = datetime.fromisoformat(meta["extracted_at"])
+
+    # Everything below (numbers, highlights, table, charts) uses `data`, already filtered.
+    is_dev_team = all_data["organization_slug"] == utils.DEV_TEAM_SLUG
+    data = all_data if show_dev_team else all_data[~is_dev_team]
+    hidden = "" if show_dev_team or not is_dev_team.any() else f" · {int(is_dev_team.sum())} posts da equipe DEV ocultos"
+
+    with col_title:
+        st.title("Top da semana no dev.to")
+        st.caption(
+            f"{meta['count']} artigos mais reagidos da semana{hidden} · coletados em "
+            f"{extracted_at.strftime('%d/%m/%Y às %H:%M')} · fonte: {meta['source']}"
+        )
+
+    # ---------- Resumo: números gerais e destaques ----------
+    render_overview(data)
+
+    # ---------- Lista completa: só aparece se a pessoa pedir ----------
+    # Fixed label: if it changed (e.g. with the count), Streamlit would recreate the expander and close it.
+    with st.expander("🔎 Explorar todos os artigos — buscar, filtrar e ordenar"):
+        render_articles(data)
+
+    st.divider()
+
+    # ---------- Análises em abas ----------
+    tab_tags, tab_users, tab_orgs, tab_reading = st.tabs(["Tags e títulos", "Usuários", "Organizações", "Tempo de leitura"])
+    with tab_reading:
+        render_reading_time(data)
+    with tab_tags:
+        render_tags(data)
+        st.divider()
+        render_title_words(data)
+    with tab_users:
+        render_users(data)
+    with tab_orgs:
+        render_groups(data)
+        st.divider()
+        render_organizations(data)
 
 
 if __name__ == "__main__":
