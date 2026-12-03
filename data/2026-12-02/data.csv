@@ -1,151 +1,151 @@
-id,title,number_reactions,number_comments,tags,minutes_to_read,author_username,author_name,organization_slug,organization_name
-5146876,Everyone Can Code Now: 8 Tips for Becoming a Senior Developer in the AI Era,187,112,"discuss, career, leadership, beginners",7,sylwia-lask,Sylwia Laskowska,,
-4943128,What was your win this week!?,114,59,weeklyretro,1,jess,Jess Lee,devteam,The DEV Team
-5153559,What to do when users create multiple accounts to abuse your AI,61,82,"ai, webdev, security, privacy",10,hiper2d,Aliaksei Zelianouski,,
-5108945,Nostalgia and the AI Productivity Paradox,142,111,"watercooler, ai, productivity, discuss",3,gramli,Daniel Balcarek,,
-5139530,🍲 Welcome to the OSS Potluck Party! 🎉,116,193,"discuss, opensource, watercooler, necoz",1,nyaomaru,nyaomaru,necoz,Necoz
-5095240,On reviewing AI-generated code,56,50,"ai, codereview, opinion, codingassistants",5,nfrankel,Nicolas Fränkel,,
-5120802,"I Built AI Test Automation. Today, I Went Back to Manual Testing.",122,146,"discuss, testing, ai, watercooler",3,xulingfeng,xulingfeng,thethirdcup,The Third Cup
-5137763,"30 minutes, they said 😅",69,30,"discuss, devlife, humor, community",1,antonioprosperi2svg,Antonio,necoz,Necoz
-5134033,Zero Repeat Regressions: The Golden Metric & The Future of Agentic Trust,46,62,"ai, programming, architecture, softwareengineering",19,randalschwartz,Randal L. Schwartz,gde,Google Developer Experts
-5153695,is-kit Reached 200 Stars ⭐🎉 It's No Longer Just My Project!,67,13,"typescript, opensource, webdev, frontend",6,nyaomaru,nyaomaru,necoz,Necoz
-5119621,🗓️ Monthly Dev Report: November 2026,105,26,"discuss, community, devjournal, programming",2,francistrdev,FrancisTRᴅᴇᴠ,,
-5131295,How I built my own OS,95,29,"ai, linux, programming, opensource",30,cloudwerx,CLOUDWERX LAB,,
-5144985,🐾 DEV Pet Corner #8: Show Us Your Pets!,100,45,"discuss, community, watercooler, pets",3,hemapriya_kanagala,Hemapriya Kanagala,,
-5147322,"A Minimal WebMCP Demo in Chrome: Typed, Tested Headless, and Driven by an Agent",29,17,"webmcp, chrome, ai, webdev",11,xbill,xbill,gde,Google Developer Experts
-5148939,2026 Developer Advent Calendars.,44,12,"coding, learning, programming",5,jarvisscript,Chris Jarvis,,
-5151123,The Third Cup: Still Unfinished Things,101,52,"discuss, career, programming, ai",6,xulingfeng,xulingfeng,thethirdcup,The Third Cup
-5124143,"From a feed full of Fable 5.2 demos to a 20-episode Indian epic: how I built ""The Eighteen Days""",34,14,"showdev, python, ai, animation",22,amananandrai,amananandrai,,
-5136909,I Opened My Diary to Solve His Problem. He Didn't Expect What He Saw.,61,17,"discuss, writing, beginners, productivity",2,pjdeveloper896,Prasoon Jadon,thethirdcup,The Third Cup
-5017667,Placeholder não é instrução: uma lição de UX no meu MVP,105,3,"braziliandevs, ux, webdev, beginners",9,evelyndsl,Evelyn Lacerda,he4rt,He4rt Developers
-5134550,"Dev Opportunity Radar #27: $400K Google AI Competition, Vercel X AI Accelerator, and Fully Funded AI Evaluation Programme",96,13,"discuss, community, opportunities, resources",13,hemapriya_kanagala,Hemapriya Kanagala,devengers,The DEVengers
-5145605,Top 7 Featured DEV Posts of the Week,91,39,"discuss, top7",3,heyitsjem,Jem,devteam,The DEV Team
-5152662,"Atomic Settlement in Blockchain Finance: Architecture, Smart Contracts, and Digital Asset Exchange",83,0,"architecture, blockchain, crypto, web3",5,aonica_,Aonica,,
-5122176,"Pull Up a Chair ☕ Welcome, New Faces at The Startup Café (Part 2)",75,21,"discuss, welcome, startup, community",7,hanzla,Hanzla Baig,startupcafe,The Startup Café
-5129821,Jujutsu Kaisen e UX: por que o feitiço de Kirara me lembrou um Service Blueprint,74,2,"ux, braziliandevs, jujutsukaizen, productivity",3,vitoriazzp,vitoriazzp,he4rt,He4rt Developers
-5051814,"I didn't know what a ""git forge"" was until last month",74,10,"ai, git",1,jess,Jess Lee,,
-5134340,Building the Financial Oracle Layer: Connecting Market Data to Smart Contracts,73,1,"architecture, blockchain, systemdesign, web3",5,aonica_,Aonica,,
-5140828,"Formal Verification, Pac-Man, and Me: 1 + 1 = 2. Until It's 255.",70,36,"discuss, ai, programming, beginners",8,earlgreyhot1701d,Earl Grey,necoz,Necoz
-5025718,"Building a Discourse bot: API keys, signed webhooks, and rate limits",68,27,"discourse, opensource, programming, ai",4,nathan_tarbert,Nathan Tarbert,,
-5124079,How Exastro Agentic AI Turns Natural Language Requests into Governed Automation with the AI Assistant in Exastro,66,1,"exastro, ansible, aiagents, guardrails",15,exastro_comm,Exastro Community,,
-5153843,My second project,64,41,"discuss, css, javascript, necoz",1,star123,Sᴛᴀʀ⭐,necoz,Necoz
-5148996,How to Connect Amazon Bedrock to the AI Assistant in Exastro,62,0,"exastro, amazonbedrock, awscli, aiagents",6,exastro_comm,Exastro Community,,
-5132252,"Writing Is Really Fun, But My Luck Had Other Plans 🐿",62,28,"discuss, writing, cafe",2,star123,Sᴛᴀʀ⭐,thethirdcup,The Third Cup
-5130877,How to Install Exastro with Docker Compose and Finish the Initial Setup,62,0,"exastro, docker, dockercompose, automation",8,exastro_comm,Exastro Community,,
-5130559,The Best Café in Town Turns People Away. Your System Should Too,61,33,"discuss, api, backend, webdev",7,shubhradev,Shubhra Pokhariya,thethirdcup,The Third Cup
-5152084,Meme Monday,60,28,"discuss, watercooler, jokes",1,ben,Ben Halpern,,
-5113714,"Why Can't We Just #include ""functions.c"" in ""main.c""? 🤔",57,102,"programming, tutorial, beginners, c",3,effessdev,EffessDev,necoz,Necoz
-5125542,Why Do You Bookmark Articles?,55,16,"discuss, bookmark, necoz",1,star123,Sᴛᴀʀ⭐,necoz,Necoz
-5152961,Tuesday music,53,23,"music, necoz",1,star123,Sᴛᴀʀ⭐,necoz,Necoz
-5164890,How Exastro Separates What from How: The Design Behind Trusted Autonomy,52,0,"exastro, ansible, terraform, iac",15,exastro_comm,Exastro Community,,
-5120547,A picture is worth a thousand words,51,34,"codenewbiestory, codenewbie, ai, beginners",2,csm18,csm,thethirdcup,The Third Cup
-5151706,The Coffee Test ☕ Can a Stranger Get Value From Your Product Before Their Coffee Cools?,49,6,"discuss, security, python, productivity",2,akhourianmolkumar,Akhouri Anmol Kumar,startupcafe,The Startup Café
-5157245,The Third Cup: Where Do I Go From Here?,48,28,"discuss, career, programming, webdev",8,acatnigh,CatNight A,thethirdcup,The Third Cup
-5151758,How a Language Made Me Cry Before I Even Started Learning It,46,12,"discuss, rust, beginners, learning",4,pjdeveloper896,Prasoon Jadon,thethirdcup,The Third Cup
-5157578,Your AI Can Write The Code. ReptClip Makes it Happen.,45,16,"ai, productivity, programming, opensource",10,effessdev,EffessDev,,
-5123826,"2026 Black Friday Deals for Developers: AI Tools, DevTools, Hosting, and more",45,7,"blackfriday, webdev, programming, beginners",20,vinishbhaskar,Vinish Bhaskar,,
-5147006,One Unprotected AI Endpoint Can Drain Your Startup's API Budget Overnight,44,36,"ai, security, startup, webdev",4,johnnylemonny,𝗝𝗼𝗵𝗻,startupcafe,The Startup Café
-5139375,I Provisioned My Keycloak Infrastructure With Terraform. Here’s What I’d Automate,44,5,"keycloak, terraform, automation, security",13,hadil,Hadil Ben Abdallah,,
-5089063,LiteLLM Rust vs Bifrost: Which AI Gateway Can Handle Production Traffic?,44,16,"ai, llm, apigateway, rust",12,hadil,Hadil Ben Abdallah,,
-5128451,I Got Two AI Agents Talking. Then I Found Out They Weren't Hearing Each Other.,43,45,"ai, agents, discord, python",7,kenielzep97,Self-Correcting Systems,,
-5103038,Unify.ai alternatives: 5 multi-model AI API platforms,43,3,"ai, webdev, llm, api",16,hadil,Hadil Ben Abdallah,bearerclub,Bearer Club
-5137621,"One Developer, Five Roles",40,15,"discuss, webdev, career, freelance",4,hanzla,Hanzla Baig,thethirdcup,The Third Cup
-5161310,Hello DEV! Can We Start With Coffee? ☕,39,8,"discuss, devto",1,divya2009,Divya,thethirdcup,The Third Cup
-5160281,How we made an AI workflow 100x cheaper and 27% faster: we stopped asking an LLM to decide,39,60,"ai, agents, machinelearning, opensource",12,anis_meziani_52aab42304a8,Anis Meziani,,
-5144405,Do You Remember Our Past Projects?,39,9,"discuss, javascript, css, necoz",1,star123,Sᴛᴀʀ⭐,necoz,Necoz
-5128322,"New Mask. Same Mission. Akhouri Systems, Reborn.",39,63,"showdev, windows, privacy, productivity",2,akhourianmolkumar,Akhouri Anmol Kumar,akhouri-systems,Akhouri Systems
-5159322,What If Developers Could Bring Their Own AI Models to a Cursor-Like IDE?,38,5,"ai, vibecoding",3,pratyush_ranjan_roul,Pratyush Ranjan Roul,necoz,Necoz
-5140330,Help Me Decide What to Build Next on The Startup Café,38,9,"showdev, discuss, webdev, startup",4,hanzla,Hanzla Baig,startupcafe,The Startup Café
-5103080,Chorus alternatives for real-time sales coaching in 2026,38,0,"ai, webdev, productivity, career",16,hadil,Hadil Ben Abdallah,cluelyai,Cluely AI
-5167776,How to Crash tsc,37,11,"tsc, typescript, compiler, beginners",2,csm18,csm,necoz,Necoz
-5153175,"Three Projects, Three Orgs, and The Third Cup",37,42,"discuss, ai, startup, career",2,aisovereign,Ananya Soni,thethirdcup,The Third Cup
-5151766,What's one thing you're figuring out this week?,37,14,"discuss, thestartupcafe, community, devto",1,hanzla,Hanzla Baig,startupcafe,The Startup Café
-5122751,The Third Cup: You Don't Have to Run Faster Than AI,37,11,"ai, programming, productivity, beginners",4,acatnigh,CatNight A,thethirdcup,The Third Cup
-5119528,I Gave BrandCrowd One Business Name and Got Thousands of Logo Ideas,37,4,"ai, design, uidesign, programming",11,hadil,Hadil Ben Abdallah,,
-5159008,Rocket.new Alternative: Move Your App Before Dec 31,36,0,"ai, webdev, lowcode, react",7,athulya_r,Athulya R,tooljet,ToolJet
-5128335,I Changed My Company's Face Today. Here's Why Nothing Else Changed.,36,37,"showdev, discuss, productivity, software",2,akhourianmolkumar,Akhouri Anmol Kumar,,
-5126732,"Before You Trust the Canary, Plant a Bug",36,42,"ai, testing, rust, programming",10,copyleftdev,Don Johnson,,
-5122097,My Simulation Exaggerated the Cost of My Own Safety Feature,36,34,"discuss, ai, rag, productivity",6,ayush_singh321,Ayush Singh,,
-4779896,A Practical Guide to Engineering with AI Agents,36,37,"ai, agents, learning, programming",6,javz,Julien Avezou,,
-5124086,A Hacker Attacked Wealtii for Nearly 7 Hours and Stole $0: The Crypto Security Features We Added,35,1,"crypto, cybersecurity, security, web3",8,zayd_ahmed,zayd ahmed,,
-5165080,"How Can Multiple People Work in One Live Agent Session? Monitor, Redirect, Hand Off",34,0,"ai, webdev, productivity, programming",9,therealmrmumba,Emmanuel Mumba,,
-5138084,What's Your WPM? ⌨️,34,42,"discuss, necoz, watercooler",1,star123,Sᴛᴀʀ⭐,necoz,Necoz
-5145627,BeeLadybug: born from a daydream,33,5,"javascript, css, opensource, webdev",2,antonioprosperi2svg,Antonio,necoz,Necoz
-5138940,Minecraft Is Java. GTA Is C++. ChatGPT Is Python. Here's Why Language Choice Matters,33,32,"discuss, programming, python, java",8,akhourianmolkumar,Akhouri Anmol Kumar,,
-5124260,Build a ToolJet App from a Figma Design with AI Builder,33,0,"ai, productivity, react, webdev",7,athulya_r,Athulya R,tooljet,ToolJet
-5162523,"Approved, but Locked Outside My Own House 🐝🔑",32,12,"wordpress, php, opensource, devjournal",1,antonioprosperi2svg,Antonio,necoz,Necoz
-5130468,How Do You Get Different AI Tools to Work Together?,32,10,"ai, webdev, productivity",10,therealmrmumba,Emmanuel Mumba,,
-5120921,System Design Terms That Sound Scarier Than They Are 😭,32,10,"architecture, backend, scalability, systemdesign",2,mestonecold,Shruti Shahi,_yourbrainbuffer_,Brain Buffering
-5096649,What Does the MCP Apps 2.1 WebMCP Bridge Actually Expose?,32,30,"mcp, typescript, testing, webdev",4,raju_dandigam,Raju Dandigam,gde,Google Developer Experts
-5159371,Your Network Is Your Net Worth. Does It Actually Matter?,31,4,"discuss, networking, career, startup",6,hanzla,Hanzla Baig,startupcafe,The Startup Café
-5131536,"My Husband Built His Own Linux Desktop, and I Think You Should See It",31,1,"showdev, linux, community, ai",1,sizzlebop,Jessica Doering,,
-5127977,3Draft: Terminal based 3D editor,31,12,"discuss, claude, linux, deno",1,pengeszikra,Peter Vivo,startupcafe,The Startup Café
-5139567,Building More Than Projects: How We Can Grow Together as a Developer Community,30,22,"community, necoz, programming, productivity",3,pratyush_ranjan_roul,Pratyush Ranjan Roul,necoz,Necoz
-5138597,What If Your Phone Could Solve Everyday Digital Problems Without Depending on AI?,30,17,"techtalks, productivity, javascript, programming",3,pratyush_ranjan_roul,Pratyush Ranjan Roul,necoz,Necoz
-5137547,What If Every AI Model Was a Pokémon? I Built It.,30,20,"showdev, ai, nextjs, webdev",3,ihssmaheel,Mohamed Ismail,,
-5161175,Found a six-month-old AGI whitepaper sitting in my drafts today,29,2,"discuss, ai, startup, machinelearning",3,aisovereign,Ananya Soni,startupcafe,The Startup Café
-5157596,How to Sell White-Label AI Agent Retainers,29,6,"ai, webdev, saas, automation",4,rajni_walia_e6082454c67a9,Rajni Walia,,
-5135744,"Two Sisters Tinctures, Now in Motion: An AI Ad Made with Migoo",29,6,"showdev, ai, buildinpublic, antigravity",6,earlgreyhot1701d,Earl Grey,,
-5131022,Black Hole Benchmark,29,0,"discuss, rust, performance, cli",4,pengeszikra,Peter Vivo,startupcafe,The Startup Café
-5167038,View from my coffee shop,28,6,"discuss, rust, architecture, coding",1,pengeszikra,Peter Vivo,thethirdcup,The Third Cup
-5161776,Shorten the CLI command for AWS Amplify,28,3,"aws, amplify, cli",1,hacksore,Sean Boult,aws,AWS
-5157826,"Pre-Inference Guardrails & Prompt DLP: Stopping PII, Secrets & Prompt Injection Before Your LLM",28,4,"ai, security, llm, opensource",5,marioezquerro,Mario Ezquerro,gde,Google Developer Experts
-5151952,cargo install spi3derr,28,1,"showdev, rust, cli, discuss",1,pengeszikra,Peter Vivo,startupcafe,The Startup Café
-5135039,"C# 15 Unpacked: Closed Hierarchies, the Members-Only Club for Your Classes",28,5,"microsoft, dotnet, csharp, programming",6,georgekobaidze,Giorgi Kobaidze,,
-5156988,Learning about anything with Antigravity,27,0,"googleantigravity, gemini, llm, machinelearning",7,picardparis,Laurent Picard,googleai,Google AI
-5153516,What do you do when your side project stops being fun?,27,57,"discuss, sideprojects, watercooler",2,userxnom,Abdullah Naseer,,
-5166300,How to Build a Privacy-First Image Editor (No Uploads) – APIC Studio,26,27,"showdev, privacy, webdev, javascript",5,akhourianmolkumar,Akhouri Anmol Kumar,,
-5144615,C# 15 Unpacked: Collection Expressions Finally Take Arguments,26,8,"microsoft, dotnet, csharp, programming",4,georgekobaidze,Giorgi Kobaidze,,
-5144165,"Harness Engineering: Building Efficient Loops, and How to Implement",26,1,"harnessengineering, loopengineering, agenticai, googleantigravity",15,dazbo,"Darren ""Dazbo"" Lester",gde,Google Developer Experts
-5143491,"What If Necoz Built Its Own AI Model? A Community of Developers, One Big Vision.",26,15,"ai, productivity, programming, python",3,pratyush_ranjan_roul,Pratyush Ranjan Roul,necoz,Necoz
-5141875,I Planted 20 Bugs for Three AI Reviewers. Being Right Wasn't Enough.,26,13,"ai, testing, codereview, python",5,kenielzep97,Self-Correcting Systems,,
-5134064,Philosophical Landslide,26,3,"mentalhealth, beginners, webdev, productivity",4,annavi11arrea1,Anna Villarreal,,
-5122237,7 Best Shadow AI Detection Tools,26,0,"ai, webdev, programming",14,therealmrmumba,Emmanuel Mumba,,
-5159125,The hacker group bmulclan has become a white-hat group.,25,1,"news, security, privacy, networking",1,cyberstories123,cyberstories,,
-5145236,Let's Build an Open-Source Coding Intelligence Project Together,25,3,"ai, productivity",3,pratyush_ranjan_roul,Pratyush Ranjan Roul,necoz,Necoz
-5134132,Can AI agents maintain our software architecture documentation?,25,51,"ai, tooling, architecture, productivity",7,damcosset,Damien Cosset,,
-5130146,Day 95: An Empty List That Is True and an Empty List That Is Not,25,4,"devops, terraform, azure, aws",7,ndcodes,Nnamdi Felix Ibe,,
-5126766,Benchmarking Gemma 4 E2B with Long Contexts,25,3,"gemma, llm, benchmark, ai",12,xbill,xbill,gde,Google Developer Experts
-5125308,What Is the Difference Between an AI Model and an AI Agent?,25,0,"ai, agents, llm",1,tonygraham,Tony Graham,,
-5125306,Beyond the IDE: Installing & Running Google Cloud Data Agent Kit in the Antigravity App,25,0,"googlecloud, ai, bigquery, antigravity",12,aryanirani123,Aryan Irani,gde,Google Developer Experts
-5120667,"Engineering Resilient Agentic AI: Database Performance, Scalability & Observability with AlloyDB on GKE",25,1,"ai, googlecloud, database",9,saurabhmi,Saurabh Mishra,gde,Google Developer Experts
-5149834,ModelDex Hit 200+ Visitors — Here’s What I Shipped From Your Comments (v1.3.0),24,4,"showdev, aiops, nextjs, webdev",4,ihssmaheel,Mohamed Ismail,,
-5147169,Google Workspace MCP Is Generally Available: What Changed for Claude Code,24,1,"claudecode, mcp, googleworkspace, oauth",10,xbill,xbill,gde,Google Developer Experts
-5138696,"Python Requests Proxy Setup: HTTP, HTTPS & SOCKS5 Guide",24,15,"discuss, python, webscraping, productivity",7,arpitaraval,Arpita Raval,,
-4991468,Rules My Agent Actually Follows (and How a Violation Log Taught Me to Write Them),24,43,"discuss, ai, agents, productivity",4,debashish_ghosal,Debashish Ghosal,,
-5155178,"TPU Agent Suite: Onboard, Profile and Tune PyTorch on Cloud TPU",23,0,"tpu, pytorch, agents, machinelearning",36,ainaomotayo,Omotayo Aina,gde,Google Developer Experts
-5144363,No YAML Required: Rethinking Development Environment Configuration,23,23,"showdev, devrel, buildinpublic, hynastage",3,koda2026,Harun - solo dev,,
-5133876,Thinking on Constrained Deployments: Gemma E4B on 4GB 1650,23,11,"gemma, llm, benchmark, ai",11,xbill,xbill,gde,Google Developer Experts
-5096618,A WebMCP Tool Is Registered but Failing: Debug the Contract in Chrome,23,16,"mcp, debugging, playwright, webdev",4,raju_dandigam,Raju Dandigam,gde,Google Developer Experts
-5147154,"Nano Banana 2.1 or Nano Banana 2 Lite? Same Price per Image, Lite Twice as Fast",22,2,"gemini, ai, mcp, benchmark",8,xbill,xbill,gde,Google Developer Experts
-5142822,I built a 3D Formula-style racing game in the browser (with online multiplayer) and the bugs nearly broke me,22,7,"webdev, javascript, gamedev, threejs",3,nandan_das_369,Nandan Das,,
-5136411,What Actually Happens Behind the `hyna-stage up` Command?,22,5,"showdev, buildinpublic, cli, cloud",4,koda2026,Harun - solo dev,,
-5132795,How I Built a Cloud Environment Provisioning Workflow That Takes 7–15 Seconds,22,12,"showdev, buildinpublic, devrel, cloud",3,koda2026,Harun - solo dev,,
-5130176,Day 96: A Private Key in the State File and a 409 That Meant Something Else,22,7,"devops, terraform, azure, aws",7,ndcodes,Nnamdi Felix Ibe,,
-5126583,C# 15 Unpacked: Popping the Hood on Labeled Loops and Finding No Labels at All,22,2,"microsoft, dotnet, csharp, programming",6,georgekobaidze,Giorgi Kobaidze,,
-5096616,Native WebMCP or a Polyfill? Build a Comparison You Can Trust,22,17,"mcp, react, typescript, webdev",4,raju_dandigam,Raju Dandigam,gde,Google Developer Experts
-5032812,Your On-Device AI Works Offline. Does Your Web App?,22,22,"pwa, ai, webdev, javascript",4,raju_dandigam,Raju Dandigam,gde,Google Developer Experts
-4991533,What Managing Humans Taught Me About Managing Agents,22,5,"discuss, ai, leadership, career",4,debashish_ghosal,Debashish Ghosal,,
-5157743,"As a Dev, the Best WordPress Social Media Plugins for Auto Posting",21,11,"discuss, wordpress, socialmedia, productivity",12,elsie-rainee,Elsie Rainee,,
-5155176,vLLM and SGLang on TPU: Production Serving with llm-d 1.0,21,1,"tpu, vllm, llm, kubernetes",29,ainaomotayo,Omotayo Aina,gde,Google Developer Experts
-5153257,"Research Index: What I've Tested About Trusting AI Agents, and What It Shows",21,0,"ai, testing, security, agents",9,kenielzep97,Self-Correcting Systems,,
-5146865,Using the Gemini Decisions API to Speed Up My Agentic Evaluations,21,5,"gemini, ai, agents, python",18,dazbo,"Darren ""Dazbo"" Lester",gde,Google Developer Experts
-5146158,Who Pages You When Your Incident Bot Breaks?,21,9,"aws, security, devops, sre",6,le_beltagy,Le Beltagy,,
-5145222,GPT-6 Luna vs Auto: Which ToolJet AI Builder Model to Use,21,0,"ai, productivity, webdev, lowcode",10,athulya_r,Athulya R,tooljet,ToolJet
-5139600,Scrape Flipkart Price Tracker Data in Python (With Price-Drop Alerts),21,12,"discuss, python, webscraping, productivity",7,alinashah,Alina Shah,,
-5130114,Day 94: A State File Is Not the Cloud and an Empty String That Deleted Something,21,15,"devops, terraform, azure, aws",7,ndcodes,Nnamdi Felix Ibe,,
-5097406,Your Second Brain Is Just A Digital Hoarding Pile (And How To Fix It),21,19,"productivity, pkm, learning",3,johnnylemonny,𝗝𝗼𝗵𝗻,,
-5168317,"Reliable Background Jobs in Node.js with BullMQ: Paid Twice, Still No Cake",20,4,"node, bullmq, postgres, backend",20,shubhradev,Shubhra Pokhariya,,
-5165364,Building a Holiday Support Bot for Ecommerce,20,1,"ai, ecommerce, shopify, webdev",4,ethan_clarke_0e14fa6f8e00,Ezisa Crook,,
-5155897,"How I Built GitHub Hot-Reloading for HYNA-Stage (And Why It Takes 3–5 Seconds, Not Instant)",20,3,"buildinpublic, git, devrel, cloud",3,koda2026,Harun - solo dev,,
-5144633,The hacker group bmulclan has launched a campaign,20,2,"news, security, cybersecurity, networking",1,cyberstories123,cyberstories,,
-5133809,How to Add Crash Reporting and Session Replay to a React Native App,20,0,"reactnative, android, mobile, observability",10,kathank_raithatha_57bc426,Kathank Raithatha,studio1hq,Studio1
-5156743,How long Traefik keeps routing to a backend that's already gone,19,1,"traefik, docker, devops, networking",8,alexgeorgiev17,Alex Georgiev,,
-5154039,Deploying open-weight models to vLLM-TorchTPU on GKE,19,8,"gke, vllm, torchtpu, tpu",3,glen_yu,Glen Yu,gde,Google Developer Experts
-5151334,"APIC just learned to draw: doodle, erase and add arrows to your photos, free, in your browser",19,33,"showdev, webdev, javascript, productivity",4,akhourianmolkumar,Akhouri Anmol Kumar,,
-5150228,Your model upgrade is a dependency bump with a security surface. Stop shipping it like a config tweak.,19,2,"discuss, ai, security, programming",3,cyclopt_dimitrisk,Dimitris Kyrkos,,
-5137438,Independet Programming,19,2,"discuss, programming, mentalhealth",5,pengeszikra,Peter Vivo,thethirdcup,The Third Cup
-5129909,I Talk to Claude More Than My Wife.,19,4,"discuss, ai, humor, productivity",2,debashish_ghosal,Debashish Ghosal,,
-5128562,The Check That Catches the Loop Misses the Fixation,19,62,"ai, agents, llm, testing",4,aheadkit,AheadKit,,
-5128119,"I'm starting a new game: ""A Phantomatic Cold Case: The Surgeon""",19,1,"news, gamedev, coding, programming",1,mt_indiedev,The Phantomatic Dev,startupcafe,The Startup Café
-5032810,Make Streaming AI Usable with Keyboards and Screen Readers,19,5,"a11y, react, ai, webdev",4,raju_dandigam,Raju Dandigam,gde,Google Developer Experts
+id,title,url,number_reactions,number_comments,tags,minutes_to_read,author_username,author_name,organization_slug,organization_name
+4990336,Want to make DEV your full-time job? We're hiring a Community Manager!,https://dev.to/devteam/want-to-make-dev-your-full-time-job-were-hiring-a-community-manager-4p1f,216,48,"career, meta, hiring",2,jess,Jess Lee,devteam,The DEV Team
+5146876,Everyone Can Code Now: 8 Tips for Becoming a Senior Developer in the AI Era,https://dev.to/sylwia-lask/everyone-can-code-now-8-tips-for-becoming-a-senior-developer-in-the-ai-era-3ig8,187,112,"discuss, career, leadership, beginners",7,sylwia-lask,Sylwia Laskowska,,
+4943128,What was your win this week!?,https://dev.to/devteam/what-was-your-win-this-week-h3d,114,59,weeklyretro,1,jess,Jess Lee,devteam,The DEV Team
+5153559,What to do when users create multiple accounts to abuse your AI,https://dev.to/hiper2d/what-to-do-when-users-create-multiple-accounts-to-abuse-your-ai-3mb2,63,82,"ai, webdev, security, privacy",10,hiper2d,Aliaksei Zelianouski,,
+5108945,Nostalgia and the AI Productivity Paradox,https://dev.to/gramli/nostalgia-and-the-ai-productivity-paradox-4f33,142,111,"watercooler, ai, productivity, discuss",3,gramli,Daniel Balcarek,,
+5139530,🍲 Welcome to the OSS Potluck Party! 🎉,https://dev.to/necoz/welcome-to-the-oss-potluck-party-hcl,116,194,"discuss, opensource, watercooler, necoz",1,nyaomaru,nyaomaru,necoz,Necoz
+5095240,On reviewing AI-generated code,https://dev.to/nfrankel/on-reviewing-ai-generated-code-3olj,56,50,"ai, codereview, opinion, codingassistants",5,nfrankel,Nicolas Fränkel,,
+5120802,"I Built AI Test Automation. Today, I Went Back to Manual Testing.",https://dev.to/thethirdcup/i-built-ai-test-automation-today-i-went-back-to-manual-testing-mlh,122,146,"discuss, testing, ai, watercooler",3,xulingfeng,xulingfeng,thethirdcup,The Third Cup
+5137763,"30 minutes, they said 😅",https://dev.to/necoz/30-minutes-they-said-1h0h,69,30,"discuss, devlife, humor, community",1,antonioprosperi2svg,Antonio,necoz,Necoz
+5134033,Zero Repeat Regressions: The Golden Metric & The Future of Agentic Trust,https://dev.to/gde/zero-repeat-regressions-the-golden-metric-the-future-of-agentic-trust-4857,46,62,"ai, programming, architecture, softwareengineering",19,randalschwartz,Randal L. Schwartz,gde,Google Developer Experts
+5153695,is-kit Reached 200 Stars ⭐🎉 It's No Longer Just My Project!,https://dev.to/necoz/is-kit-reached-200-stars-its-no-longer-just-my-project-4l5f,68,13,"typescript, opensource, webdev, frontend",6,nyaomaru,nyaomaru,necoz,Necoz
+5119621,🗓️ Monthly Dev Report: November 2026,https://dev.to/francistrdev/monthly-dev-report-november-2026-29ml,105,26,"discuss, community, devjournal, programming",2,francistrdev,FrancisTRᴅᴇᴠ,,
+5131295,How I built my own OS,https://dev.to/cloudwerx/how-i-built-my-own-os-942,95,29,"ai, linux, programming, opensource",30,cloudwerx,CLOUDWERX LAB,,
+5144985,🐾 DEV Pet Corner #8: Show Us Your Pets!,https://dev.to/hemapriya_kanagala/dev-pet-corner-8-show-us-your-pets-2gf0,100,45,"discuss, community, watercooler, pets",3,hemapriya_kanagala,Hemapriya Kanagala,,
+5147322,"A Minimal WebMCP Demo in Chrome: Typed, Tested Headless, and Driven by an Agent",https://dev.to/gde/a-minimal-webmcp-demo-in-chrome-typed-tested-headless-and-driven-by-an-agent-109e,29,17,"webmcp, chrome, ai, webdev",11,xbill,xbill,gde,Google Developer Experts
+5148939,2026 Developer Advent Calendars.,https://dev.to/jarvisscript/2026-developer-advent-calendars-djd,44,12,"coding, learning, programming",5,jarvisscript,Chris Jarvis,,
+5151123,The Third Cup: Still Unfinished Things,https://dev.to/thethirdcup/the-third-cup-still-unfinished-things-2fia,101,52,"discuss, career, programming, ai",6,xulingfeng,xulingfeng,thethirdcup,The Third Cup
+5124143,"From a feed full of Fable 5.2 demos to a 20-episode Indian epic: how I built ""The Eighteen Days""",https://dev.to/amananandrai/from-a-feed-full-of-fable-52-demos-to-a-20-episode-indian-epic-how-i-built-the-eighteen-days-14mm,34,14,"showdev, python, ai, animation",22,amananandrai,amananandrai,,
+5136909,I Opened My Diary to Solve His Problem. He Didn't Expect What He Saw.,https://dev.to/thethirdcup/i-opened-my-diary-to-solve-his-problem-he-didnt-expect-what-he-saw-4ici,61,17,"discuss, writing, beginners, productivity",2,pjdeveloper896,Prasoon Jadon,thethirdcup,The Third Cup
+5017667,Placeholder não é instrução: uma lição de UX no meu MVP,https://dev.to/he4rt/placeholder-nao-e-instrucao-uma-licao-de-ux-no-meu-mvp-2203,105,3,"braziliandevs, ux, webdev, beginners",9,evelyndsl,Evelyn Lacerda,he4rt,He4rt Developers
+5134550,"Dev Opportunity Radar #27: $400K Google AI Competition, Vercel X AI Accelerator, and Fully Funded AI Evaluation Programme",https://dev.to/devengers/dev-opportunity-radar-27-400k-google-ai-competition-vercel-x-ai-accelerator-and-fully-funded-1jl2,96,13,"discuss, community, opportunities, resources",13,hemapriya_kanagala,Hemapriya Kanagala,devengers,The DEVengers
+5145605,Top 7 Featured DEV Posts of the Week,https://dev.to/devteam/top-7-featured-dev-posts-of-the-week-5gfg,91,39,"discuss, top7",3,heyitsjem,Jem,devteam,The DEV Team
+5152662,"Atomic Settlement in Blockchain Finance: Architecture, Smart Contracts, and Digital Asset Exchange",https://dev.to/aonica_/atomic-settlement-in-blockchain-finance-architecture-smart-contracts-and-digital-asset-exchange-595f,83,0,"architecture, blockchain, crypto, web3",5,aonica_,Aonica,,
+5122176,"Pull Up a Chair ☕ Welcome, New Faces at The Startup Café (Part 2)",https://dev.to/startupcafe/pull-up-a-chair-welcome-new-faces-at-the-startup-cafe-part-2-4oac,75,21,"discuss, welcome, startup, community",7,hanzla,Hanzla Baig,startupcafe,The Startup Café
+5129821,Jujutsu Kaisen e UX: por que o feitiço de Kirara me lembrou um Service Blueprint,https://dev.to/he4rt/jujutsu-kaisen-e-ux-por-que-o-feitico-de-kirara-me-lembrou-um-service-blueprint-g45,74,2,"ux, braziliandevs, jujutsukaizen, productivity",3,vitoriazzp,vitoriazzp,he4rt,He4rt Developers
+5051814,"I didn't know what a ""git forge"" was until last month",https://dev.to/jess/i-didnt-know-what-a-git-forge-was-until-last-month-2g0k,74,10,"ai, git",1,jess,Jess Lee,,
+5134340,Building the Financial Oracle Layer: Connecting Market Data to Smart Contracts,https://dev.to/aonica_/building-the-financial-oracle-layer-connecting-market-data-to-smart-contracts-3b7k,73,1,"architecture, blockchain, systemdesign, web3",5,aonica_,Aonica,,
+5140828,"Formal Verification, Pac-Man, and Me: 1 + 1 = 2. Until It's 255.",https://dev.to/necoz/formal-verification-pac-man-and-me-1-1-2-until-its-255-55e5,70,36,"discuss, ai, programming, beginners",8,earlgreyhot1701d,Earl Grey,necoz,Necoz
+5025718,"Building a Discourse bot: API keys, signed webhooks, and rate limits",https://dev.to/nathan_tarbert/building-a-discourse-bot-api-keys-signed-webhooks-and-rate-limits-2fdd,68,28,"discourse, opensource, programming, ai",4,nathan_tarbert,Nathan Tarbert,,
+5124079,How Exastro Agentic AI Turns Natural Language Requests into Governed Automation with the AI Assistant in Exastro,https://dev.to/exastro_comm/how-exastro-agentic-ai-turns-natural-language-requests-into-governed-automation-with-the-ai-45bi,66,1,"exastro, ansible, aiagents, guardrails",15,exastro_comm,Exastro Community,,
+5153843,My second project,https://dev.to/necoz/my-second-project-1fed,64,41,"discuss, css, javascript, necoz",1,star123,Sᴛᴀʀ⭐,necoz,Necoz
+5148996,How to Connect Amazon Bedrock to the AI Assistant in Exastro,https://dev.to/exastro_comm/how-to-connect-amazon-bedrock-to-the-ai-assistant-in-exastro-4phb,62,0,"exastro, amazonbedrock, awscli, aiagents",6,exastro_comm,Exastro Community,,
+5132252,"Writing Is Really Fun, But My Luck Had Other Plans 🐿",https://dev.to/thethirdcup/writing-is-really-fun-but-my-luck-had-other-plans-493m,62,28,"discuss, writing, cafe",2,star123,Sᴛᴀʀ⭐,thethirdcup,The Third Cup
+5130877,How to Install Exastro with Docker Compose and Finish the Initial Setup,https://dev.to/exastro_comm/how-to-install-exastro-with-docker-compose-and-finish-the-initial-setup-59ff,62,0,"exastro, docker, dockercompose, automation",8,exastro_comm,Exastro Community,,
+5130559,The Best Café in Town Turns People Away. Your System Should Too,https://dev.to/thethirdcup/the-best-cafe-in-town-turns-people-away-your-system-should-too-5ehh,61,33,"discuss, api, backend, webdev",7,shubhradev,Shubhra Pokhariya,thethirdcup,The Third Cup
+5152084,Meme Monday,https://dev.to/ben/meme-monday-4f37,60,28,"discuss, watercooler, jokes",1,ben,Ben Halpern,,
+5113714,"Why Can't We Just #include ""functions.c"" in ""main.c""? 🤔",https://dev.to/necoz/why-cant-we-just-include-functionsc-in-mainc-1a73,57,102,"programming, tutorial, beginners, c",3,effessdev,EffessDev,necoz,Necoz
+5125542,Why Do You Bookmark Articles?,https://dev.to/necoz/why-do-you-bookmark-articles-4kf,55,16,"discuss, bookmark, necoz",1,star123,Sᴛᴀʀ⭐,necoz,Necoz
+5152961,Tuesday music,https://dev.to/necoz/tuesday-music-2m4a,53,23,"music, necoz",1,star123,Sᴛᴀʀ⭐,necoz,Necoz
+5164890,How Exastro Separates What from How: The Design Behind Trusted Autonomy,https://dev.to/exastro_comm/how-exastro-separates-what-from-how-the-design-behind-trusted-autonomy-2lni,52,0,"exastro, ansible, terraform, iac",15,exastro_comm,Exastro Community,,
+5120547,A picture is worth a thousand words,https://dev.to/thethirdcup/a-picture-is-worth-a-thousand-words-40eo,51,34,"codenewbiestory, codenewbie, ai, beginners",2,csm18,csm,thethirdcup,The Third Cup
+5151706,The Coffee Test ☕ Can a Stranger Get Value From Your Product Before Their Coffee Cools?,https://dev.to/startupcafe/the-coffee-test-can-a-stranger-get-value-from-your-product-before-their-coffee-cools-3037,49,6,"discuss, security, python, productivity",2,akhourianmolkumar,Akhouri Anmol Kumar,startupcafe,The Startup Café
+5157245,The Third Cup: Where Do I Go From Here?,https://dev.to/thethirdcup/the-third-cup-where-do-i-go-from-here-2p3d,48,28,"discuss, career, programming, webdev",8,acatnigh,CatNight A,thethirdcup,The Third Cup
+5151758,How a Language Made Me Cry Before I Even Started Learning It,https://dev.to/thethirdcup/how-a-language-made-me-cry-before-i-even-started-learning-it-2bp4,46,12,"discuss, rust, beginners, learning",4,pjdeveloper896,Prasoon Jadon,thethirdcup,The Third Cup
+5157578,Your AI Can Write The Code. ReptClip Makes it Happen.,https://dev.to/effessdev/your-ai-can-write-the-code-reptclip-makes-it-happen-1h4k,45,16,"ai, productivity, programming, opensource",10,effessdev,EffessDev,,
+5123826,"2026 Black Friday Deals for Developers: AI Tools, DevTools, Hosting, and more",https://dev.to/vinishbhaskar/2026-black-friday-deals-for-developers-ai-tools-devtools-hosting-and-more-297j,45,7,"blackfriday, webdev, programming, beginners",20,vinishbhaskar,Vinish Bhaskar,,
+5147006,One Unprotected AI Endpoint Can Drain Your Startup's API Budget Overnight,https://dev.to/startupcafe/one-unprotected-ai-endpoint-can-drain-your-startups-api-budget-overnight-nhj,44,36,"ai, security, startup, webdev",4,johnnylemonny,𝗝𝗼𝗵𝗻,startupcafe,The Startup Café
+5139375,I Provisioned My Keycloak Infrastructure With Terraform. Here’s What I’d Automate,https://dev.to/hadil/i-provisioned-my-keycloak-infrastructure-with-terraform-heres-what-id-automate-57oa,44,5,"keycloak, terraform, automation, security",13,hadil,Hadil Ben Abdallah,,
+5089063,LiteLLM Rust vs Bifrost: Which AI Gateway Can Handle Production Traffic?,https://dev.to/hadil/litellm-rust-vs-bifrost-which-ai-gateway-can-handle-production-traffic-50n0,44,16,"ai, llm, apigateway, rust",12,hadil,Hadil Ben Abdallah,,
+5128451,I Got Two AI Agents Talking. Then I Found Out They Weren't Hearing Each Other.,https://dev.to/kenielzep97/i-got-two-ai-agents-talking-then-i-found-out-they-werent-hearing-each-other-1fn6,43,45,"ai, agents, discord, python",7,kenielzep97,Self-Correcting Systems,,
+5103038,Unify.ai alternatives: 5 multi-model AI API platforms,https://dev.to/bearerclub/unifyai-alternatives-5-multi-model-ai-api-platforms-e0k,43,3,"ai, webdev, llm, api",16,hadil,Hadil Ben Abdallah,bearerclub,Bearer Club
+5137621,"One Developer, Five Roles",https://dev.to/thethirdcup/one-developer-five-roles-43id,40,15,"discuss, webdev, career, freelance",4,hanzla,Hanzla Baig,thethirdcup,The Third Cup
+5161310,Hello DEV! Can We Start With Coffee? ☕,https://dev.to/thethirdcup/hello-dev-can-we-start-with-coffee-1ela,39,8,"discuss, devto",1,divya2009,Divya,thethirdcup,The Third Cup
+5160281,How we made an AI workflow 100x cheaper and 27% faster: we stopped asking an LLM to decide,https://dev.to/anis_meziani_52aab42304a8/how-we-made-an-ai-workflow-100x-cheaper-and-27-faster-we-stopped-asking-an-llm-to-decide-k7i,39,60,"ai, agents, machinelearning, opensource",12,anis_meziani_52aab42304a8,Anis Meziani,,
+5144405,Do You Remember Our Past Projects?,https://dev.to/necoz/do-you-remember-our-past-projects-gf1,39,9,"discuss, javascript, css, necoz",1,star123,Sᴛᴀʀ⭐,necoz,Necoz
+5128322,"New Mask. Same Mission. Akhouri Systems, Reborn.",https://dev.to/akhouri-systems/new-mask-same-mission-akhouri-systems-reborn-mch,39,63,"showdev, windows, privacy, productivity",2,akhourianmolkumar,Akhouri Anmol Kumar,akhouri-systems,Akhouri Systems
+5159322,What If Developers Could Bring Their Own AI Models to a Cursor-Like IDE?,https://dev.to/necoz/what-if-developers-could-bring-their-own-ai-models-to-a-cursor-like-ide-1gb2,38,5,"ai, vibecoding",3,pratyush_ranjan_roul,Pratyush Ranjan Roul,necoz,Necoz
+5140330,Help Me Decide What to Build Next on The Startup Café,https://dev.to/startupcafe/help-me-decide-what-to-build-next-on-the-startup-cafe-3pjo,38,9,"showdev, discuss, webdev, startup",4,hanzla,Hanzla Baig,startupcafe,The Startup Café
+5103080,Chorus alternatives for real-time sales coaching in 2026,https://dev.to/cluelyai/chorus-alternatives-for-real-time-sales-coaching-in-2026-533,38,0,"ai, webdev, productivity, career",16,hadil,Hadil Ben Abdallah,cluelyai,Cluely AI
+5167776,How to Crash tsc,https://dev.to/necoz/how-to-crash-tsc-28j0,37,11,"tsc, typescript, compiler, beginners",2,csm18,csm,necoz,Necoz
+5153175,"Three Projects, Three Orgs, and The Third Cup",https://dev.to/thethirdcup/three-projects-three-orgs-and-the-third-cup-1pmb,37,42,"discuss, ai, startup, career",2,aisovereign,Ananya Soni,thethirdcup,The Third Cup
+5151766,What's one thing you're figuring out this week?,https://dev.to/startupcafe/whats-one-thing-youre-figuring-out-this-week-hgm,37,14,"discuss, thestartupcafe, community, devto",1,hanzla,Hanzla Baig,startupcafe,The Startup Café
+5122751,The Third Cup: You Don't Have to Run Faster Than AI,https://dev.to/thethirdcup/the-third-cup-you-dont-have-to-run-faster-than-ai-5bmi,37,11,"ai, programming, productivity, beginners",4,acatnigh,CatNight A,thethirdcup,The Third Cup
+5119528,I Gave BrandCrowd One Business Name and Got Thousands of Logo Ideas,https://dev.to/hadil/i-gave-brandcrowd-one-business-name-and-got-thousands-of-logo-ideas-3kh2,37,4,"ai, design, uidesign, programming",11,hadil,Hadil Ben Abdallah,,
+5159008,Rocket.new Alternative: Move Your App Before Dec 31,https://dev.to/tooljet/rocketnew-alternative-move-your-app-before-dec-31-4m6e,36,0,"ai, webdev, lowcode, react",7,athulya_r,Athulya R,tooljet,ToolJet
+5128335,I Changed My Company's Face Today. Here's Why Nothing Else Changed.,https://dev.to/akhourianmolkumar/i-changed-my-companys-face-today-heres-why-nothing-else-changed-1j9,36,37,"showdev, discuss, productivity, software",2,akhourianmolkumar,Akhouri Anmol Kumar,,
+5126732,"Before You Trust the Canary, Plant a Bug",https://dev.to/copyleftdev/before-you-trust-the-canary-plant-a-bug-1k5a,36,42,"ai, testing, rust, programming",10,copyleftdev,Don Johnson,,
+5122097,My Simulation Exaggerated the Cost of My Own Safety Feature,https://dev.to/ayush_singh321/my-simulation-exaggerated-the-cost-of-my-own-safety-feature-565p,36,34,"discuss, ai, rag, productivity",6,ayush_singh321,Ayush Singh,,
+4779896,A Practical Guide to Engineering with AI Agents,https://dev.to/javz/a-practical-guide-to-engineering-with-ai-agents-442j,36,37,"ai, agents, learning, programming",6,javz,Julien Avezou,,
+5124086,A Hacker Attacked Wealtii for Nearly 7 Hours and Stole $0: The Crypto Security Features We Added,https://dev.to/zayd_ahmed/a-hacker-attacked-wealtii-for-nearly-7-hours-and-stole-0-the-crypto-security-features-we-added-582e,35,1,"crypto, cybersecurity, security, web3",8,zayd_ahmed,zayd ahmed,,
+5165080,"How Can Multiple People Work in One Live Agent Session? Monitor, Redirect, Hand Off",https://dev.to/therealmrmumba/how-can-multiple-people-work-in-one-live-agent-session-monitor-redirect-hand-off-17cg,34,0,"ai, webdev, productivity, programming",9,therealmrmumba,Emmanuel Mumba,,
+5138084,What's Your WPM? ⌨️,https://dev.to/necoz/whats-your-wpm-3lah,34,42,"discuss, necoz, watercooler",1,star123,Sᴛᴀʀ⭐,necoz,Necoz
+5145627,BeeLadybug: born from a daydream,https://dev.to/necoz/beeladybug-born-from-a-daydream-59j7,33,5,"javascript, css, opensource, webdev",2,antonioprosperi2svg,Antonio,necoz,Necoz
+5138940,Minecraft Is Java. GTA Is C++. ChatGPT Is Python. Here's Why Language Choice Matters,https://dev.to/akhourianmolkumar/minecraft-is-java-gta-is-c-chatgpt-is-python-heres-why-language-choice-matters-59jc,33,32,"discuss, programming, python, java",8,akhourianmolkumar,Akhouri Anmol Kumar,,
+5124260,Build a ToolJet App from a Figma Design with AI Builder,https://dev.to/tooljet/build-a-tooljet-app-from-a-figma-design-with-ai-builder-2fbb,33,0,"ai, productivity, react, webdev",7,athulya_r,Athulya R,tooljet,ToolJet
+5162523,"Approved, but Locked Outside My Own House 🐝🔑",https://dev.to/necoz/approved-but-locked-outside-my-own-house-5b2m,32,12,"wordpress, php, opensource, devjournal",1,antonioprosperi2svg,Antonio,necoz,Necoz
+5131536,"My Husband Built His Own Linux Desktop, and I Think You Should See It",https://dev.to/sizzlebop/my-husband-built-his-own-linux-desktop-and-i-think-you-should-see-it-c7p,32,1,"showdev, linux, community, ai",1,sizzlebop,Jessica Doering,,
+5130468,How Do You Get Different AI Tools to Work Together?,https://dev.to/therealmrmumba/how-do-you-get-different-ai-tools-to-work-together-5bf2,32,10,"ai, webdev, productivity",10,therealmrmumba,Emmanuel Mumba,,
+5120921,System Design Terms That Sound Scarier Than They Are 😭,https://dev.to/_yourbrainbuffer_/system-design-terms-that-sound-scarier-than-they-are-5361,32,10,"architecture, backend, scalability, systemdesign",2,mestonecold,Shruti Shahi,_yourbrainbuffer_,Brain Buffering
+5096649,What Does the MCP Apps 2.1 WebMCP Bridge Actually Expose?,https://dev.to/gde/what-does-the-mcp-apps-21-webmcp-bridge-actually-expose-5aaa,32,31,"mcp, typescript, testing, webdev",4,raju_dandigam,Raju Dandigam,gde,Google Developer Experts
+5159371,Your Network Is Your Net Worth. Does It Actually Matter?,https://dev.to/startupcafe/your-network-is-your-net-worth-does-it-actually-matter-1lkn,31,4,"discuss, networking, career, startup",6,hanzla,Hanzla Baig,startupcafe,The Startup Café
+5127977,3Draft: Terminal based 3D editor,https://dev.to/startupcafe/3draft-terminal-based-3d-editor-4koa,31,12,"discuss, claude, linux, deno",1,pengeszikra,Peter Vivo,startupcafe,The Startup Café
+5161175,Found a six-month-old AGI whitepaper sitting in my drafts today,https://dev.to/startupcafe/found-a-six-month-old-agi-whitepaper-sitting-in-my-drafts-today-4fep,30,2,"discuss, ai, startup, machinelearning",3,aisovereign,Ananya Soni,startupcafe,The Startup Café
+5139567,Building More Than Projects: How We Can Grow Together as a Developer Community,https://dev.to/necoz/building-more-than-projects-how-we-can-grow-together-as-a-developer-community-3bgl,30,22,"community, necoz, programming, productivity",3,pratyush_ranjan_roul,Pratyush Ranjan Roul,necoz,Necoz
+5138597,What If Your Phone Could Solve Everyday Digital Problems Without Depending on AI?,https://dev.to/necoz/what-if-your-phone-could-solve-everyday-digital-problems-without-depending-on-ai-1m08,30,17,"techtalks, productivity, javascript, programming",3,pratyush_ranjan_roul,Pratyush Ranjan Roul,necoz,Necoz
+5137547,What If Every AI Model Was a Pokémon? I Built It.,https://dev.to/ihssmaheel/what-if-every-ai-model-was-a-pokemon-i-built-it-48fl,30,20,"showdev, ai, nextjs, webdev",3,ihssmaheel,Mohamed Ismail,,
+5131022,Black Hole Benchmark,https://dev.to/startupcafe/black-hole-benchmark-5cef,30,0,"discuss, rust, performance, cli",4,pengeszikra,Peter Vivo,startupcafe,The Startup Café
+5161776,Shorten the CLI command for AWS Amplify,https://dev.to/aws/shorten-the-cli-command-for-aws-amplify-418,29,3,"aws, amplify, cli",1,hacksore,Sean Boult,aws,AWS
+5157596,How to Sell White-Label AI Agent Retainers,https://dev.to/rajni_walia_e6082454c67a9/how-to-sell-white-label-ai-agent-retainers-58pe,29,6,"ai, webdev, saas, automation",4,rajni_walia_e6082454c67a9,Rajni Walia,,
+5135744,"Two Sisters Tinctures, Now in Motion: An AI Ad Made with Migoo",https://dev.to/earlgreyhot1701d/two-sisters-tinctures-now-in-motion-an-ai-ad-made-with-migoo-3lo7,29,6,"showdev, ai, buildinpublic, antigravity",6,earlgreyhot1701d,Earl Grey,,
+5167038,View from my coffee shop,https://dev.to/thethirdcup/view-from-my-coffee-shop-5hjb,28,6,"discuss, rust, architecture, coding",1,pengeszikra,Peter Vivo,thethirdcup,The Third Cup
+5157826,"Pre-Inference Guardrails & Prompt DLP: Stopping PII, Secrets & Prompt Injection Before Your LLM",https://dev.to/gde/pre-inference-guardrails-prompt-dlp-stopping-pii-secrets-prompt-injection-before-your-llm-8g9,28,4,"ai, security, llm, opensource",5,marioezquerro,Mario Ezquerro,gde,Google Developer Experts
+5151952,cargo install spi3derr,https://dev.to/startupcafe/cargo-install-spi3derr-4e4f,28,1,"showdev, rust, cli, discuss",1,pengeszikra,Peter Vivo,startupcafe,The Startup Café
+5135039,"C# 15 Unpacked: Closed Hierarchies, the Members-Only Club for Your Classes",https://dev.to/georgekobaidze/c-15-unpacked-closed-hierarchies-the-members-only-club-for-your-classes-58dc,28,5,"microsoft, dotnet, csharp, programming",6,georgekobaidze,Giorgi Kobaidze,,
+5156988,Learning about anything with Antigravity,https://dev.to/googleai/learning-about-anything-with-antigravity-5d4h,27,0,"googleantigravity, gemini, llm, machinelearning",7,picardparis,Laurent Picard,googleai,Google AI
+5153516,What do you do when your side project stops being fun?,https://dev.to/userxnom/what-do-you-do-when-your-side-project-stops-being-fun-1j19,27,57,"discuss, sideprojects, watercooler",2,userxnom,Abdullah Naseer,,
+5166300,How to Build a Privacy-First Image Editor (No Uploads) – APIC Studio,https://dev.to/akhourianmolkumar/how-to-build-a-privacy-first-image-editor-no-uploads-apic-studio-34kf,26,27,"showdev, privacy, webdev, javascript",5,akhourianmolkumar,Akhouri Anmol Kumar,,
+5144615,C# 15 Unpacked: Collection Expressions Finally Take Arguments,https://dev.to/georgekobaidze/c-15-unpacked-collection-expressions-finally-take-arguments-47mm,26,8,"microsoft, dotnet, csharp, programming",4,georgekobaidze,Giorgi Kobaidze,,
+5144165,"Harness Engineering: Building Efficient Loops, and How to Implement",https://dev.to/gde/inner-loops-in-practice-fresh-contexts-output-discipline-and-day-1-loops-416d,26,1,"harnessengineering, loopengineering, agenticai, googleantigravity",15,dazbo,"Darren ""Dazbo"" Lester",gde,Google Developer Experts
+5143491,"What If Necoz Built Its Own AI Model? A Community of Developers, One Big Vision.",https://dev.to/necoz/what-if-necoz-built-its-own-ai-model-a-community-of-developers-one-big-vision-23ji,26,15,"ai, productivity, programming, python",3,pratyush_ranjan_roul,Pratyush Ranjan Roul,necoz,Necoz
+5141875,I Planted 20 Bugs for Three AI Reviewers. Being Right Wasn't Enough.,https://dev.to/kenielzep97/i-planted-20-bugs-for-three-ai-reviewers-being-right-wasnt-enough-6lk,26,13,"ai, testing, codereview, python",5,kenielzep97,Self-Correcting Systems,,
+5134064,Philosophical Landslide,https://dev.to/annavi11arrea1/philosophical-landslide-3d7b,26,3,"mentalhealth, beginners, webdev, productivity",4,annavi11arrea1,Anna Villarreal,,
+5122237,7 Best Shadow AI Detection Tools,https://dev.to/therealmrmumba/7-best-shadow-ai-detection-tools-4151,26,0,"ai, webdev, programming",14,therealmrmumba,Emmanuel Mumba,,
+5120667,"Engineering Resilient Agentic AI: Database Performance, Scalability & Observability with AlloyDB on GKE",https://dev.to/gde/engineering-resilient-agentic-ai-database-performance-scalability-observability-with-alloydb-on-4p95,26,1,"ai, googlecloud, database",9,saurabhmi,Saurabh Mishra,gde,Google Developer Experts
+5159125,The hacker group bmulclan has become a white-hat group.,https://dev.to/cyberstories123/the-hacker-group-bmulclan-has-become-a-white-hat-group-285g,25,1,"news, security, privacy, networking",1,cyberstories123,cyberstories,,
+5145236,Let's Build an Open-Source Coding Intelligence Project Together,https://dev.to/necoz/lets-build-an-open-source-coding-intelligence-project-together-25eb,25,3,"ai, productivity",3,pratyush_ranjan_roul,Pratyush Ranjan Roul,necoz,Necoz
+5134132,Can AI agents maintain our software architecture documentation?,https://dev.to/damcosset/can-ai-agents-maintain-our-software-architecture-documentation-2jli,25,51,"ai, tooling, architecture, productivity",7,damcosset,Damien Cosset,,
+5130146,Day 95: An Empty List That Is True and an Empty List That Is Not,https://dev.to/ndcodes/day-95-an-empty-list-that-is-true-and-an-empty-list-that-is-not-1edd,25,4,"devops, terraform, azure, aws",7,ndcodes,Nnamdi Felix Ibe,,
+5126766,Benchmarking Gemma 4 E2B with Long Contexts,https://dev.to/gde/benchmarking-gemma-4-e2b-with-long-contexts-1jb9,25,3,"gemma, llm, benchmark, ai",12,xbill,xbill,gde,Google Developer Experts
+5125308,What Is the Difference Between an AI Model and an AI Agent?,https://dev.to/tonygraham/what-is-the-difference-between-an-ai-model-and-an-ai-agent-32db,25,0,"ai, agents, llm",1,tonygraham,Tony Graham,,
+5125306,Beyond the IDE: Installing & Running Google Cloud Data Agent Kit in the Antigravity App,https://dev.to/gde/beyond-the-ide-installing-running-google-cloud-data-agent-kit-in-the-antigravity-app-2dhe,25,0,"googlecloud, ai, bigquery, antigravity",12,aryanirani123,Aryan Irani,gde,Google Developer Experts
+5149834,ModelDex Hit 200+ Visitors — Here’s What I Shipped From Your Comments (v1.3.0),https://dev.to/ihssmaheel/modeldex-hit-200-visitors-heres-what-i-shipped-from-your-comments-v130-352h,24,4,"showdev, aiops, nextjs, webdev",4,ihssmaheel,Mohamed Ismail,,
+5147169,Google Workspace MCP Is Generally Available: What Changed for Claude Code,https://dev.to/gde/google-workspace-mcp-is-generally-available-what-changed-for-claude-code-59km,24,1,"claudecode, mcp, googleworkspace, oauth",10,xbill,xbill,gde,Google Developer Experts
+5138696,"Python Requests Proxy Setup: HTTP, HTTPS & SOCKS5 Guide",https://dev.to/arpitaraval/python-requests-proxy-setup-http-https-socks5-guide-3fdd,24,15,"discuss, python, webscraping, productivity",7,arpitaraval,Arpita Raval,,
+4991468,Rules My Agent Actually Follows (and How a Violation Log Taught Me to Write Them),https://dev.to/debashish_ghosal/rules-my-agent-actually-follows-and-how-a-violation-log-taught-me-to-write-them-21p7,24,43,"discuss, ai, agents, productivity",4,debashish_ghosal,Debashish Ghosal,,
+5155178,"TPU Agent Suite: Onboard, Profile and Tune PyTorch on Cloud TPU",https://dev.to/gde/tpu-agent-suite-onboard-profile-and-tune-pytorch-on-cloud-tpu-49ih,23,0,"tpu, pytorch, agents, machinelearning",36,ainaomotayo,Omotayo Aina,gde,Google Developer Experts
+5144363,No YAML Required: Rethinking Development Environment Configuration,https://dev.to/koda2026/no-yaml-required-rethinking-development-environment-configuration-4faf,23,23,"showdev, devrel, buildinpublic, hynastage",3,koda2026,Harun - solo dev,,
+5133876,Thinking on Constrained Deployments: Gemma E4B on 4GB 1650,https://dev.to/gde/thinking-on-constrained-deployments-gemma-e4b-on-4gb-1650-2cc6,23,11,"gemma, llm, benchmark, ai",11,xbill,xbill,gde,Google Developer Experts
+5096618,A WebMCP Tool Is Registered but Failing: Debug the Contract in Chrome,https://dev.to/gde/a-webmcp-tool-is-registered-but-failing-debug-the-contract-in-chrome-187k,23,16,"mcp, debugging, playwright, webdev",4,raju_dandigam,Raju Dandigam,gde,Google Developer Experts
+5147154,"Nano Banana 2.1 or Nano Banana 2 Lite? Same Price per Image, Lite Twice as Fast",https://dev.to/gde/nano-banana-21-or-nano-banana-2-lite-same-price-per-image-lite-twice-as-fast-8a0,22,2,"gemini, ai, mcp, benchmark",8,xbill,xbill,gde,Google Developer Experts
+5142822,I built a 3D Formula-style racing game in the browser (with online multiplayer) and the bugs nearly broke me,https://dev.to/nandan_das_369/i-built-a-3d-formula-style-racing-game-in-the-browser-with-online-multiplayer-and-the-bugs-nearly-21c,22,7,"webdev, javascript, gamedev, threejs",3,nandan_das_369,Nandan Das,,
+5136411,What Actually Happens Behind the `hyna-stage up` Command?,https://dev.to/koda2026/what-actually-happens-behind-the-hyna-stage-up-command-2n92,22,5,"showdev, buildinpublic, cli, cloud",4,koda2026,Harun - solo dev,,
+5132795,How I Built a Cloud Environment Provisioning Workflow That Takes 7–15 Seconds,https://dev.to/koda2026/how-i-built-a-cloud-environment-provisioning-workflow-that-takes-7-15-seconds-2e13,22,12,"showdev, buildinpublic, devrel, cloud",3,koda2026,Harun - solo dev,,
+5130176,Day 96: A Private Key in the State File and a 409 That Meant Something Else,https://dev.to/ndcodes/day-96-a-private-key-in-the-state-file-and-a-409-that-meant-something-else-1dcd,22,8,"devops, terraform, azure, aws",7,ndcodes,Nnamdi Felix Ibe,,
+5126583,C# 15 Unpacked: Popping the Hood on Labeled Loops and Finding No Labels at All,https://dev.to/georgekobaidze/c-15-unpacked-popping-the-hood-on-labeled-loops-and-finding-no-labels-at-all-4ci0,22,2,"microsoft, dotnet, csharp, programming",6,georgekobaidze,Giorgi Kobaidze,,
+5096616,Native WebMCP or a Polyfill? Build a Comparison You Can Trust,https://dev.to/gde/native-webmcp-or-a-polyfill-build-a-comparison-you-can-trust-577n,22,17,"mcp, react, typescript, webdev",4,raju_dandigam,Raju Dandigam,gde,Google Developer Experts
+5032812,Your On-Device AI Works Offline. Does Your Web App?,https://dev.to/gde/your-on-device-ai-works-offline-does-your-web-app-38kj,22,22,"pwa, ai, webdev, javascript",4,raju_dandigam,Raju Dandigam,gde,Google Developer Experts
+4991533,What Managing Humans Taught Me About Managing Agents,https://dev.to/debashish_ghosal/what-managing-humans-taught-me-about-managing-agents-33m3,22,6,"discuss, ai, leadership, career",4,debashish_ghosal,Debashish Ghosal,,
+5157743,"As a Dev, the Best WordPress Social Media Plugins for Auto Posting",https://dev.to/elsie-rainee/as-a-dev-the-best-wordpress-social-media-auto-poster-plugins-590g,21,11,"discuss, wordpress, socialmedia, productivity",12,elsie-rainee,Elsie Rainee,,
+5155176,vLLM and SGLang on TPU: Production Serving with llm-d 1.0,https://dev.to/gde/vllm-and-sglang-on-tpu-production-serving-with-llm-d-10-57li,21,1,"tpu, vllm, llm, kubernetes",29,ainaomotayo,Omotayo Aina,gde,Google Developer Experts
+5153257,"Research Index: What I've Tested About Trusting AI Agents, and What It Shows",https://dev.to/kenielzep97/research-index-what-ive-tested-about-trusting-ai-agents-and-what-it-shows-598c,21,0,"ai, testing, security, agents",9,kenielzep97,Self-Correcting Systems,,
+5146865,Using the Gemini Decisions API to Speed Up My Agentic Evaluations,https://dev.to/gde/using-the-gemini-decisions-api-to-speed-up-my-agentic-evaluations-3lc5,21,5,"gemini, ai, agents, python",18,dazbo,"Darren ""Dazbo"" Lester",gde,Google Developer Experts
+5146158,Who Pages You When Your Incident Bot Breaks?,https://dev.to/le_beltagy/who-pages-you-when-your-incident-bot-breaks-19g3,21,9,"aws, security, devops, sre",6,le_beltagy,Le Beltagy,,
+5145222,GPT-6 Luna vs Auto: Which ToolJet AI Builder Model to Use,https://dev.to/tooljet/gpt-6-luna-vs-auto-which-tooljet-ai-builder-model-to-use-45h1,21,0,"ai, productivity, webdev, lowcode",10,athulya_r,Athulya R,tooljet,ToolJet
+5139600,Scrape Flipkart Price Tracker Data in Python (With Price-Drop Alerts),https://dev.to/alinashah/scrape-flipkart-price-tracker-data-in-python-with-price-drop-alerts-2l3p,21,12,"discuss, python, webscraping, productivity",7,alinashah,Alina Shah,,
+5130114,Day 94: A State File Is Not the Cloud and an Empty String That Deleted Something,https://dev.to/ndcodes/day-94-a-state-file-is-not-the-cloud-and-an-empty-string-that-deleted-something-hia,21,15,"devops, terraform, azure, aws",7,ndcodes,Nnamdi Felix Ibe,,
+5097406,Your Second Brain Is Just A Digital Hoarding Pile (And How To Fix It),https://dev.to/johnnylemonny/your-second-brain-is-just-a-digital-hoarding-pile-and-how-to-fix-it-3n1o,21,19,"productivity, pkm, learning",3,johnnylemonny,𝗝𝗼𝗵𝗻,,
+5168317,"Reliable Background Jobs in Node.js with BullMQ: Paid Twice, Still No Cake",https://dev.to/shubhradev/reliable-background-jobs-in-nodejs-with-bullmq-paid-twice-still-no-cake-18il,20,4,"node, bullmq, postgres, backend",20,shubhradev,Shubhra Pokhariya,,
+5165364,Building a Holiday Support Bot for Ecommerce,https://dev.to/ethan_clarke_0e14fa6f8e00/building-a-holiday-support-bot-for-ecommerce-4960,20,1,"ai, ecommerce, shopify, webdev",4,ethan_clarke_0e14fa6f8e00,Ezisa Crook,,
+5155897,"How I Built GitHub Hot-Reloading for HYNA-Stage (And Why It Takes 3–5 Seconds, Not Instant)",https://dev.to/koda2026/how-i-built-github-hot-reloading-for-hyna-stage-and-why-it-takes-3-5-seconds-not-instant-2061,20,3,"buildinpublic, git, devrel, cloud",3,koda2026,Harun - solo dev,,
+5144633,The hacker group bmulclan has launched a campaign,https://dev.to/cyberstories123/the-hacker-group-bmulclan-has-launched-a-campaign-5ai0,20,2,"news, security, cybersecurity, networking",1,cyberstories123,cyberstories,,
+5133809,How to Add Crash Reporting and Session Replay to a React Native App,https://dev.to/studio1hq/how-to-add-crash-reporting-and-session-replay-to-a-react-native-app-bgh,20,0,"reactnative, android, mobile, observability",10,kathank_raithatha_57bc426,Kathank Raithatha,studio1hq,Studio1
+5128119,"I'm starting a new game: ""A Phantomatic Cold Case: The Surgeon""",https://dev.to/startupcafe/im-starting-a-new-game-a-phantomatic-cold-case-the-surgeon-mh8,20,1,"news, gamedev, coding, programming",1,mt_indiedev,The Phantomatic Dev,startupcafe,The Startup Café
+5168559,"Open-weights models, explained: what Amazon Ergo is and 3 ways to run it",https://dev.to/aws/open-weights-models-explained-what-amazon-ergo-is-and-3-ways-to-run-it-48bf,19,0,"ai, aws, beginners, llm",3,rohini_gaonkar,Rohini Gaonkar,aws,AWS
+5156743,How long Traefik keeps routing to a backend that's already gone,https://dev.to/alexgeorgiev17/how-long-traefik-keeps-routing-to-a-backend-thats-already-gone-24jp,19,1,"traefik, docker, devops, networking",8,alexgeorgiev17,Alex Georgiev,,
+5154039,Deploying open-weight models to vLLM-TorchTPU on GKE,https://dev.to/gde/deploying-open-weight-models-to-vllm-torchtpu-on-gke-200g,19,8,"gke, vllm, torchtpu, tpu",3,glen_yu,Glen Yu,gde,Google Developer Experts
+5151334,"APIC just learned to draw: doodle, erase and add arrows to your photos, free, in your browser",https://dev.to/akhourianmolkumar/apic-just-learned-to-draw-doodle-erase-and-add-arrows-to-your-photos-free-in-your-browser-2i43,19,33,"showdev, webdev, javascript, productivity",4,akhourianmolkumar,Akhouri Anmol Kumar,,
+5150228,Your model upgrade is a dependency bump with a security surface. Stop shipping it like a config tweak.,https://dev.to/cyclopt_dimitrisk/your-model-upgrade-is-a-dependency-bump-with-a-security-surface-stop-shipping-it-like-a-config-18h9,19,2,"discuss, ai, security, programming",3,cyclopt_dimitrisk,Dimitris Kyrkos,,
+5137438,Independet Programming,https://dev.to/thethirdcup/independet-programming-fn4,19,2,"discuss, programming, mentalhealth",5,pengeszikra,Peter Vivo,thethirdcup,The Third Cup
+5129909,I Talk to Claude More Than My Wife.,https://dev.to/debashish_ghosal/i-talk-to-claude-more-than-my-wife-4cap,19,4,"discuss, ai, humor, productivity",2,debashish_ghosal,Debashish Ghosal,,

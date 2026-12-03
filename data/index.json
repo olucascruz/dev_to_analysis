@@ -3,7 +3,7 @@
   "extractions": [
     {
       "date": "2026-12-02",
-      "extracted_at": "2026-12-02T21:06:07-04:00",
+      "extracted_at": "2026-12-02T21:48:25-04:00",
       "count": 150,
       "json": "2026-12-02/data.json",
       "csv": "2026-12-02/data.csv"

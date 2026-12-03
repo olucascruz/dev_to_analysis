@@ -1,11 +1,29 @@
 {
-  "extracted_at": "2026-12-02T21:06:07-04:00",
+  "extracted_at": "2026-12-02T21:48:25-04:00",
   "source": "https://dev.to/top/week",
   "count": 150,
   "articles": [
     {
+      "id": 4990336,
+      "title": "Want to make DEV your full-time job? We're hiring a Community Manager!",
+      "url": "https://dev.to/devteam/want-to-make-dev-your-full-time-job-were-hiring-a-community-manager-4p1f",
+      "number_reactions": 216,
+      "number_comments": 48,
+      "tags": [
+        "career",
+        "meta",
+        "hiring"
+      ],
+      "minutes_to_read": 2,
+      "author_username": "jess",
+      "author_name": "Jess Lee",
+      "organization_slug": "devteam",
+      "organization_name": "The DEV Team"
+    },
+    {
       "id": 5146876,
       "title": "Everyone Can Code Now: 8 Tips for Becoming a Senior Developer in the AI Era",
+      "url": "https://dev.to/sylwia-lask/everyone-can-code-now-8-tips-for-becoming-a-senior-developer-in-the-ai-era-3ig8",
       "number_reactions": 187,
       "number_comments": 112,
       "tags": [
@@ -23,6 +41,7 @@
     {
       "id": 4943128,
       "title": "What was your win this week!?",
+      "url": "https://dev.to/devteam/what-was-your-win-this-week-h3d",
       "number_reactions": 114,
       "number_comments": 59,
       "tags": [
@@ -37,7 +56,8 @@
     {
       "id": 5153559,
       "title": "What to do when users create multiple accounts to abuse your AI",
-      "number_reactions": 61,
+      "url": "https://dev.to/hiper2d/what-to-do-when-users-create-multiple-accounts-to-abuse-your-ai-3mb2",
+      "number_reactions": 63,
       "number_comments": 82,
       "tags": [
         "ai",
@@ -54,6 +74,7 @@
     {
       "id": 5108945,
       "title": "Nostalgia and the AI Productivity Paradox",
+      "url": "https://dev.to/gramli/nostalgia-and-the-ai-productivity-paradox-4f33",
       "number_reactions": 142,
       "number_comments": 111,
       "tags": [
@@ -71,8 +92,9 @@
     {
       "id": 5139530,
       "title": "🍲 Welcome to the OSS Potluck Party! 🎉",
+      "url": "https://dev.to/necoz/welcome-to-the-oss-potluck-party-hcl",
       "number_reactions": 116,
-      "number_comments": 193,
+      "number_comments": 194,
       "tags": [
         "discuss",
         "opensource",
@@ -88,6 +110,7 @@
     {
       "id": 5095240,
       "title": "On reviewing AI-generated code",
+      "url": "https://dev.to/nfrankel/on-reviewing-ai-generated-code-3olj",
       "number_reactions": 56,
       "number_comments": 50,
       "tags": [
@@ -105,6 +128,7 @@
     {
       "id": 5120802,
       "title": "I Built AI Test Automation. Today, I Went Back to Manual Testing.",
+      "url": "https://dev.to/thethirdcup/i-built-ai-test-automation-today-i-went-back-to-manual-testing-mlh",
       "number_reactions": 122,
       "number_comments": 146,
       "tags": [
@@ -122,6 +146,7 @@
     {
       "id": 5137763,
       "title": "30 minutes, they said 😅",
+      "url": "https://dev.to/necoz/30-minutes-they-said-1h0h",
       "number_reactions": 69,
       "number_comments": 30,
       "tags": [
@@ -139,6 +164,7 @@
     {
       "id": 5134033,
       "title": "Zero Repeat Regressions: The Golden Metric & The Future of Agentic Trust",
+      "url": "https://dev.to/gde/zero-repeat-regressions-the-golden-metric-the-future-of-agentic-trust-4857",
       "number_reactions": 46,
       "number_comments": 62,
       "tags": [
@@ -156,7 +182,8 @@
     {
       "id": 5153695,
       "title": "is-kit Reached 200 Stars ⭐🎉 It's No Longer Just My Project!",
-      "number_reactions": 67,
+      "url": "https://dev.to/necoz/is-kit-reached-200-stars-its-no-longer-just-my-project-4l5f",
+      "number_reactions": 68,
       "number_comments": 13,
       "tags": [
         "typescript",
@@ -173,6 +200,7 @@
     {
       "id": 5119621,
       "title": "🗓️ Monthly Dev Report: November 2026",
+      "url": "https://dev.to/francistrdev/monthly-dev-report-november-2026-29ml",
       "number_reactions": 105,
       "number_comments": 26,
       "tags": [
@@ -190,6 +218,7 @@
     {
       "id": 5131295,
       "title": "How I built my own OS",
+      "url": "https://dev.to/cloudwerx/how-i-built-my-own-os-942",
       "number_reactions": 95,
       "number_comments": 29,
       "tags": [
@@ -207,6 +236,7 @@
     {
       "id": 5144985,
       "title": "🐾 DEV Pet Corner #8: Show Us Your Pets!",
+      "url": "https://dev.to/hemapriya_kanagala/dev-pet-corner-8-show-us-your-pets-2gf0",
       "number_reactions": 100,
       "number_comments": 45,
       "tags": [
@@ -224,6 +254,7 @@
     {
       "id": 5147322,
       "title": "A Minimal WebMCP Demo in Chrome: Typed, Tested Headless, and Driven by an Agent",
+      "url": "https://dev.to/gde/a-minimal-webmcp-demo-in-chrome-typed-tested-headless-and-driven-by-an-agent-109e",
       "number_reactions": 29,
       "number_comments": 17,
       "tags": [
@@ -241,6 +272,7 @@
     {
       "id": 5148939,
       "title": "2026 Developer Advent Calendars.",
+      "url": "https://dev.to/jarvisscript/2026-developer-advent-calendars-djd",
       "number_reactions": 44,
       "number_comments": 12,
       "tags": [
@@ -257,6 +289,7 @@
     {
       "id": 5151123,
       "title": "The Third Cup: Still Unfinished Things",
+      "url": "https://dev.to/thethirdcup/the-third-cup-still-unfinished-things-2fia",
       "number_reactions": 101,
       "number_comments": 52,
       "tags": [
@@ -274,6 +307,7 @@
     {
       "id": 5124143,
       "title": "From a feed full of Fable 5.2 demos to a 20-episode Indian epic: how I built \"The Eighteen Days\"",
+      "url": "https://dev.to/amananandrai/from-a-feed-full-of-fable-52-demos-to-a-20-episode-indian-epic-how-i-built-the-eighteen-days-14mm",
       "number_reactions": 34,
       "number_comments": 14,
       "tags": [
@@ -291,6 +325,7 @@
     {
       "id": 5136909,
       "title": "I Opened My Diary to Solve His Problem. He Didn't Expect What He Saw.",
+      "url": "https://dev.to/thethirdcup/i-opened-my-diary-to-solve-his-problem-he-didnt-expect-what-he-saw-4ici",
       "number_reactions": 61,
       "number_comments": 17,
       "tags": [
@@ -308,6 +343,7 @@
     {
       "id": 5017667,
       "title": "Placeholder não é instrução: uma lição de UX no meu MVP",
+      "url": "https://dev.to/he4rt/placeholder-nao-e-instrucao-uma-licao-de-ux-no-meu-mvp-2203",
       "number_reactions": 105,
       "number_comments": 3,
       "tags": [
@@ -325,6 +361,7 @@
     {
       "id": 5134550,
       "title": "Dev Opportunity Radar #27: $400K Google AI Competition, Vercel X AI Accelerator, and Fully Funded AI Evaluation Programme",
+      "url": "https://dev.to/devengers/dev-opportunity-radar-27-400k-google-ai-competition-vercel-x-ai-accelerator-and-fully-funded-1jl2",
       "number_reactions": 96,
       "number_comments": 13,
       "tags": [
@@ -342,6 +379,7 @@
     {
       "id": 5145605,
       "title": "Top 7 Featured DEV Posts of the Week",
+      "url": "https://dev.to/devteam/top-7-featured-dev-posts-of-the-week-5gfg",
       "number_reactions": 91,
       "number_comments": 39,
       "tags": [
@@ -357,6 +395,7 @@
     {
       "id": 5152662,
       "title": "Atomic Settlement in Blockchain Finance: Architecture, Smart Contracts, and Digital Asset Exchange",
+      "url": "https://dev.to/aonica_/atomic-settlement-in-blockchain-finance-architecture-smart-contracts-and-digital-asset-exchange-595f",
       "number_reactions": 83,
       "number_comments": 0,
       "tags": [
@@ -374,6 +413,7 @@
     {
       "id": 5122176,
       "title": "Pull Up a Chair ☕ Welcome, New Faces at The Startup Café (Part 2)",
+      "url": "https://dev.to/startupcafe/pull-up-a-chair-welcome-new-faces-at-the-startup-cafe-part-2-4oac",
       "number_reactions": 75,
       "number_comments": 21,
       "tags": [
@@ -391,6 +431,7 @@
     {
       "id": 5129821,
       "title": "Jujutsu Kaisen e UX: por que o feitiço de Kirara me lembrou um Service Blueprint",
+      "url": "https://dev.to/he4rt/jujutsu-kaisen-e-ux-por-que-o-feitico-de-kirara-me-lembrou-um-service-blueprint-g45",
       "number_reactions": 74,
       "number_comments": 2,
       "tags": [
@@ -408,6 +449,7 @@
     {
       "id": 5051814,
       "title": "I didn't know what a \"git forge\" was until last month",
+      "url": "https://dev.to/jess/i-didnt-know-what-a-git-forge-was-until-last-month-2g0k",
       "number_reactions": 74,
       "number_comments": 10,
       "tags": [
@@ -423,6 +465,7 @@
     {
       "id": 5134340,
       "title": "Building the Financial Oracle Layer: Connecting Market Data to Smart Contracts",
+      "url": "https://dev.to/aonica_/building-the-financial-oracle-layer-connecting-market-data-to-smart-contracts-3b7k",
       "number_reactions": 73,
       "number_comments": 1,
       "tags": [
@@ -440,6 +483,7 @@
     {
       "id": 5140828,
       "title": "Formal Verification, Pac-Man, and Me: 1 + 1 = 2. Until It's 255.",
+      "url": "https://dev.to/necoz/formal-verification-pac-man-and-me-1-1-2-until-its-255-55e5",
       "number_reactions": 70,
       "number_comments": 36,
       "tags": [
@@ -457,8 +501,9 @@
     {
       "id": 5025718,
       "title": "Building a Discourse bot: API keys, signed webhooks, and rate limits",
+      "url": "https://dev.to/nathan_tarbert/building-a-discourse-bot-api-keys-signed-webhooks-and-rate-limits-2fdd",
       "number_reactions": 68,
-      "number_comments": 27,
+      "number_comments": 28,
       "tags": [
         "discourse",
         "opensource",
@@ -474,6 +519,7 @@
     {
       "id": 5124079,
       "title": "How Exastro Agentic AI Turns Natural Language Requests into Governed Automation with the AI Assistant in Exastro",
+      "url": "https://dev.to/exastro_comm/how-exastro-agentic-ai-turns-natural-language-requests-into-governed-automation-with-the-ai-45bi",
       "number_reactions": 66,
       "number_comments": 1,
       "tags": [
@@ -491,6 +537,7 @@
     {
       "id": 5153843,
       "title": "My second project",
+      "url": "https://dev.to/necoz/my-second-project-1fed",
       "number_reactions": 64,
       "number_comments": 41,
       "tags": [
@@ -508,6 +555,7 @@
     {
       "id": 5148996,
       "title": "How to Connect Amazon Bedrock to the AI Assistant in Exastro",
+      "url": "https://dev.to/exastro_comm/how-to-connect-amazon-bedrock-to-the-ai-assistant-in-exastro-4phb",
       "number_reactions": 62,
       "number_comments": 0,
       "tags": [
@@ -525,6 +573,7 @@
     {
       "id": 5132252,
       "title": "Writing Is Really Fun, But My Luck Had Other Plans 🐿",
+      "url": "https://dev.to/thethirdcup/writing-is-really-fun-but-my-luck-had-other-plans-493m",
       "number_reactions": 62,
       "number_comments": 28,
       "tags": [
@@ -541,6 +590,7 @@
     {
       "id": 5130877,
       "title": "How to Install Exastro with Docker Compose and Finish the Initial Setup",
+      "url": "https://dev.to/exastro_comm/how-to-install-exastro-with-docker-compose-and-finish-the-initial-setup-59ff",
       "number_reactions": 62,
       "number_comments": 0,
       "tags": [
@@ -558,6 +608,7 @@
     {
       "id": 5130559,
       "title": "The Best Café in Town Turns People Away. Your System Should Too",
+      "url": "https://dev.to/thethirdcup/the-best-cafe-in-town-turns-people-away-your-system-should-too-5ehh",
       "number_reactions": 61,
       "number_comments": 33,
       "tags": [
@@ -575,6 +626,7 @@
     {
       "id": 5152084,
       "title": "Meme Monday",
+      "url": "https://dev.to/ben/meme-monday-4f37",
       "number_reactions": 60,
       "number_comments": 28,
       "tags": [
@@ -591,6 +643,7 @@
     {
       "id": 5113714,
       "title": "Why Can't We Just #include \"functions.c\" in \"main.c\"? 🤔",
+      "url": "https://dev.to/necoz/why-cant-we-just-include-functionsc-in-mainc-1a73",
       "number_reactions": 57,
       "number_comments": 102,
       "tags": [
@@ -608,6 +661,7 @@
     {
       "id": 5125542,
       "title": "Why Do You Bookmark Articles?",
+      "url": "https://dev.to/necoz/why-do-you-bookmark-articles-4kf",
       "number_reactions": 55,
       "number_comments": 16,
       "tags": [
@@ -624,6 +678,7 @@
     {
       "id": 5152961,
       "title": "Tuesday music",
+      "url": "https://dev.to/necoz/tuesday-music-2m4a",
       "number_reactions": 53,
       "number_comments": 23,
       "tags": [
@@ -639,6 +694,7 @@
     {
       "id": 5164890,
       "title": "How Exastro Separates What from How: The Design Behind Trusted Autonomy",
+      "url": "https://dev.to/exastro_comm/how-exastro-separates-what-from-how-the-design-behind-trusted-autonomy-2lni",
       "number_reactions": 52,
       "number_comments": 0,
       "tags": [
@@ -656,6 +712,7 @@
     {
       "id": 5120547,
       "title": "A picture is worth a thousand words",
+      "url": "https://dev.to/thethirdcup/a-picture-is-worth-a-thousand-words-40eo",
       "number_reactions": 51,
       "number_comments": 34,
       "tags": [
@@ -673,6 +730,7 @@
     {
       "id": 5151706,
       "title": "The Coffee Test ☕ Can a Stranger Get Value From Your Product Before Their Coffee Cools?",
+      "url": "https://dev.to/startupcafe/the-coffee-test-can-a-stranger-get-value-from-your-product-before-their-coffee-cools-3037",
       "number_reactions": 49,
       "number_comments": 6,
       "tags": [
@@ -690,6 +748,7 @@
     {
       "id": 5157245,
       "title": "The Third Cup: Where Do I Go From Here?",
+      "url": "https://dev.to/thethirdcup/the-third-cup-where-do-i-go-from-here-2p3d",
       "number_reactions": 48,
       "number_comments": 28,
       "tags": [
@@ -707,6 +766,7 @@
     {
       "id": 5151758,
       "title": "How a Language Made Me Cry Before I Even Started Learning It",
+      "url": "https://dev.to/thethirdcup/how-a-language-made-me-cry-before-i-even-started-learning-it-2bp4",
       "number_reactions": 46,
       "number_comments": 12,
       "tags": [
@@ -724,6 +784,7 @@
     {
       "id": 5157578,
       "title": "Your AI Can Write The Code. ReptClip Makes it Happen.",
+      "url": "https://dev.to/effessdev/your-ai-can-write-the-code-reptclip-makes-it-happen-1h4k",
       "number_reactions": 45,
       "number_comments": 16,
       "tags": [
@@ -741,6 +802,7 @@
     {
       "id": 5123826,
       "title": "2026 Black Friday Deals for Developers: AI Tools, DevTools, Hosting, and more",
+      "url": "https://dev.to/vinishbhaskar/2026-black-friday-deals-for-developers-ai-tools-devtools-hosting-and-more-297j",
       "number_reactions": 45,
       "number_comments": 7,
       "tags": [
@@ -758,6 +820,7 @@
     {
       "id": 5147006,
       "title": "One Unprotected AI Endpoint Can Drain Your Startup's API Budget Overnight",
+      "url": "https://dev.to/startupcafe/one-unprotected-ai-endpoint-can-drain-your-startups-api-budget-overnight-nhj",
       "number_reactions": 44,
       "number_comments": 36,
       "tags": [
@@ -775,6 +838,7 @@
     {
       "id": 5139375,
       "title": "I Provisioned My Keycloak Infrastructure With Terraform. Here’s What I’d Automate",
+      "url": "https://dev.to/hadil/i-provisioned-my-keycloak-infrastructure-with-terraform-heres-what-id-automate-57oa",
       "number_reactions": 44,
       "number_comments": 5,
       "tags": [
@@ -792,6 +856,7 @@
     {
       "id": 5089063,
       "title": "LiteLLM Rust vs Bifrost: Which AI Gateway Can Handle Production Traffic?",
+      "url": "https://dev.to/hadil/litellm-rust-vs-bifrost-which-ai-gateway-can-handle-production-traffic-50n0",
       "number_reactions": 44,
       "number_comments": 16,
       "tags": [
@@ -809,6 +874,7 @@
     {
       "id": 5128451,
       "title": "I Got Two AI Agents Talking. Then I Found Out They Weren't Hearing Each Other.",
+      "url": "https://dev.to/kenielzep97/i-got-two-ai-agents-talking-then-i-found-out-they-werent-hearing-each-other-1fn6",
       "number_reactions": 43,
       "number_comments": 45,
       "tags": [
@@ -826,6 +892,7 @@
     {
       "id": 5103038,
       "title": "Unify.ai alternatives: 5 multi-model AI API platforms",
+      "url": "https://dev.to/bearerclub/unifyai-alternatives-5-multi-model-ai-api-platforms-e0k",
       "number_reactions": 43,
       "number_comments": 3,
       "tags": [
@@ -843,6 +910,7 @@
     {
       "id": 5137621,
       "title": "One Developer, Five Roles",
+      "url": "https://dev.to/thethirdcup/one-developer-five-roles-43id",
       "number_reactions": 40,
       "number_comments": 15,
       "tags": [
@@ -860,6 +928,7 @@
     {
       "id": 5161310,
       "title": "Hello DEV! Can We Start With Coffee? ☕",
+      "url": "https://dev.to/thethirdcup/hello-dev-can-we-start-with-coffee-1ela",
       "number_reactions": 39,
       "number_comments": 8,
       "tags": [
@@ -875,6 +944,7 @@
     {
       "id": 5160281,
       "title": "How we made an AI workflow 100x cheaper and 27% faster: we stopped asking an LLM to decide",
+      "url": "https://dev.to/anis_meziani_52aab42304a8/how-we-made-an-ai-workflow-100x-cheaper-and-27-faster-we-stopped-asking-an-llm-to-decide-k7i",
       "number_reactions": 39,
       "number_comments": 60,
       "tags": [
@@ -892,6 +962,7 @@
     {
       "id": 5144405,
       "title": "Do You Remember Our Past Projects?",
+      "url": "https://dev.to/necoz/do-you-remember-our-past-projects-gf1",
       "number_reactions": 39,
       "number_comments": 9,
       "tags": [
@@ -909,6 +980,7 @@
     {
       "id": 5128322,
       "title": "New Mask. Same Mission. Akhouri Systems, Reborn.",
+      "url": "https://dev.to/akhouri-systems/new-mask-same-mission-akhouri-systems-reborn-mch",
       "number_reactions": 39,
       "number_comments": 63,
       "tags": [
@@ -926,6 +998,7 @@
     {
       "id": 5159322,
       "title": "What If Developers Could Bring Their Own AI Models to a Cursor-Like IDE?",
+      "url": "https://dev.to/necoz/what-if-developers-could-bring-their-own-ai-models-to-a-cursor-like-ide-1gb2",
       "number_reactions": 38,
       "number_comments": 5,
       "tags": [
@@ -941,6 +1014,7 @@
     {
       "id": 5140330,
       "title": "Help Me Decide What to Build Next on The Startup Café",
+      "url": "https://dev.to/startupcafe/help-me-decide-what-to-build-next-on-the-startup-cafe-3pjo",
       "number_reactions": 38,
       "number_comments": 9,
       "tags": [
@@ -958,6 +1032,7 @@
     {
       "id": 5103080,
       "title": "Chorus alternatives for real-time sales coaching in 2026",
+      "url": "https://dev.to/cluelyai/chorus-alternatives-for-real-time-sales-coaching-in-2026-533",
       "number_reactions": 38,
       "number_comments": 0,
       "tags": [
@@ -975,6 +1050,7 @@
     {
       "id": 5167776,
       "title": "How to Crash tsc",
+      "url": "https://dev.to/necoz/how-to-crash-tsc-28j0",
       "number_reactions": 37,
       "number_comments": 11,
       "tags": [
@@ -992,6 +1068,7 @@
     {
       "id": 5153175,
       "title": "Three Projects, Three Orgs, and The Third Cup",
+      "url": "https://dev.to/thethirdcup/three-projects-three-orgs-and-the-third-cup-1pmb",
       "number_reactions": 37,
       "number_comments": 42,
       "tags": [
@@ -1009,6 +1086,7 @@
     {
       "id": 5151766,
       "title": "What's one thing you're figuring out this week?",
+      "url": "https://dev.to/startupcafe/whats-one-thing-youre-figuring-out-this-week-hgm",
       "number_reactions": 37,
       "number_comments": 14,
       "tags": [
@@ -1026,6 +1104,7 @@
     {
       "id": 5122751,
       "title": "The Third Cup: You Don't Have to Run Faster Than AI",
+      "url": "https://dev.to/thethirdcup/the-third-cup-you-dont-have-to-run-faster-than-ai-5bmi",
       "number_reactions": 37,
       "number_comments": 11,
       "tags": [
@@ -1043,6 +1122,7 @@
     {
       "id": 5119528,
       "title": "I Gave BrandCrowd One Business Name and Got Thousands of Logo Ideas",
+      "url": "https://dev.to/hadil/i-gave-brandcrowd-one-business-name-and-got-thousands-of-logo-ideas-3kh2",
       "number_reactions": 37,
       "number_comments": 4,
       "tags": [
@@ -1060,6 +1140,7 @@
     {
       "id": 5159008,
       "title": "Rocket.new Alternative: Move Your App Before Dec 31",
+      "url": "https://dev.to/tooljet/rocketnew-alternative-move-your-app-before-dec-31-4m6e",
       "number_reactions": 36,
       "number_comments": 0,
       "tags": [
@@ -1077,6 +1158,7 @@
     {
       "id": 5128335,
       "title": "I Changed My Company's Face Today. Here's Why Nothing Else Changed.",
+      "url": "https://dev.to/akhourianmolkumar/i-changed-my-companys-face-today-heres-why-nothing-else-changed-1j9",
       "number_reactions": 36,
       "number_comments": 37,
       "tags": [
@@ -1094,6 +1176,7 @@
     {
       "id": 5126732,
       "title": "Before You Trust the Canary, Plant a Bug",
+      "url": "https://dev.to/copyleftdev/before-you-trust-the-canary-plant-a-bug-1k5a",
       "number_reactions": 36,
       "number_comments": 42,
       "tags": [
@@ -1111,6 +1194,7 @@
     {
       "id": 5122097,
       "title": "My Simulation Exaggerated the Cost of My Own Safety Feature",
+      "url": "https://dev.to/ayush_singh321/my-simulation-exaggerated-the-cost-of-my-own-safety-feature-565p",
       "number_reactions": 36,
       "number_comments": 34,
       "tags": [
@@ -1128,6 +1212,7 @@
     {
       "id": 4779896,
       "title": "A Practical Guide to Engineering with AI Agents",
+      "url": "https://dev.to/javz/a-practical-guide-to-engineering-with-ai-agents-442j",
       "number_reactions": 36,
       "number_comments": 37,
       "tags": [
@@ -1145,6 +1230,7 @@
     {
       "id": 5124086,
       "title": "A Hacker Attacked Wealtii for Nearly 7 Hours and Stole $0: The Crypto Security Features We Added",
+      "url": "https://dev.to/zayd_ahmed/a-hacker-attacked-wealtii-for-nearly-7-hours-and-stole-0-the-crypto-security-features-we-added-582e",
       "number_reactions": 35,
       "number_comments": 1,
       "tags": [
@@ -1162,6 +1248,7 @@
     {
       "id": 5165080,
       "title": "How Can Multiple People Work in One Live Agent Session? Monitor, Redirect, Hand Off",
+      "url": "https://dev.to/therealmrmumba/how-can-multiple-people-work-in-one-live-agent-session-monitor-redirect-hand-off-17cg",
       "number_reactions": 34,
       "number_comments": 0,
       "tags": [
@@ -1179,6 +1266,7 @@
     {
       "id": 5138084,
       "title": "What's Your WPM? ⌨️",
+      "url": "https://dev.to/necoz/whats-your-wpm-3lah",
       "number_reactions": 34,
       "number_comments": 42,
       "tags": [
@@ -1195,6 +1283,7 @@
     {
       "id": 5145627,
       "title": "BeeLadybug: born from a daydream",
+      "url": "https://dev.to/necoz/beeladybug-born-from-a-daydream-59j7",
       "number_reactions": 33,
       "number_comments": 5,
       "tags": [
@@ -1212,6 +1301,7 @@
     {
       "id": 5138940,
       "title": "Minecraft Is Java. GTA Is C++. ChatGPT Is Python. Here's Why Language Choice Matters",
+      "url": "https://dev.to/akhourianmolkumar/minecraft-is-java-gta-is-c-chatgpt-is-python-heres-why-language-choice-matters-59jc",
       "number_reactions": 33,
       "number_comments": 32,
       "tags": [
@@ -1229,6 +1319,7 @@
     {
       "id": 5124260,
       "title": "Build a ToolJet App from a Figma Design with AI Builder",
+      "url": "https://dev.to/tooljet/build-a-tooljet-app-from-a-figma-design-with-ai-builder-2fbb",
       "number_reactions": 33,
       "number_comments": 0,
       "tags": [
@@ -1246,6 +1337,7 @@
     {
       "id": 5162523,
       "title": "Approved, but Locked Outside My Own House 🐝🔑",
+      "url": "https://dev.to/necoz/approved-but-locked-outside-my-own-house-5b2m",
       "number_reactions": 32,
       "number_comments": 12,
       "tags": [
@@ -1261,8 +1353,27 @@
       "organization_name": "Necoz"
     },
     {
+      "id": 5131536,
+      "title": "My Husband Built His Own Linux Desktop, and I Think You Should See It",
+      "url": "https://dev.to/sizzlebop/my-husband-built-his-own-linux-desktop-and-i-think-you-should-see-it-c7p",
+      "number_reactions": 32,
+      "number_comments": 1,
+      "tags": [
+        "showdev",
+        "linux",
+        "community",
+        "ai"
+      ],
+      "minutes_to_read": 1,
+      "author_username": "sizzlebop",
+      "author_name": "Jessica Doering",
+      "organization_slug": "",
+      "organization_name": ""
+    },
+    {
       "id": 5130468,
       "title": "How Do You Get Different AI Tools to Work Together?",
+      "url": "https://dev.to/therealmrmumba/how-do-you-get-different-ai-tools-to-work-together-5bf2",
       "number_reactions": 32,
       "number_comments": 10,
       "tags": [
@@ -1279,6 +1390,7 @@
     {
       "id": 5120921,
       "title": "System Design Terms That Sound Scarier Than They Are 😭",
+      "url": "https://dev.to/_yourbrainbuffer_/system-design-terms-that-sound-scarier-than-they-are-5361",
       "number_reactions": 32,
       "number_comments": 10,
       "tags": [
@@ -1296,8 +1408,9 @@
     {
       "id": 5096649,
       "title": "What Does the MCP Apps 2.1 WebMCP Bridge Actually Expose?",
+      "url": "https://dev.to/gde/what-does-the-mcp-apps-21-webmcp-bridge-actually-expose-5aaa",
       "number_reactions": 32,
-      "number_comments": 30,
+      "number_comments": 31,
       "tags": [
         "mcp",
         "typescript",
@@ -1313,6 +1426,7 @@
     {
       "id": 5159371,
       "title": "Your Network Is Your Net Worth. Does It Actually Matter?",
+      "url": "https://dev.to/startupcafe/your-network-is-your-net-worth-does-it-actually-matter-1lkn",
       "number_reactions": 31,
       "number_comments": 4,
       "tags": [
@@ -1328,25 +1442,9 @@
       "organization_name": "The Startup Café"
     },
     {
-      "id": 5131536,
-      "title": "My Husband Built His Own Linux Desktop, and I Think You Should See It",
-      "number_reactions": 31,
-      "number_comments": 1,
-      "tags": [
-        "showdev",
-        "linux",
-        "community",
-        "ai"
-      ],
-      "minutes_to_read": 1,
-      "author_username": "sizzlebop",
-      "author_name": "Jessica Doering",
-      "organization_slug": "",
-      "organization_name": ""
-    },
-    {
       "id": 5127977,
       "title": "3Draft: Terminal based 3D editor",
+      "url": "https://dev.to/startupcafe/3draft-terminal-based-3d-editor-4koa",
       "number_reactions": 31,
       "number_comments": 12,
       "tags": [
@@ -1362,8 +1460,27 @@
       "organization_name": "The Startup Café"
     },
     {
+      "id": 5161175,
+      "title": "Found a six-month-old AGI whitepaper sitting in my drafts today",
+      "url": "https://dev.to/startupcafe/found-a-six-month-old-agi-whitepaper-sitting-in-my-drafts-today-4fep",
+      "number_reactions": 30,
+      "number_comments": 2,
+      "tags": [
+        "discuss",
+        "ai",
+        "startup",
+        "machinelearning"
+      ],
+      "minutes_to_read": 3,
+      "author_username": "aisovereign",
+      "author_name": "Ananya Soni",
+      "organization_slug": "startupcafe",
+      "organization_name": "The Startup Café"
+    },
+    {
       "id": 5139567,
       "title": "Building More Than Projects: How We Can Grow Together as a Developer Community",
+      "url": "https://dev.to/necoz/building-more-than-projects-how-we-can-grow-together-as-a-developer-community-3bgl",
       "number_reactions": 30,
       "number_comments": 22,
       "tags": [
@@ -1381,6 +1498,7 @@
     {
       "id": 5138597,
       "title": "What If Your Phone Could Solve Everyday Digital Problems Without Depending on AI?",
+      "url": "https://dev.to/necoz/what-if-your-phone-could-solve-everyday-digital-problems-without-depending-on-ai-1m08",
       "number_reactions": 30,
       "number_comments": 17,
       "tags": [
@@ -1398,6 +1516,7 @@
     {
       "id": 5137547,
       "title": "What If Every AI Model Was a Pokémon? I Built It.",
+      "url": "https://dev.to/ihssmaheel/what-if-every-ai-model-was-a-pokemon-i-built-it-48fl",
       "number_reactions": 30,
       "number_comments": 20,
       "tags": [
@@ -1413,25 +1532,44 @@
       "organization_name": ""
     },
     {
-      "id": 5161175,
-      "title": "Found a six-month-old AGI whitepaper sitting in my drafts today",
-      "number_reactions": 29,
-      "number_comments": 2,
+      "id": 5131022,
+      "title": "Black Hole Benchmark",
+      "url": "https://dev.to/startupcafe/black-hole-benchmark-5cef",
+      "number_reactions": 30,
+      "number_comments": 0,
       "tags": [
         "discuss",
-        "ai",
-        "startup",
-        "machinelearning"
+        "rust",
+        "performance",
+        "cli"
       ],
-      "minutes_to_read": 3,
-      "author_username": "aisovereign",
-      "author_name": "Ananya Soni",
+      "minutes_to_read": 4,
+      "author_username": "pengeszikra",
+      "author_name": "Peter Vivo",
       "organization_slug": "startupcafe",
       "organization_name": "The Startup Café"
     },
     {
+      "id": 5161776,
+      "title": "Shorten the CLI command for AWS Amplify",
+      "url": "https://dev.to/aws/shorten-the-cli-command-for-aws-amplify-418",
+      "number_reactions": 29,
+      "number_comments": 3,
+      "tags": [
+        "aws",
+        "amplify",
+        "cli"
+      ],
+      "minutes_to_read": 1,
+      "author_username": "hacksore",
+      "author_name": "Sean Boult",
+      "organization_slug": "aws",
+      "organization_name": "AWS"
+    },
+    {
       "id": 5157596,
       "title": "How to Sell White-Label AI Agent Retainers",
+      "url": "https://dev.to/rajni_walia_e6082454c67a9/how-to-sell-white-label-ai-agent-retainers-58pe",
       "number_reactions": 29,
       "number_comments": 6,
       "tags": [
@@ -1449,6 +1587,7 @@
     {
       "id": 5135744,
       "title": "Two Sisters Tinctures, Now in Motion: An AI Ad Made with Migoo",
+      "url": "https://dev.to/earlgreyhot1701d/two-sisters-tinctures-now-in-motion-an-ai-ad-made-with-migoo-3lo7",
       "number_reactions": 29,
       "number_comments": 6,
       "tags": [
@@ -1464,25 +1603,9 @@
       "organization_name": ""
     },
     {
-      "id": 5131022,
-      "title": "Black Hole Benchmark",
-      "number_reactions": 29,
-      "number_comments": 0,
-      "tags": [
-        "discuss",
-        "rust",
-        "performance",
-        "cli"
-      ],
-      "minutes_to_read": 4,
-      "author_username": "pengeszikra",
-      "author_name": "Peter Vivo",
-      "organization_slug": "startupcafe",
-      "organization_name": "The Startup Café"
-    },
-    {
       "id": 5167038,
       "title": "View from my coffee shop",
+      "url": "https://dev.to/thethirdcup/view-from-my-coffee-shop-5hjb",
       "number_reactions": 28,
       "number_comments": 6,
       "tags": [
@@ -1498,24 +1621,9 @@
       "organization_name": "The Third Cup"
     },
     {
-      "id": 5161776,
-      "title": "Shorten the CLI command for AWS Amplify",
-      "number_reactions": 28,
-      "number_comments": 3,
-      "tags": [
-        "aws",
-        "amplify",
-        "cli"
-      ],
-      "minutes_to_read": 1,
-      "author_username": "hacksore",
-      "author_name": "Sean Boult",
-      "organization_slug": "aws",
-      "organization_name": "AWS"
-    },
-    {
       "id": 5157826,
       "title": "Pre-Inference Guardrails & Prompt DLP: Stopping PII, Secrets & Prompt Injection Before Your LLM",
+      "url": "https://dev.to/gde/pre-inference-guardrails-prompt-dlp-stopping-pii-secrets-prompt-injection-before-your-llm-8g9",
       "number_reactions": 28,
       "number_comments": 4,
       "tags": [
@@ -1533,6 +1641,7 @@
     {
       "id": 5151952,
       "title": "cargo install spi3derr",
+      "url": "https://dev.to/startupcafe/cargo-install-spi3derr-4e4f",
       "number_reactions": 28,
       "number_comments": 1,
       "tags": [
@@ -1550,6 +1659,7 @@
     {
       "id": 5135039,
       "title": "C# 15 Unpacked: Closed Hierarchies, the Members-Only Club for Your Classes",
+      "url": "https://dev.to/georgekobaidze/c-15-unpacked-closed-hierarchies-the-members-only-club-for-your-classes-58dc",
       "number_reactions": 28,
       "number_comments": 5,
       "tags": [
@@ -1567,6 +1677,7 @@
     {
       "id": 5156988,
       "title": "Learning about anything with Antigravity",
+      "url": "https://dev.to/googleai/learning-about-anything-with-antigravity-5d4h",
       "number_reactions": 27,
       "number_comments": 0,
       "tags": [
@@ -1584,6 +1695,7 @@
     {
       "id": 5153516,
       "title": "What do you do when your side project stops being fun?",
+      "url": "https://dev.to/userxnom/what-do-you-do-when-your-side-project-stops-being-fun-1j19",
       "number_reactions": 27,
       "number_comments": 57,
       "tags": [
@@ -1600,6 +1712,7 @@
     {
       "id": 5166300,
       "title": "How to Build a Privacy-First Image Editor (No Uploads) – APIC Studio",
+      "url": "https://dev.to/akhourianmolkumar/how-to-build-a-privacy-first-image-editor-no-uploads-apic-studio-34kf",
       "number_reactions": 26,
       "number_comments": 27,
       "tags": [
@@ -1617,6 +1730,7 @@
     {
       "id": 5144615,
       "title": "C# 15 Unpacked: Collection Expressions Finally Take Arguments",
+      "url": "https://dev.to/georgekobaidze/c-15-unpacked-collection-expressions-finally-take-arguments-47mm",
       "number_reactions": 26,
       "number_comments": 8,
       "tags": [
@@ -1634,6 +1748,7 @@
     {
       "id": 5144165,
       "title": "Harness Engineering: Building Efficient Loops, and How to Implement",
+      "url": "https://dev.to/gde/inner-loops-in-practice-fresh-contexts-output-discipline-and-day-1-loops-416d",
       "number_reactions": 26,
       "number_comments": 1,
       "tags": [
@@ -1651,6 +1766,7 @@
     {
       "id": 5143491,
       "title": "What If Necoz Built Its Own AI Model? A Community of Developers, One Big Vision.",
+      "url": "https://dev.to/necoz/what-if-necoz-built-its-own-ai-model-a-community-of-developers-one-big-vision-23ji",
       "number_reactions": 26,
       "number_comments": 15,
       "tags": [
@@ -1668,6 +1784,7 @@
     {
       "id": 5141875,
       "title": "I Planted 20 Bugs for Three AI Reviewers. Being Right Wasn't Enough.",
+      "url": "https://dev.to/kenielzep97/i-planted-20-bugs-for-three-ai-reviewers-being-right-wasnt-enough-6lk",
       "number_reactions": 26,
       "number_comments": 13,
       "tags": [
@@ -1685,6 +1802,7 @@
     {
       "id": 5134064,
       "title": "Philosophical Landslide",
+      "url": "https://dev.to/annavi11arrea1/philosophical-landslide-3d7b",
       "number_reactions": 26,
       "number_comments": 3,
       "tags": [
@@ -1702,6 +1820,7 @@
     {
       "id": 5122237,
       "title": "7 Best Shadow AI Detection Tools",
+      "url": "https://dev.to/therealmrmumba/7-best-shadow-ai-detection-tools-4151",
       "number_reactions": 26,
       "number_comments": 0,
       "tags": [
@@ -1716,8 +1835,26 @@
       "organization_name": ""
     },
     {
+      "id": 5120667,
+      "title": "Engineering Resilient Agentic AI: Database Performance, Scalability & Observability with AlloyDB on GKE",
+      "url": "https://dev.to/gde/engineering-resilient-agentic-ai-database-performance-scalability-observability-with-alloydb-on-4p95",
+      "number_reactions": 26,
+      "number_comments": 1,
+      "tags": [
+        "ai",
+        "googlecloud",
+        "database"
+      ],
+      "minutes_to_read": 9,
+      "author_username": "saurabhmi",
+      "author_name": "Saurabh Mishra",
+      "organization_slug": "gde",
+      "organization_name": "Google Developer Experts"
+    },
+    {
       "id": 5159125,
       "title": "The hacker group bmulclan has become a white-hat group.",
+      "url": "https://dev.to/cyberstories123/the-hacker-group-bmulclan-has-become-a-white-hat-group-285g",
       "number_reactions": 25,
       "number_comments": 1,
       "tags": [
@@ -1735,6 +1872,7 @@
     {
       "id": 5145236,
       "title": "Let's Build an Open-Source Coding Intelligence Project Together",
+      "url": "https://dev.to/necoz/lets-build-an-open-source-coding-intelligence-project-together-25eb",
       "number_reactions": 25,
       "number_comments": 3,
       "tags": [
@@ -1750,6 +1888,7 @@
     {
       "id": 5134132,
       "title": "Can AI agents maintain our software architecture documentation?",
+      "url": "https://dev.to/damcosset/can-ai-agents-maintain-our-software-architecture-documentation-2jli",
       "number_reactions": 25,
       "number_comments": 51,
       "tags": [
@@ -1767,6 +1906,7 @@
     {
       "id": 5130146,
       "title": "Day 95: An Empty List That Is True and an Empty List That Is Not",
+      "url": "https://dev.to/ndcodes/day-95-an-empty-list-that-is-true-and-an-empty-list-that-is-not-1edd",
       "number_reactions": 25,
       "number_comments": 4,
       "tags": [
@@ -1784,6 +1924,7 @@
     {
       "id": 5126766,
       "title": "Benchmarking Gemma 4 E2B with Long Contexts",
+      "url": "https://dev.to/gde/benchmarking-gemma-4-e2b-with-long-contexts-1jb9",
       "number_reactions": 25,
       "number_comments": 3,
       "tags": [
@@ -1801,6 +1942,7 @@
     {
       "id": 5125308,
       "title": "What Is the Difference Between an AI Model and an AI Agent?",
+      "url": "https://dev.to/tonygraham/what-is-the-difference-between-an-ai-model-and-an-ai-agent-32db",
       "number_reactions": 25,
       "number_comments": 0,
       "tags": [
@@ -1817,6 +1959,7 @@
     {
       "id": 5125306,
       "title": "Beyond the IDE: Installing & Running Google Cloud Data Agent Kit in the Antigravity App",
+      "url": "https://dev.to/gde/beyond-the-ide-installing-running-google-cloud-data-agent-kit-in-the-antigravity-app-2dhe",
       "number_reactions": 25,
       "number_comments": 0,
       "tags": [
@@ -1832,24 +1975,9 @@
       "organization_name": "Google Developer Experts"
     },
     {
-      "id": 5120667,
-      "title": "Engineering Resilient Agentic AI: Database Performance, Scalability & Observability with AlloyDB on GKE",
-      "number_reactions": 25,
-      "number_comments": 1,
-      "tags": [
-        "ai",
-        "googlecloud",
-        "database"
-      ],
-      "minutes_to_read": 9,
-      "author_username": "saurabhmi",
-      "author_name": "Saurabh Mishra",
-      "organization_slug": "gde",
-      "organization_name": "Google Developer Experts"
-    },
-    {
       "id": 5149834,
       "title": "ModelDex Hit 200+ Visitors — Here’s What I Shipped From Your Comments (v1.3.0)",
+      "url": "https://dev.to/ihssmaheel/modeldex-hit-200-visitors-heres-what-i-shipped-from-your-comments-v130-352h",
       "number_reactions": 24,
       "number_comments": 4,
       "tags": [
@@ -1867,6 +1995,7 @@
     {
       "id": 5147169,
       "title": "Google Workspace MCP Is Generally Available: What Changed for Claude Code",
+      "url": "https://dev.to/gde/google-workspace-mcp-is-generally-available-what-changed-for-claude-code-59km",
       "number_reactions": 24,
       "number_comments": 1,
       "tags": [
@@ -1884,6 +2013,7 @@
     {
       "id": 5138696,
       "title": "Python Requests Proxy Setup: HTTP, HTTPS & SOCKS5 Guide",
+      "url": "https://dev.to/arpitaraval/python-requests-proxy-setup-http-https-socks5-guide-3fdd",
       "number_reactions": 24,
       "number_comments": 15,
       "tags": [
@@ -1901,6 +2031,7 @@
     {
       "id": 4991468,
       "title": "Rules My Agent Actually Follows (and How a Violation Log Taught Me to Write Them)",
+      "url": "https://dev.to/debashish_ghosal/rules-my-agent-actually-follows-and-how-a-violation-log-taught-me-to-write-them-21p7",
       "number_reactions": 24,
       "number_comments": 43,
       "tags": [
@@ -1918,6 +2049,7 @@
     {
       "id": 5155178,
       "title": "TPU Agent Suite: Onboard, Profile and Tune PyTorch on Cloud TPU",
+      "url": "https://dev.to/gde/tpu-agent-suite-onboard-profile-and-tune-pytorch-on-cloud-tpu-49ih",
       "number_reactions": 23,
       "number_comments": 0,
       "tags": [
@@ -1935,6 +2067,7 @@
     {
       "id": 5144363,
       "title": "No YAML Required: Rethinking Development Environment Configuration",
+      "url": "https://dev.to/koda2026/no-yaml-required-rethinking-development-environment-configuration-4faf",
       "number_reactions": 23,
       "number_comments": 23,
       "tags": [
@@ -1952,6 +2085,7 @@
     {
       "id": 5133876,
       "title": "Thinking on Constrained Deployments: Gemma E4B on 4GB 1650",
+      "url": "https://dev.to/gde/thinking-on-constrained-deployments-gemma-e4b-on-4gb-1650-2cc6",
       "number_reactions": 23,
       "number_comments": 11,
       "tags": [
@@ -1969,6 +2103,7 @@
     {
       "id": 5096618,
       "title": "A WebMCP Tool Is Registered but Failing: Debug the Contract in Chrome",
+      "url": "https://dev.to/gde/a-webmcp-tool-is-registered-but-failing-debug-the-contract-in-chrome-187k",
       "number_reactions": 23,
       "number_comments": 16,
       "tags": [
@@ -1986,6 +2121,7 @@
     {
       "id": 5147154,
       "title": "Nano Banana 2.1 or Nano Banana 2 Lite? Same Price per Image, Lite Twice as Fast",
+      "url": "https://dev.to/gde/nano-banana-21-or-nano-banana-2-lite-same-price-per-image-lite-twice-as-fast-8a0",
       "number_reactions": 22,
       "number_comments": 2,
       "tags": [
@@ -2003,6 +2139,7 @@
     {
       "id": 5142822,
       "title": "I built a 3D Formula-style racing game in the browser (with online multiplayer) and the bugs nearly broke me",
+      "url": "https://dev.to/nandan_das_369/i-built-a-3d-formula-style-racing-game-in-the-browser-with-online-multiplayer-and-the-bugs-nearly-21c",
       "number_reactions": 22,
       "number_comments": 7,
       "tags": [
@@ -2020,6 +2157,7 @@
     {
       "id": 5136411,
       "title": "What Actually Happens Behind the `hyna-stage up` Command?",
+      "url": "https://dev.to/koda2026/what-actually-happens-behind-the-hyna-stage-up-command-2n92",
       "number_reactions": 22,
       "number_comments": 5,
       "tags": [
@@ -2037,6 +2175,7 @@
     {
       "id": 5132795,
       "title": "How I Built a Cloud Environment Provisioning Workflow That Takes 7–15 Seconds",
+      "url": "https://dev.to/koda2026/how-i-built-a-cloud-environment-provisioning-workflow-that-takes-7-15-seconds-2e13",
       "number_reactions": 22,
       "number_comments": 12,
       "tags": [
@@ -2054,8 +2193,9 @@
     {
       "id": 5130176,
       "title": "Day 96: A Private Key in the State File and a 409 That Meant Something Else",
+      "url": "https://dev.to/ndcodes/day-96-a-private-key-in-the-state-file-and-a-409-that-meant-something-else-1dcd",
       "number_reactions": 22,
-      "number_comments": 7,
+      "number_comments": 8,
       "tags": [
         "devops",
         "terraform",
@@ -2071,6 +2211,7 @@
     {
       "id": 5126583,
       "title": "C# 15 Unpacked: Popping the Hood on Labeled Loops and Finding No Labels at All",
+      "url": "https://dev.to/georgekobaidze/c-15-unpacked-popping-the-hood-on-labeled-loops-and-finding-no-labels-at-all-4ci0",
       "number_reactions": 22,
       "number_comments": 2,
       "tags": [
@@ -2088,6 +2229,7 @@
     {
       "id": 5096616,
       "title": "Native WebMCP or a Polyfill? Build a Comparison You Can Trust",
+      "url": "https://dev.to/gde/native-webmcp-or-a-polyfill-build-a-comparison-you-can-trust-577n",
       "number_reactions": 22,
       "number_comments": 17,
       "tags": [
@@ -2105,6 +2247,7 @@
     {
       "id": 5032812,
       "title": "Your On-Device AI Works Offline. Does Your Web App?",
+      "url": "https://dev.to/gde/your-on-device-ai-works-offline-does-your-web-app-38kj",
       "number_reactions": 22,
       "number_comments": 22,
       "tags": [
@@ -2122,8 +2265,9 @@
     {
       "id": 4991533,
       "title": "What Managing Humans Taught Me About Managing Agents",
+      "url": "https://dev.to/debashish_ghosal/what-managing-humans-taught-me-about-managing-agents-33m3",
       "number_reactions": 22,
-      "number_comments": 5,
+      "number_comments": 6,
       "tags": [
         "discuss",
         "ai",
@@ -2139,6 +2283,7 @@
     {
       "id": 5157743,
       "title": "As a Dev, the Best WordPress Social Media Plugins for Auto Posting",
+      "url": "https://dev.to/elsie-rainee/as-a-dev-the-best-wordpress-social-media-auto-poster-plugins-590g",
       "number_reactions": 21,
       "number_comments": 11,
       "tags": [
@@ -2156,6 +2301,7 @@
     {
       "id": 5155176,
       "title": "vLLM and SGLang on TPU: Production Serving with llm-d 1.0",
+      "url": "https://dev.to/gde/vllm-and-sglang-on-tpu-production-serving-with-llm-d-10-57li",
       "number_reactions": 21,
       "number_comments": 1,
       "tags": [
@@ -2173,6 +2319,7 @@
     {
       "id": 5153257,
       "title": "Research Index: What I've Tested About Trusting AI Agents, and What It Shows",
+      "url": "https://dev.to/kenielzep97/research-index-what-ive-tested-about-trusting-ai-agents-and-what-it-shows-598c",
       "number_reactions": 21,
       "number_comments": 0,
       "tags": [
@@ -2190,6 +2337,7 @@
     {
       "id": 5146865,
       "title": "Using the Gemini Decisions API to Speed Up My Agentic Evaluations",
+      "url": "https://dev.to/gde/using-the-gemini-decisions-api-to-speed-up-my-agentic-evaluations-3lc5",
       "number_reactions": 21,
       "number_comments": 5,
       "tags": [
@@ -2207,6 +2355,7 @@
     {
       "id": 5146158,
       "title": "Who Pages You When Your Incident Bot Breaks?",
+      "url": "https://dev.to/le_beltagy/who-pages-you-when-your-incident-bot-breaks-19g3",
       "number_reactions": 21,
       "number_comments": 9,
       "tags": [
@@ -2224,6 +2373,7 @@
     {
       "id": 5145222,
       "title": "GPT-6 Luna vs Auto: Which ToolJet AI Builder Model to Use",
+      "url": "https://dev.to/tooljet/gpt-6-luna-vs-auto-which-tooljet-ai-builder-model-to-use-45h1",
       "number_reactions": 21,
       "number_comments": 0,
       "tags": [
@@ -2241,6 +2391,7 @@
     {
       "id": 5139600,
       "title": "Scrape Flipkart Price Tracker Data in Python (With Price-Drop Alerts)",
+      "url": "https://dev.to/alinashah/scrape-flipkart-price-tracker-data-in-python-with-price-drop-alerts-2l3p",
       "number_reactions": 21,
       "number_comments": 12,
       "tags": [
@@ -2258,6 +2409,7 @@
     {
       "id": 5130114,
       "title": "Day 94: A State File Is Not the Cloud and an Empty String That Deleted Something",
+      "url": "https://dev.to/ndcodes/day-94-a-state-file-is-not-the-cloud-and-an-empty-string-that-deleted-something-hia",
       "number_reactions": 21,
       "number_comments": 15,
       "tags": [
@@ -2275,6 +2427,7 @@
     {
       "id": 5097406,
       "title": "Your Second Brain Is Just A Digital Hoarding Pile (And How To Fix It)",
+      "url": "https://dev.to/johnnylemonny/your-second-brain-is-just-a-digital-hoarding-pile-and-how-to-fix-it-3n1o",
       "number_reactions": 21,
       "number_comments": 19,
       "tags": [
@@ -2291,6 +2444,7 @@
     {
       "id": 5168317,
       "title": "Reliable Background Jobs in Node.js with BullMQ: Paid Twice, Still No Cake",
+      "url": "https://dev.to/shubhradev/reliable-background-jobs-in-nodejs-with-bullmq-paid-twice-still-no-cake-18il",
       "number_reactions": 20,
       "number_comments": 4,
       "tags": [
@@ -2308,6 +2462,7 @@
     {
       "id": 5165364,
       "title": "Building a Holiday Support Bot for Ecommerce",
+      "url": "https://dev.to/ethan_clarke_0e14fa6f8e00/building-a-holiday-support-bot-for-ecommerce-4960",
       "number_reactions": 20,
       "number_comments": 1,
       "tags": [
@@ -2325,6 +2480,7 @@
     {
       "id": 5155897,
       "title": "How I Built GitHub Hot-Reloading for HYNA-Stage (And Why It Takes 3–5 Seconds, Not Instant)",
+      "url": "https://dev.to/koda2026/how-i-built-github-hot-reloading-for-hyna-stage-and-why-it-takes-3-5-seconds-not-instant-2061",
       "number_reactions": 20,
       "number_comments": 3,
       "tags": [
@@ -2342,6 +2498,7 @@
     {
       "id": 5144633,
       "title": "The hacker group bmulclan has launched a campaign",
+      "url": "https://dev.to/cyberstories123/the-hacker-group-bmulclan-has-launched-a-campaign-5ai0",
       "number_reactions": 20,
       "number_comments": 2,
       "tags": [
@@ -2359,6 +2516,7 @@
     {
       "id": 5133809,
       "title": "How to Add Crash Reporting and Session Replay to a React Native App",
+      "url": "https://dev.to/studio1hq/how-to-add-crash-reporting-and-session-replay-to-a-react-native-app-bgh",
       "number_reactions": 20,
       "number_comments": 0,
       "tags": [
@@ -2374,8 +2532,45 @@
       "organization_name": "Studio1"
     },
     {
+      "id": 5128119,
+      "title": "I'm starting a new game: \"A Phantomatic Cold Case: The Surgeon\"",
+      "url": "https://dev.to/startupcafe/im-starting-a-new-game-a-phantomatic-cold-case-the-surgeon-mh8",
+      "number_reactions": 20,
+      "number_comments": 1,
+      "tags": [
+        "news",
+        "gamedev",
+        "coding",
+        "programming"
+      ],
+      "minutes_to_read": 1,
+      "author_username": "mt_indiedev",
+      "author_name": "The Phantomatic Dev",
+      "organization_slug": "startupcafe",
+      "organization_name": "The Startup Café"
+    },
+    {
+      "id": 5168559,
+      "title": "Open-weights models, explained: what Amazon Ergo is and 3 ways to run it",
+      "url": "https://dev.to/aws/open-weights-models-explained-what-amazon-ergo-is-and-3-ways-to-run-it-48bf",
+      "number_reactions": 19,
+      "number_comments": 0,
+      "tags": [
+        "ai",
+        "aws",
+        "beginners",
+        "llm"
+      ],
+      "minutes_to_read": 3,
+      "author_username": "rohini_gaonkar",
+      "author_name": "Rohini Gaonkar",
+      "organization_slug": "aws",
+      "organization_name": "AWS"
+    },
+    {
       "id": 5156743,
       "title": "How long Traefik keeps routing to a backend that's already gone",
+      "url": "https://dev.to/alexgeorgiev17/how-long-traefik-keeps-routing-to-a-backend-thats-already-gone-24jp",
       "number_reactions": 19,
       "number_comments": 1,
       "tags": [
@@ -2393,6 +2588,7 @@
     {
       "id": 5154039,
       "title": "Deploying open-weight models to vLLM-TorchTPU on GKE",
+      "url": "https://dev.to/gde/deploying-open-weight-models-to-vllm-torchtpu-on-gke-200g",
       "number_reactions": 19,
       "number_comments": 8,
       "tags": [
@@ -2410,6 +2606,7 @@
     {
       "id": 5151334,
       "title": "APIC just learned to draw: doodle, erase and add arrows to your photos, free, in your browser",
+      "url": "https://dev.to/akhourianmolkumar/apic-just-learned-to-draw-doodle-erase-and-add-arrows-to-your-photos-free-in-your-browser-2i43",
       "number_reactions": 19,
       "number_comments": 33,
       "tags": [
@@ -2427,6 +2624,7 @@
     {
       "id": 5150228,
       "title": "Your model upgrade is a dependency bump with a security surface. Stop shipping it like a config tweak.",
+      "url": "https://dev.to/cyclopt_dimitrisk/your-model-upgrade-is-a-dependency-bump-with-a-security-surface-stop-shipping-it-like-a-config-18h9",
       "number_reactions": 19,
       "number_comments": 2,
       "tags": [
@@ -2444,6 +2642,7 @@
     {
       "id": 5137438,
       "title": "Independet Programming",
+      "url": "https://dev.to/thethirdcup/independet-programming-fn4",
       "number_reactions": 19,
       "number_comments": 2,
       "tags": [
@@ -2460,6 +2659,7 @@
     {
       "id": 5129909,
       "title": "I Talk to Claude More Than My Wife.",
+      "url": "https://dev.to/debashish_ghosal/i-talk-to-claude-more-than-my-wife-4cap",
       "number_reactions": 19,
       "number_comments": 4,
       "tags": [
@@ -2473,57 +2673,6 @@
       "author_name": "Debashish Ghosal",
       "organization_slug": "",
       "organization_name": ""
-    },
-    {
-      "id": 5128562,
-      "title": "The Check That Catches the Loop Misses the Fixation",
-      "number_reactions": 19,
-      "number_comments": 62,
-      "tags": [
-        "ai",
-        "agents",
-        "llm",
-        "testing"
-      ],
-      "minutes_to_read": 4,
-      "author_username": "aheadkit",
-      "author_name": "AheadKit",
-      "organization_slug": "",
-      "organization_name": ""
-    },
-    {
-      "id": 5128119,
-      "title": "I'm starting a new game: \"A Phantomatic Cold Case: The Surgeon\"",
-      "number_reactions": 19,
-      "number_comments": 1,
-      "tags": [
-        "news",
-        "gamedev",
-        "coding",
-        "programming"
-      ],
-      "minutes_to_read": 1,
-      "author_username": "mt_indiedev",
-      "author_name": "The Phantomatic Dev",
-      "organization_slug": "startupcafe",
-      "organization_name": "The Startup Café"
-    },
-    {
-      "id": 5032810,
-      "title": "Make Streaming AI Usable with Keyboards and Screen Readers",
-      "number_reactions": 19,
-      "number_comments": 5,
-      "tags": [
-        "a11y",
-        "react",
-        "ai",
-        "webdev"
-      ],
-      "minutes_to_read": 4,
-      "author_username": "raju_dandigam",
-      "author_name": "Raju Dandigam",
-      "organization_slug": "gde",
-      "organization_name": "Google Developer Experts"
     }
   ]
 }
