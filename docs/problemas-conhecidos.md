@@ -37,10 +37,14 @@ Nenhum problema em aberto.
 
 ## Notebook
 
-| # | Problema | Efeito |
+Nenhum problema em aberto.
+
+### Resolvidos
+
+| # | Problema | Solução |
 |---|---|---|
-| N1 | `count_tag_occurrences` não ignora `NaN` | Falha se algum artigo não tiver tags |
-| N2 | Caminho `results\data.csv` relativo e com barra do Windows | Só funciona com `bot_dev_to/` como diretório de trabalho, no Windows |
+| N1 | Artigo sem tags (`NaN`) quebrava a contagem e a nuvem de tags | `count_tag_occurrences` ignora valores que não são string, e a nuvem usa `dropna()`. Testado executando o notebook inteiro com um artigo sem tags |
+| N2 | Caminho `results\data.csv` com barra do Windows | `results/data.csv`, relativo à pasta do notebook e portável entre sistemas |
 
 ## Ambiente e dependências
 

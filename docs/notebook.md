@@ -1,6 +1,6 @@
 # Análise exploratória (`bot_dev_to/analysis.ipynb`)
 
-Notebook usado para explorar os dados antes de montar o painel. Ele lê `results\data.csv` com caminho relativo, então precisa ser aberto com `bot_dev_to/` como diretório de trabalho.
+Notebook usado para explorar os dados antes de montar o painel. Ele lê `results/data.csv` com caminho relativo à pasta do notebook. Esse é o diretório de trabalho padrão ao abrir o notebook no Jupyter ou no VS Code, e o caminho funciona em qualquer sistema operacional.
 
 O kernel vem do grupo `dev` do uv (`ipykernel`). Selecione `.venv\Scripts\python.exe` como interpretador.
 
@@ -16,12 +16,12 @@ O kernel vem do grupo `dev` do uv (`ipykernel`). Selecione `.venv\Scripts\python
 
 1. **Imports**: pandas, matplotlib e wordcloud.
 2. **Carga e inspeção**: `head()` e `info()` do DataFrame.
-3. **Funções**: `count_tag_occurrences` e `count_occurrences_with_threshold`, que depois foram copiadas para `visualization/src/utils.py`. A versão do notebook não ignora valores que não são string, então falha se algum artigo não tiver tags.
+3. **Funções**: `count_tag_occurrences` e `count_occurrences_with_threshold`, `count_tag_occurrences` também está em `visualization/src/utils.py`. As duas versões ignoram artigos sem tags (`NaN`). `count_occurrences_with_threshold` só existe no notebook, onde é usada no gráfico de pizza.
 4. **Frequência de tags**:
    - lista de todas as tags com suas contagens;
    - gráfico de pizza agrupando em "other" as tags com menos de 4 ocorrências;
    - gráfico de barras com o mesmo limite, sem a primeira categoria (`labels[1:]`);
-   - nuvem de palavras das tags.
+   - nuvem de palavras das tags (artigos sem tags são descartados com `dropna()`).
 5. **Tempo de leitura**: média, `describe()` e gráfico de barras da distribuição dos artigos com menos de 10 minutos.
 6. **Correlação** entre as colunas numéricas (`corr(numeric_only=True)`).
 7. **Títulos**: nuvem de palavras.
