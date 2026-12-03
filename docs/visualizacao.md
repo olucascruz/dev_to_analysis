@@ -7,14 +7,14 @@ cd visualization\src
 uv run streamlit run streamlit.py
 ```
 
-O comando precisa ser executado **de dentro de `visualization/src/`**, porque o `style.css` é aberto com caminho relativo. Antes disso, o bot já precisa ter gerado `bot_dev_to/results/data.csv`.
+Como os caminhos são calculados a partir do próprio arquivo, o painel também pode ser aberto de outra pasta, como a raiz do repositório: `uv run streamlit run visualization\src\streamlit.py`. O bot já precisa ter gerado `bot_dev_to/results/data.csv`.
 
 ## `streamlit.py`
 
 ### Carregamento
 
-- `load_data()` (com `@st.cache_data`) lê o CSV pelo caminho de `utils.get_data_path()`. Se o arquivo não existir, imprime o erro **no terminal** e retorna `None`. Nesse caso a página fica só com o texto "Loading data...".
-- Se o `style.css` não for encontrado, a página mostra "without css file" e **para de renderizar**.
+- O `style.css` é lido pelo caminho absoluto `CSS_PATH`, ao lado do script. Se não for encontrado, o terminal mostra `[aviso] style.css não carregado: ...` e o painel continua com o estilo padrão do Streamlit.
+- `load_data()` (com `@st.cache_data`) lê o CSV pelo caminho de `utils.get_data_path()`. Se o arquivo não existir, a página mostra um **erro** com o caminho esperado e o comando para rodar o bot, e para de renderizar (`st.stop()`).
 - Tags vazias (lidas como `NaN`) são convertidas em string vazia.
 
 ### Layout
@@ -37,14 +37,13 @@ Página larga (`layout="wide"`, título da aba "dev.to top week") com duas colun
 3. "TAGS:" com as 5 tags mais comuns entre esses 5 artigos.
 4. **Palavras mais frequentes nos títulos**: nuvem de palavras dos títulos.
 
-Os rankings localizam a contagem de cada artigo filtrando o DataFrame pelo título. Se dois artigos tiverem o mesmo título, aparece a contagem do primeiro.
+Os rankings percorrem as linhas do DataFrame já ordenado (`iterrows()`), então cada posição mostra o título e a contagem da mesma linha, mesmo que haja títulos repetidos.
 
 ## `utils.py`
 
 | Função | O que faz |
 |---|---|
 | `count_tag_occurrences(tags)` | Recebe uma série de strings `"a, b, c"` e devolve um `dict` tag → contagem. Ignora valores que não são string. |
-| `count_occurrences_with_threshold(word_counts, threshold)` | Agrupa em `"other"` as tags com contagem abaixo do limite. **Não é usada pelo painel**; veio do notebook. |
 | `get_articles_most_reacted(data, n=5)` | Os `n` artigos com mais reações. |
 | `get_data_path()` | Caminho absoluto de `../../bot_dev_to/results/data.csv`, calculado a partir de `__file__`. |
 | `plot_bar_chart(st, labels, sizes, title, xlabel, ylabel)` | Gráfico de barras em matplotlib (azul-claro, rótulos inclinados 45° e valor sobre cada barra), exibido com `st.pyplot`. |

@@ -1,6 +1,9 @@
+import os
 import streamlit as st
 import pandas as pd
 import utils
+
+CSS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css")
 
 @st.cache_data
 def load_data():
@@ -15,17 +18,22 @@ def main():
     st.set_page_config(layout="wide", page_title= "dev.to top week")
 
     try:
-        with open( "style.css" ) as css:
+        with open(CSS_PATH, encoding="utf-8") as css:
             st.markdown( f'<style>{css.read()}</style>' , unsafe_allow_html= True)
-    except Exception as ex:
-        print(ex)
-        st.write("without css file")
-        return
+    except OSError as ex:
+        # Without the CSS the dashboard still works, only with the default style.
+        print(f"[aviso] style.css não carregado: {ex}")
 
     data_load_state = st.text('Loading data...')
 
     data = load_data()
-    if data is None: return
+    if data is None:
+        data_load_state.text("")
+        st.error(
+            f"Arquivo de dados não encontrado: `{os.path.normpath(utils.get_data_path())}`\n\n"
+            "Rode o bot primeiro: `uv run python bot_dev_to\\bot.py`"
+        )
+        st.stop()
 
     # If the article does not have tags, convert 'nan' to an empty string.
     data["tags"] = data["tags"].apply(lambda x: '' if isinstance(x, (int, float)) else x)
@@ -39,11 +47,8 @@ def main():
         st.markdown("## **Mais reagidos**")
         
         articles_most_reacted = utils.get_articles_most_reacted(data)
-        count = 1
-        for article in articles_most_reacted["title"]:
-            number_reacts = articles_most_reacted[articles_most_reacted["title"] == article]["number_reactions"]
-            st.write(f"{count}º {article} - {number_reacts.values[0]} reações")
-            count += 1
+        for count, (_, article) in enumerate(articles_most_reacted.iterrows(), start=1):
+            st.write(f"{count}º {article['title']} - {article['number_reactions']} reações")
 
         tag_counts_articles_most_reacted = utils.count_tag_occurrences(articles_most_reacted["tags"])
 
@@ -92,12 +97,9 @@ def main():
         df_dev_to_sorted_comments = data.sort_values(by='number_comments', ascending=False)
         articles_most_commented = df_dev_to_sorted_comments.head(5)
         
-        count = 1
-        for article in articles_most_commented["title"]:
-            number_comments = articles_most_commented[articles_most_commented["title"] == article]["number_comments"] 
-            st.write(f"{count}º {article} - {int(number_comments.values[0])} comentários")
-            count += 1
-            
+        for count, (_, article) in enumerate(articles_most_commented.iterrows(), start=1):
+            st.write(f"{count}º {article['title']} - {int(article['number_comments'])} comentários")
+
 
         tag_counts_most_commented_articles = utils.count_tag_occurrences(articles_most_commented["tags"])
 

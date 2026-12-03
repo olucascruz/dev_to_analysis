@@ -24,12 +24,16 @@ Levantamento iniciado em 02/12/2026. Itens corrigidos vão para a subseção "Re
 
 ## Painel
 
-| # | Problema | Onde | Efeito |
-|---|---|---|---|
-| P1 | `style.css` aberto com caminho relativo | `streamlit.py` | Rodar fora de `visualization/src/` mostra "without css file" e o painel não aparece |
-| P2 | CSV ausente só é avisado no terminal | `streamlit.py`, `load_data()` | A página fica parada em "Loading data..." sem explicar o motivo |
-| P3 | Contagem dos rankings localizada pelo título | `streamlit.py` | Com títulos repetidos, a contagem exibida pode ser a do artigo errado |
-| P4 | `count_occurrences_with_threshold` não é usada | `utils.py` | Código morto |
+Nenhum problema em aberto.
+
+### Resolvidos
+
+| # | Problema | Solução |
+|---|---|---|
+| P1 | `style.css` aberto com caminho relativo, e o painel não aparecia sem ele | Caminho absoluto (`CSS_PATH`); sem o arquivo, só um aviso no terminal e o painel aparece com o estilo padrão. Testado rodando da raiz e sem o CSS |
+| P2 | CSV ausente só era avisado no terminal | `st.error` na página, com o caminho esperado e o comando do bot, seguido de `st.stop()`. Testado sem o CSV |
+| P3 | Contagem dos rankings localizada pelo título | Rankings com `iterrows()` sobre o DataFrame ordenado. Testado: contagens iguais às do CSV |
+| P4 | `count_occurrences_with_threshold` não era usada | Removida de `utils.py` (continua no notebook) |
 
 ## Notebook
 
